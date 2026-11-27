@@ -1,0 +1,51 @@
+"""Entry point of A-Maze-ing: wire the layers and report every error."""
+
+import sys
+
+from amazeing.domain.entities.view_state import ViewState
+from amazeing.errors import AppError
+from amazeing.repositories.config_repository import FileConfigRepository
+from amazeing.repositories.maze_repository import FileMazeRepository
+from amazeing.services.render_service import RenderService
+from amazeing.ui.menu import Menu
+from amazeing.use_cases.generate_maze import GenerateMaze
+from mazegen import MazeError, MazeGenerator
+
+USAGE = "Usage: python3 a_maze_ing.py <config_file>"
+EXIT_OK = 0
+EXIT_ERROR = 1
+
+
+def main(argv: list[str]) -> int:
+    """Read the configuration, generate the maze and run the menu.
+
+    Args:
+        argv: Command-line arguments without the script name.
+
+    Returns:
+        0 on Quit, end of input or Ctrl+C; 1 on any error.
+    """
+    if len(argv) != 1:
+        print(USAGE, file=sys.stderr)
+        return EXIT_ERROR
+    try:
+        config = FileConfigRepository().load(argv[0])
+        generator = MazeGenerator(config.width, config.height, config.entry,
+                                  config.exit, config.perfect, config.seed)
+        generate = GenerateMaze(generator, FileMazeRepository(), config)
+        return Menu(generate, RenderService(), ViewState()).run()
+    except (AppError, MazeError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return EXIT_ERROR
+    except (KeyboardInterrupt, EOFError):
+        # Keeps the shell prompt off the "Choice? (1-4): " line.
+        print()
+        return EXIT_OK
+    except Exception as error:
+        print(f"Error: unexpected: {type(error).__name__}: {error}",
+              file=sys.stderr)
+        return EXIT_ERROR
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
