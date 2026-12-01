@@ -7,8 +7,8 @@ title: O caso de uso GenerateMaze
 
 Gerar um labirinto acontece mais de uma vez: logo que o programa abre e a cada vez que o usuário
 escolhe a opção `1` do menu, "Re-generate a new maze". Toda vez, os mesmos passos, na mesma
-ordem: gerar, tirar o retrato, gravar o arquivo e só então desenhar. Esta página junta esses
-passos numa única operação, o `GenerateMaze` (`amazeing/use_cases/generate_maze.py`).
+ordem: gerar, tirar o retrato, gravar o arquivo e só então desenhar. O `GenerateMaze`
+(`amazeing/use_cases/generate_maze.py`) junta esses passos numa única operação.
 
 ## O que é um use case
 

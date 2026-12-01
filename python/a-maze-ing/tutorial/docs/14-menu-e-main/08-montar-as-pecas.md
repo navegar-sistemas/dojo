@@ -7,8 +7,7 @@ title: Montar as peças
 
 Com os argumentos conferidos ([página anterior](./04-o-composition-root.md)), o `main` precisa
 criar cada objeto do programa e entregar a cada um as peças de que ele precisa, na ordem certa.
-Esta página mostra essas quatro linhas, por que a ordem delas não é arbitrária e como o
-arquivo termina.
+São quatro linhas, e a ordem delas não é arbitrária.
 
 ## Montar as peças
 
@@ -30,7 +29,7 @@ que trata os erros.
 3. `GenerateMaze(...)` recebe o gerador, um `FileMazeRepository` novo (quem grava) e o config
    (de onde vêm a entrada, a saída e o nome do arquivo de saída).
 4. `Menu(...)` recebe o `GenerateMaze`, um `RenderService` e um `ViewState` novos, e `.run()`
-   começa o laço. Quando o usuário escolhe `4`, o `run` devolve 0, e o `main` devolve esse 0.
+   começa o laço. Quando o usuário escolhe `5`, o `run` devolve 0, e o `main` devolve esse 0.
 
 ```mermaid
 flowchart LR
@@ -60,7 +59,7 @@ A ordem não é arbitrária:
   fornece ([parte 12](../12-geracao-e-saida/03-a-porta-maze-repository.md)). É aqui, e só aqui,
   que se escolhe o repositório concreto.
 - **O `ViewState` nasce uma vez por execução**, fora do laço do menu. Se o `Menu` o criasse a
-  cada labirinto novo, o caminho e a cor voltariam ao começo.
+  cada labirinto novo, o caminho e as cores voltariam ao começo.
 
 ## O fim do script
 

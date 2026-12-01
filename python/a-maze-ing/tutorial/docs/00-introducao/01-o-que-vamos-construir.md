@@ -67,8 +67,8 @@ pequenas do gerador, depois a aplicação que as usa.
 | 12. Geração e arquivo de saída | gerar o labirinto e gravá-lo no arquivo |
 | 13. Estado da tela e desenho | o desenho colorido no terminal |
 | 14. Menu e main | o menu, o programa principal e o tratamento de erros |
-| 15. Fechamento | o `README.md`, o pacote reconstruído e a lista do que entregar |
-| 16. Bônus | o tabuleiro sem nenhum beco sem saída |
+| 15. Bônus | os itens opcionais: o tabuleiro sem nenhum beco sem saída, três algoritmos de escavação, a animação da geração e as cores do "42" |
+| 16. Fechamento | o `README.md`, o pacote reconstruído e a lista do que entregar |
 
 Cada página explica o problema e o raciocínio antes do código e termina com o arquivo
 completo, pronto para copiar. Os termos novos são explicados onde aparecem e reunidos no

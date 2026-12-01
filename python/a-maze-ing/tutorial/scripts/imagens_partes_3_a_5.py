@@ -16,6 +16,7 @@ from collections.abc import Sequence
 from html import escape
 from pathlib import Path
 
+from imagens_partes_6_a_9 import compose
 from svg import (
     COLORS,
     _caption_overflow,
@@ -778,7 +779,7 @@ def maze_images() -> None:
                 m3.open_wall(Cell(x, y), D.EAST)
             if y < 2:
                 m3.open_wall(Cell(x, y), D.SOUTH)
-    assert m3.has_open_3x3()
+    assert m3.find_open_3x3(Cell(1, 1)) == Cell(0, 0)
     save(maze_svg(m3.rows(), cell=64, coords=True, show_open=True,
                   fills={(x, y): "highlight" for x in range(3)
                          for y in range(3)},
@@ -786,7 +787,7 @@ def maze_images() -> None:
                           "amarelo: o bloco 3x3"),
          OUT_MAZE / "janela-3x3-aberta.svg")
     m3.close_wall(Cell(1, 1), D.EAST)
-    assert not m3.has_open_3x3()
+    assert m3.find_open_3x3(Cell(1, 1)) is None
     save(maze_svg(m3.rows(), cell=64, coords=True, show_open=True,
                   fills={(1, 1): "visited", (2, 1): "visited"},
                   caption="uma parede interna fechada já basta · verde: as "
@@ -800,6 +801,30 @@ def maze_images() -> None:
                   caption="5 x 4 tem 3 x 2 = 6 janelas · amarelo: a "
                           "janela que começa em 1,0"),
          OUT_MAZE / "janelas-5x4.svg")
+
+    probe = new(5, 5)
+    looked: list[Pos] = []
+    window_open = probe._window_open
+
+    def record(x0: int, y0: int) -> bool:
+        looked.append((x0, y0))
+        return window_open(x0, y0)
+
+    setattr(probe, "_window_open", record)
+    for target, name in ((Cell(2, 2), "janelas-da-celula"),
+                         (Cell(0, 1), "janelas-da-borda")):
+        looked.clear()
+        assert probe.find_open_3x3(target) is None
+        frames = []
+        for x0, y0 in looked:
+            fills = {(x, y): "highlight" for x in range(x0, x0 + 3)
+                     for y in range(y0, y0 + 3)}
+            fills[target.as_tuple()] = "current"
+            frames.append(maze_svg(probe.rows(), cell=24, wall=2.5,
+                                   fills=fills,
+                                   caption=f"canto {x0},{y0}"))
+        save(compose(frames, 3 if len(frames) > 2 else len(frames)),
+             OUT_MAZE / f"{name}.svg")
 
 
 def concept_images() -> None:

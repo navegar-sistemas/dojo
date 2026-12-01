@@ -22,7 +22,7 @@ Funcionalidade: Qualidade de código
   @obrigatorio @automatizado @decisao-D04 @decisao-D05 @decisao-I21 @pdf-p06-L06 @pdf-p08-L15 @md-L101 @md-L155
   Esquema do Cenário: Entradas hostis não derrubam o programa
     Dado o caminho "cfg.txt" preparado como "<conteudo>"
-    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "4"
+    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "5"
     Então a saída não contém "Traceback"
     E o processo termina dentro do tempo limite
     E o resultado da execução é "<resultado>"
@@ -92,7 +92,7 @@ Funcionalidade: Qualidade de código
   @obrigatorio @automatizado @pdf-p06-L10-L11 @md-L102
   Cenário: Nenhum recurso vaza na execução do programa
     Dado o arquivo "config.txt" na raiz do repositório
-    Quando eu executo "python3 -X dev a_maze_ing.py config.txt" com a entrada "4"
+    Quando eu executo "python3 -X dev a_maze_ing.py config.txt" com a entrada "5"
     Então a saída de erro não contém "ResourceWarning"
     E a renderização confirma "cada linha termina com o reset ANSI"
 

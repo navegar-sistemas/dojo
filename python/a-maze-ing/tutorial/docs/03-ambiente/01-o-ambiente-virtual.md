@@ -7,7 +7,7 @@ title: O ambiente virtual
 
 Antes do primeiro arquivo de código, o projeto precisa de três ferramentas instaladas: o
 **flake8** e o **mypy**, que verificam o código, e o **build**, que monta o pacote do gerador.
-Esta página mostra onde instalá-las sem mexer no resto do computador.
+Elas ficam num ambiente virtual, que não mexe no resto do computador.
 
 ## O problema de instalar no Python do sistema
 
@@ -18,8 +18,8 @@ Python) instalaria as ferramentas ali, e isso causa três problemas:
 - outro projeto pode precisar de uma versão diferente do flake8, e instalar uma apaga a outra;
 - em várias distribuições Linux, instalar no Python do sistema é até bloqueado, e o `pip`
   recusa com o erro `externally-managed-environment`;
-- a máquina do avaliador pode ter outra versão do mypy, ou nenhuma, e o resultado do lint mudaria
-  de uma máquina para a outra.
+- outra máquina pode ter outra versão do mypy, ou nenhuma, e o resultado do lint mudaria de uma
+  máquina para a outra.
 
 ## O que é um ambiente virtual
 
@@ -102,7 +102,7 @@ cd a-maze-ing
 
 - `git clone` baixa o repositório e cria a pasta `a-maze-ing` já ligada a ele. É para lá que o
   `git push` do fim do tutorial envia o trabalho
-  ([parte 15](../15-fechamento/09-enviar-e-conferir.md)).
+  ([parte 16](../16-fechamento/09-enviar-e-conferir.md)).
 - Para praticar sem um repositório de entrega, `mkdir a-maze-ing`, `cd a-maze-ing` e `git init`
   criam uma pasta com um repositório só local; o envio fica para quando houver o endereço.
 

@@ -8,8 +8,8 @@ title: Busca em largura
 O enunciado exige que o arquivo de saída traga o **caminho mais curto** da entrada até a saída,
 escrito com uma letra por passo (`N` para cima, `E` para a direita, `S` para baixo, `W` para a
 esquerda), e que o desenho na tela possa mostrar esse caminho. No modo Pac-Man há vários caminhos
-possíveis, e o programa precisa achar o de menos passos. Esta página mostra o algoritmo que faz
-isso, a **busca em largura**, que a classe `Solver` implementa.
+possíveis, e o programa precisa achar o de menos passos. O algoritmo que faz isso é a **busca em
+largura**, e a classe `Solver` o implementa.
 
 O `Solver` é chamado uma vez por labirinto, pelo `MazeGenerator` (a classe que coordena a
 geração, [parte 9](../09-gerador/03-generate.md)). O resultado vai para a última linha do arquivo
@@ -67,7 +67,7 @@ O algoritmo:
    da célula tirada mais 1) e a põe no fim da fila;
 5. volta ao passo 2 enquanto houver células na fila.
 
-A distância aparece nesta página e nas figuras só para mostrar a ordem em que as células são
+A distância aparece no texto e nas figuras só para mostrar a ordem em que as células são
 descobertas. O código do `Solver` não guarda distância nenhuma: no passo 4, ele anota de qual
 célula a vizinha foi descoberta, que é o que serve para escrever o caminho em letras
 ([página 2](./02-pais-e-letras.md)). A ordem de descoberta é a mesma.

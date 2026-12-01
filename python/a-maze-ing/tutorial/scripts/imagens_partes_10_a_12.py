@@ -24,17 +24,21 @@ CONFIG = IMG / "configuracao"
 OUTPUT = IMG / "geracao"
 STEP = {"N": (0, -1), "E": (1, 0), "S": (0, 1), "W": (-1, 0)}
 
-# Nome da constante de Ansi e o que ela pinta no desenho.
+# Nome da constante de Ansi e o que ela pinta no desenho, uma linha da
+# figura por grupo: as cores fixas, as das paredes e as do "42".
 PALETTE = (
     ("WHITE", "fundo de tudo"),
+    ("MAGENTA", "fundo da entrada"),
+    ("RED", "fundo da saída"),
+    ("CYAN", "linha do caminho"),
     ("CHARCOAL", "parede (1ª cor)"),
     ("ORANGE", "parede (2ª cor)"),
     ("GREEN", "parede (3ª cor)"),
     ("BLUE", "parede (4ª cor)"),
-    ("GREY", "fundo do \"42\""),
-    ("MAGENTA", "fundo da entrada"),
-    ("RED", "fundo da saída"),
-    ("CYAN", "linha do caminho"),
+    ("GREY", "fundo do \"42\" (1ª cor)"),
+    ("AMBER", "fundo do \"42\" (2ª cor)"),
+    ("PURPLE", "fundo do \"42\" (3ª cor)"),
+    ("TEAL", "fundo do \"42\" (4ª cor)"),
 )
 NAMES = {1: "N", 2: "L", 4: "S", 8: "O"}
 MONO = 'font-family="ui-monospace, Menlo, Consolas, monospace"'
@@ -106,7 +110,7 @@ def palette_svg(ansi: Any) -> str:
     Returns:
         O documento SVG.
     """
-    column, size, left, top, per_row, row_height = 128, 44, 20, 20, 5, 130
+    column, size, left, top, per_row, row_height = 160, 44, 20, 20, 4, 130
     body: list[str] = []
     for index, (name, role) in enumerate(PALETTE):
         rgb = getattr(ansi, name)

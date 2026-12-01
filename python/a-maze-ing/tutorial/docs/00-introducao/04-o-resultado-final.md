@@ -5,10 +5,10 @@ title: O resultado final
 
 # O resultado final
 
-Antes de construir peça por peça, ajuda ver aonde se quer chegar. Esta página mostra o programa
-pronto, como ele fica no fim da [parte 14](../14-menu-e-main/09-o-programa-rodando.md):
-o que aparece na tela, o arquivo que ele grava e como outro projeto usa o gerador. Nada aqui é
-para rodar agora.
+Antes de construir peça por peça, ajuda ver aonde se quer chegar: o programa pronto, como ele
+fica no fim da [parte 14](../14-menu-e-main/09-o-programa-rodando.md), com o que aparece na tela,
+o arquivo que ele grava e o jeito como outro projeto usa o gerador. Nada aqui é para rodar
+agora.
 
 ## Na tela
 
@@ -33,8 +33,9 @@ Abaixo do desenho, o programa mostra um menu e espera o usuário digitar um núm
 1. Re-generate a new maze
 2. Show / Hide the shortest path
 3. Rotate the wall colours
-4. Quit
-Choice? (1-4):
+4. Rotate the "42" colours
+5. Quit
+Choice? (1-5):
 ```
 
 | Número | O que faz |
@@ -42,7 +43,8 @@ Choice? (1-4):
 | `1` | sorteia outro labirinto, desenha e regrava o arquivo de saída |
 | `2` | mostra ou esconde o caminho mais curto (em ciano) |
 | `3` | troca a cor das paredes: grafite, laranja, verde, azul e de novo grafite |
-| `4` | encerra o programa |
+| `4` | troca a cor do "42": cinza, âmbar, roxo, verde-azulado e de novo cinza |
+| `5` | encerra o programa |
 
 ## No arquivo
 
@@ -54,25 +56,25 @@ entrada, a saída e o caminho mais curto em letras (`N` = cima, `E` = direita, `
 esquerda):
 
 ```text
-95395539555515513913
-854693c69553c53c46aa
-8153ac55695293a9556a
-a852c3939696aac69552
-ac3a92c045456a938556
-c3aaaafa93fffaac4513
-96aaaafc6857faa9396a
-856c6afffafffac2aa92
-81539053fafd5016a86a
-ac3aaa92fafffaa9683a
-a96aaaaa9695502c386a
-c29046c069293c438692
-9686953c52aaa93a83aa
-83a943c13a86aaac6aaa
-c4445456c44546c55446
+91395539555539513913
+86c693c69553c43c46aa
+8113ac55695293a9556a
+aac2c3951296aac6953a
+ac3a92c16c456a938546
+c3aaaafa93fffaac6913
+96aaaafc6857faa93846
+856c6afffafffac6aa93
+81539453fafd5013a86a
+ac3a8392fafffaa8683a
+a92aaa869695542c386a
+aaa846c169291543aa92
+8686953c52c2a93ac2aa
+83c143c53a92aaac3aaa
+c45454554446c6c54446
 
 0,0
 19,14
-SSEEESSSSSENNNESSSSEESSSSEESSEEEENNESSEEEEE
+SSSSSESWSSESESSSSEEESEEEEENENNEEEESSESEEE
 ```
 
 Os `f` no meio do bloco formam o "42": `f` é o código da célula com as quatro paredes fechadas.
@@ -98,7 +100,7 @@ Com a semente 42, o resultado é o mesmo labirinto da figura acima:
 
 ```text
 9
-SSEEESSSSSENNNESSSSEESSSSEESSEEEENNESSEEEEE
+SSSSSESWSSESESSSSEEESEEEEENENNEEEESSESEEE
 ```
 
 O `9` quer dizer paredes no Norte e no Oeste da célula `0,0`, como explicado na

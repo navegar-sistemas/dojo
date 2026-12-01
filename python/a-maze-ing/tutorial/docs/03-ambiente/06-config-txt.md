@@ -6,7 +6,7 @@ title: O config.txt padrão
 # O `config.txt` padrão
 
 O enunciado exige que o repositório traga um arquivo de opções pronto, e o `make run` precisa de
-um para rodar o programa. Esta página escolhe o conteúdo desse arquivo, o `config.txt`.
+um para rodar o programa. Esse arquivo é o `config.txt`, e cada linha dele é uma escolha.
 
 ## Relembrando o formato
 

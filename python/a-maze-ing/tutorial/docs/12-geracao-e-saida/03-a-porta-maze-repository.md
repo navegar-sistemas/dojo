@@ -9,8 +9,8 @@ A operação "gerar um labirinto" precisa terminar **gravando** o arquivo de sa�
 essa operação é o `GenerateMaze` (página
 ["O caso de uso GenerateMaze"](./06-o-caso-de-uso-generate-maze.md)); quem sabe gravar é o
 `FileMazeRepository` (página ["Gravando o arquivo de saída"](./05-gravando-o-arquivo.md)). Só que a arquitetura
-do projeto proíbe o `GenerateMaze` de importar o `FileMazeRepository`. Esta página mostra como um
-consegue usar o outro sem importá-lo.
+do projeto proíbe o `GenerateMaze` de importar o `FileMazeRepository`. Mesmo assim, um consegue
+usar o outro sem importá-lo, por meio de uma **porta**.
 
 ## A regra que impede o import
 

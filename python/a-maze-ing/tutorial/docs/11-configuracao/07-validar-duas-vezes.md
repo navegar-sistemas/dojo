@@ -6,9 +6,8 @@ title: Validar duas vezes
 # Validar duas vezes
 
 O `MazeGenerator`, a classe do `mazegen` que gera o labirinto, já confere várias regras quando é
-criado. O `MazeConfig` confere as mesmas regras de novo, antes de criar o gerador. Esta página
-explica por que essa repetição existe, mostra o fim do `create` e reúne todas as mensagens de
-erro que ele pode dar.
+criado. O `MazeConfig` confere as mesmas regras de novo, antes de criar o gerador, porque as
+mensagens de um e de outro não dizem a mesma coisa ao usuário.
 
 ## As duas mensagens para o mesmo erro
 

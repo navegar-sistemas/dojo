@@ -7,7 +7,7 @@ title: O desenho e o menu
 
 O enunciado exige que o programa **mostre** o labirinto, com as paredes, a entrada, a saída e o
 caminho mais curto bem visíveis, e que o usuário possa interagir com ele enquanto o programa
-roda. Esta página mostra como o labirinto aparece no terminal e o que o menu oferece.
+roda. Neste projeto, o labirinto aparece no terminal, e um menu oferece as interações.
 
 ## Terminal ou janela
 
@@ -69,13 +69,14 @@ E com o caminho mais curto à mostra, como uma linha ciano que passa pelo centro
 |---|---|---|
 | paredes e cantos | grafite, laranja, verde ou azul (troca pelo menu) | texto |
 | caminho mais curto, quando visível | ciano | texto |
-| células do "42" | cinza | fundo |
+| células do "42" | cinza, âmbar, roxo ou verde-azulado (troca pelo menu) | fundo |
 | entrada | magenta | fundo |
 | saída | vermelho | fundo |
 | todo o resto | branco | fundo |
 
 As cores são escolha do projeto; o enunciado só pede que as paredes, a entrada, a saída e o
-caminho sejam distinguíveis e que a cor das paredes possa mudar.
+caminho sejam distinguíveis e que a cor das paredes possa mudar. Trocar a cor do "42" é uma
+interação que o enunciado deixa como opcional, e este projeto a oferece.
 
 ## O menu
 
@@ -88,28 +89,32 @@ terminal, sem configurar o teclado para ler uma tecla por vez.
 1. Re-generate a new maze
 2. Show / Hide the shortest path
 3. Rotate the wall colours
-4. Quit
-Choice? (1-4):
+4. Rotate the "42" colours
+5. Quit
+Choice? (1-5):
 ```
 
 As três primeiras opções são as interações que o enunciado exige (gerar outro labirinto,
-mostrar ou esconder o caminho, trocar a cor das paredes); a quarta é a saída do programa. Os
-textos do menu, em inglês como todo o programa, são escolha do projeto.
+mostrar ou esconder o caminho, trocar a cor das paredes); a quarta é a interação opcional, a cor
+do "42"; a quinta é a saída do programa. Os textos do menu, em inglês como todo o programa, são
+escolha do projeto.
 
 | Escolha | Efeito | Desenha de novo |
 |---|---|---|
 | `1` | gera outro labirinto e regrava o arquivo de saída | sim |
 | `2` | mostra o caminho mais curto, ou esconde se já estava à mostra | sim |
 | `3` | passa as paredes para a próxima cor: grafite, laranja, verde, azul e volta ao grafite | sim |
-| `4` | encerra o programa | não |
+| `4` | passa o "42" para a próxima cor: cinza, âmbar, roxo, verde-azulado e volta ao cinza | sim |
+| `5` | encerra o programa | não |
 | qualquer outra coisa | imprime `Invalid choice` e pergunta de novo | não |
 
-O caminho começa escondido e as paredes começam grafite. Gerar outro labirinto troca só o
-labirinto: se o caminho estava à mostra, continua à mostra, e a cor continua a escolhida.
+O caminho começa escondido, as paredes começam grafite e o "42" começa cinza. Gerar outro
+labirinto troca só o labirinto: se o caminho estava à mostra, continua à mostra, e as cores
+continuam as escolhidas.
 
 ## Sair a qualquer momento
 
-Além da opção `4`, o usuário pode encerrar com **Ctrl+C** (interromper) ou **Ctrl+D** (fim da
+Além da opção `5`, o usuário pode encerrar com **Ctrl+C** (interromper) ou **Ctrl+D** (fim da
 entrada). Nos dois casos o programa pula uma linha e termina sem mostrar traceback (a listagem de
 erro do Python). O enunciado só proíbe que o programa quebre; terminar com código de saída 0,
-como na opção `4`, é escolha do projeto, porque sair assim é um pedido do usuário, não um erro.
+como na opção `5`, é escolha do projeto, porque sair assim é um pedido do usuário, não um erro.

@@ -17,6 +17,7 @@ from autoteste.desenho import (
     VERDE,
     VERMELHO,
     com_caminho,
+    tela_com_menu,
     com_simbolo,
     com_texto,
     desenhar,
@@ -28,16 +29,23 @@ from autoteste.desenho import (
 from suporte.labirinto import ler_saida
 from suporte.render import (
     GLIFOS,
+    MENU,
     Caractere,
     Cor,
     Posicao,
     Renderizacao,
+    Rgb,
     Tela,
     bracos,
     caminho_do_arquivo,
     caminho_marcado,
     cantos,
+    LIMPA_TELA,
+    RODIZIO_DO_42,
+    TROCA_DO_42,
+    conferir_quadros,
     conferir_rodizio,
+    cor_do_42,
     cor_das_paredes,
     desenho_do_caminho,
     dimensoes,
@@ -114,7 +122,7 @@ def test_saida_sem_desenho() -> None:
     "seguinte",
     [
         [],
-        TEXTO_DO_MENU.split("\n")[:5],
+        TEXTO_DO_MENU.split("\n")[:len(MENU)],
         ["=== Menu ===", *TEXTO_DO_MENU.split("\n")[1:]],
         ["", *TEXTO_DO_MENU.split("\n")],
     ],
@@ -472,7 +480,7 @@ def test_distancia() -> None:
     [
         ([GRAFITE, LARANJA], ["3"]),
         ([GRAFITE, LARANJA, VERDE, AZUL, GRAFITE], ["3", "3", "3", "3"]),
-        ([GRAFITE, GRAFITE, LARANJA, LARANJA], ["2", "3", "9", "1", "4"]),
+        ([GRAFITE, GRAFITE, LARANJA, LARANJA], ["2", "3", "9", "1", "5"]),
     ],
     ids=["um passo", "volta completa", "ações que não trocam"],
 )
@@ -565,3 +573,105 @@ def test_nome_da_cor(cor: Cor, nome: str) -> None:
         nome: Nome esperado.
     """
     assert nome_da_cor(cor) == nome
+
+
+AMBAR: Rgb = (217, 119, 6)
+ROXO: Rgb = (126, 34, 206)
+
+
+@pytest.mark.parametrize(
+    ("cores", "acoes"),
+    [
+        ([CINZA, AMBAR], ["4"]),
+        ([CINZA, AMBAR, AMBAR, ROXO], ["4", "3", "4"]),
+        ([CINZA, CINZA, AMBAR], ["1", "4", "5"]),
+    ],
+    ids=["um passo", "a 3 não troca o 42", "regenerar mantém"],
+)
+def test_rodizio_do_42(cores: list[Cor], acoes: list[str]) -> None:
+    """Só a opção 4 avança a cor do "42".
+
+    Args:
+        cores: Fundo do "42" em cada renderização.
+        acoes: Linhas enviadas ao menu.
+    """
+    conferir_rodizio(cores, acoes, TROCA_DO_42, RODIZIO_DO_42, '"42"')
+
+
+def test_rodizio_do_42_errado() -> None:
+    """Uma opção 4 que não muda o fundo do "42" falha citando o elemento."""
+    with pytest.raises(ValueError, match='tem "42" cinza, esperado âmbar'):
+        conferir_rodizio(
+            [CINZA, CINZA], ["4"], TROCA_DO_42, RODIZIO_DO_42, '"42"'
+        )
+
+
+def test_cor_do_42() -> None:
+    """O fundo do "42" vem da célula F do arquivo; sem "42", falha."""
+    assert cor_do_42(grade(), ler_saida(ARQUIVO)) == CINZA
+    with pytest.raises(ValueError, match='não tem "42"'):
+        cor_do_42(grade(), ler_saida(ANEL))
+
+
+def quadro() -> str:
+    """Um quadro da animação: a parede entre (1,0) e (1,1) ainda fechada.
+
+    Returns:
+        LIMPA_TELA e o desenho, terminado em quebra de linha.
+    """
+    fechada = com_simbolo(
+        grade(caminho=False), [(2, 5), (2, 6), (2, 7)], "━"
+    )
+    return LIMPA_TELA + desenhar(fechada) + "\n"
+
+
+FINAL = ler_saida(ARQUIVO).grade
+COM_MENU = tela_com_menu(grade(caminho=False))
+
+
+@pytest.mark.parametrize(
+    "texto",
+    [quadro() + COM_MENU, quadro() + quadro() + COM_MENU],
+    ids=["um quadro", "dois quadros"],
+)
+def test_quadros(texto: str) -> None:
+    """Quadros sem menu e diferentes do final, depois o final com o menu.
+
+    Args:
+        texto: Saída padrão.
+    """
+    conferir_quadros(renderizacoes(texto, 2), FINAL)
+
+
+@pytest.mark.parametrize(
+    ("texto", "mensagem"),
+    [
+        (COM_MENU, "nenhum quadro"),
+        (quadro()[len(LIMPA_TELA):] + COM_MENU,
+         r"renderizações \[0\] não começam limpando"),
+        (quadro() + "\n" + desenhar(grade(caminho=False)) + "\n"
+         + TEXTO_DO_MENU, r"renderizações \[1\] não começam limpando"),
+        (quadro() + TEXTO_DO_MENU + "\n" + COM_MENU, "seguido do menu"),
+        (quadro() + "\n" + LIMPA_TELA + desenhar(grade()),
+         "final não é seguido"),
+        (quadro() + "\n" + quadro() + TEXTO_DO_MENU,
+         "não é o labirinto do arquivo"),
+        (LIMPA_TELA + desenhar(grade()) + "\n" + COM_MENU,
+         "todos os quadros"),
+        (LIMPA_TELA + desenhar(volta()) + "\n" + COM_MENU,
+         "quadro 0 tem 2x2 células e o labirinto 3x2"),
+    ],
+    ids=["sem animação", "quadro sem limpar a tela",
+         "final sem limpar a tela", "quadro com menu", "final sem menu",
+         "final diferente do arquivo", "quadro igual ao final",
+         "quadro de outro tamanho"],
+)
+def test_quadros_errados(texto: str, mensagem: str) -> None:
+    """Cada desvio da animação falha com a causa.
+
+    Args:
+        texto: Saída padrão.
+        mensagem: Trecho esperado no erro.
+    """
+    with pytest.raises(ValueError, match=mensagem):
+        conferir_quadros(renderizacoes(texto, 2), FINAL)

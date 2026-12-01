@@ -7,10 +7,11 @@ title: Áreas abertas 3x3
 
 Um labirinto é feito de corredores, não de salões. O enunciado transforma isso numa regra
 concreta: nenhum bloco de 3x3 células pode ficar totalmente aberto. O modo Pac-Man abre paredes
-extras e corre o risco de criar um bloco assim, então precisa perguntar à grade, a cada parede
-aberta, se isso aconteceu. Esta página escreve o método que responde, `has_open_3x3`, e o seu
-auxiliar, `_window_open`. Os dois entram na classe `Maze`, depois do `loop_count` da
-[página anterior](./06-contar-ciclos.md), sem import novo.
+extras e corre o risco de criar um bloco assim, então precisa perguntar à grade, depois de abrir
+uma parede, se em volta dela apareceu um bloco aberto. Quem responde é o método
+`find_open_3x3` ("achar um 3x3 aberto"), com o seu auxiliar, `_window_open`. Os dois entram na
+classe `Maze`, depois do `loop_count` da [página anterior](./06-contar-ciclos.md), sem import
+novo.
 
 ## A regra
 
@@ -35,35 +36,78 @@ entre as duas células verdes:
 
 O modo perfeito nunca forma um 3x3 aberto: abrir as 12 paredes entre 9 células criaria ciclos, e
 um labirinto perfeito não tem ciclo nenhum. No modo Pac-Man, o `Braider`
-([parte 8](../08-braider/04-a-regra-do-3x3.md)) abre paredes extras e, depois de cada uma,
-pergunta ao `Maze` se algum 3x3 ficou aberto. Se ficou, ele fecha a parede de volta.
+([parte 8](../08-braider/04-a-regra-do-3x3.md)) abre paredes extras e, depois de cada abertura
+que pode completar um 3x3, pergunta ao `Maze` se algum bloco em volta da célula ficou aberto. Se
+ficou, ele fecha outra parede desse bloco.
 
-## `has_open_3x3`: todas as janelas
-
-```python
-    def has_open_3x3(self) -> bool:
-        for y0 in range(self.height - 2):
-            for x0 in range(self.width - 2):
-                if self._window_open(x0, y0):
-                    return True
-        return False
-```
+## Janelas
 
 Uma **janela** é um bloco 3x3 da grade, identificado pela célula do canto de cima à esquerda,
-`x0,y0`. O método testa todas as janelas possíveis e responde `True` na primeira que estiver
-aberta.
-
-O canto `x0` vai de 0 até `width - 3`, para a janela caber na grade (as colunas `x0`, `x0 + 1` e
-`x0 + 2` precisam existir). `range(self.width - 2)` dá exatamente os números de 0 a
-`width - 3`, porque o `range` para logo **antes** do valor final. O mesmo vale para `y0`.
-
-Numa grade 5x4 há 3 posições para `x0` e 2 para `y0`, ou seja, 3 x 2 = 6 janelas. A figura
-marca em amarelo a que começa em `1,0`:
+`x0,y0`. Para a janela caber na grade, as colunas `x0`, `x0 + 1` e `x0 + 2` precisam existir, então
+`x0` vai de 0 até `width - 3`; o mesmo vale para `y0`, de 0 até `height - 3`. Numa grade 5x4 há 3
+posições para `x0` e 2 para `y0`, ou seja, 3 x 2 = 6 janelas. A figura marca em amarelo a que
+começa em `1,0`:
 
 ![Uma das seis janelas 3 por 3 de uma grade 5 por 4](/img/maze/janelas-5x4.svg)
 
-Numa grade com menos de 3 colunas ou 3 linhas, o `range` fica vazio, nenhuma janela é testada, e
-a resposta é `False`.
+## Só as janelas em volta da célula
+
+Uma grade 100x100 tem 98 x 98 = 9 604 janelas. Conferir todas depois de cada parede aberta seria
+desperdício, porque quase todas não podem ter mudado. O raciocínio:
+
+1. antes da abertura, nenhuma janela está toda aberta: o labirinto perfeito não tem nenhuma, e o
+   `Braider` corrige na hora toda abertura que completa uma;
+2. abrir uma parede muda só aquela parede. Uma janela que não a tem por dentro continua com as
+   mesmas 12 paredes internas, e continua com pelo menos uma fechada;
+3. então só uma janela que tem a parede aberta por dentro pode ter ficado toda aberta. Essa janela
+   contém as duas células da parede, e em particular a célula que o `Braider` acabou de abrir.
+
+Basta, portanto, olhar as janelas que contêm essa célula. Para a janela conter a célula `x,y`, o
+canto `x0` precisa estar em `x − 2`, `x − 1` ou `x` (a célula fica na terceira, na segunda ou na
+primeira coluna da janela), e o mesmo vale para `y0`. São no máximo 3 x 3 = 9 janelas. Numa grade
+5x5, para a célula `2,2` (em laranja), as 9 janelas, cada uma em amarelo, com o canto na legenda:
+
+![As 9 janelas 3 por 3 que contêm a célula 2,2 de uma grade 5 por 5](/img/maze/janelas-da-celula.svg)
+
+Perto da borda, algumas dessas posições não cabem na grade. Para a célula `0,1`, o canto `x0`
+só pode ser 0 (as posições −2 e −1 ficam fora), e `y0` pode ser 0 ou 1 (−1 fica fora): sobram
+2 janelas.
+
+![As 2 janelas 3 por 3 que contêm a célula 0,1 de uma grade 5 por 5](/img/maze/janelas-da-borda.svg)
+
+## `find_open_3x3`: as janelas de uma célula
+
+```python
+    def find_open_3x3(self, cell: Cell) -> Cell | None:
+        for y0 in range(max(cell.y - 2, 0), min(cell.y, self.height - 3) + 1):
+            for x0 in range(max(cell.x - 2, 0),
+                            min(cell.x, self.width - 3) + 1):
+                if self._window_open(x0, y0):
+                    return Cell(x0, y0)
+        return None
+```
+
+Os dois `range` são a conta acima escrita em Python:
+
+- o primeiro canto é `cell.y - 2`, mas nunca menos que 0: `max(cell.y - 2, 0)`;
+- o último é `cell.y`, mas nunca mais que `height - 3`, o último canto que cabe:
+  `min(cell.y, self.height - 3)`;
+- o `+ 1` existe porque o `range` para logo **antes** do valor final.
+
+Para a célula `0,1` da grade 5x5: `y0` vai de `max(-1, 0) = 0` até `min(1, 2) = 1`, e `x0` de
+`max(-2, 0) = 0` até `min(0, 2) = 0`. São as 2 janelas da figura.
+
+Numa grade com menos de 3 linhas, `height - 3` é negativo, o `range` fica vazio, nenhuma janela é
+testada, e a resposta é `None`. O mesmo vale para menos de 3 colunas.
+
+O método devolve o canto `Cell(x0, y0)` da primeira janela aberta, linha por linha, ou `None`
+quando nenhuma está; o tipo `Cell | None` da assinatura diz isso. O `Braider` usa o canto para
+achar o centro da janela, a célula `x0 + 1, y0 + 1`
+([parte 8](../08-braider/04-a-regra-do-3x3.md)).
+
+Uma parede tem duas células, e as janelas que a contêm por dentro são no máximo 6, todas entre
+as 9 de qualquer uma das duas células. Receber a célula, em vez da parede, deixa a assinatura
+mais simples ao custo de até 3 janelas conferidas à toa; é escolha do projeto.
 
 ## `_window_open`: uma janela
 
@@ -103,17 +147,8 @@ coerência, anota a mesma parede como fechada.
 
 O `return False` sai na **primeira** parede fechada encontrada. Num labirinto, quase toda janela
 tem uma parede fechada logo no começo, então a maioria custa uma ou duas leituras, em vez de 12.
-
-Isso importa porque o `Braider` chama `has_open_3x3` depois de **cada** parede que abre, e cada
-chamada percorre todas as janelas. Numa grade 100x100 são 98 x 98 = 9 604 janelas por chamada;
-com a saída antecipada, uma chamada leva poucos milissegundos.
-
-### Por que olhar a grade inteira
-
-Uma parede aberta só pode criar um 3x3 aberto nas janelas que a contêm, e bastaria olhar essas.
-Seria mais rápido, mas exige calcular quais janelas tocam a parede, inclusive perto das bordas.
-É uma escolha do projeto percorrer todas: o código fica mais simples de ler e de conferir, e com
-a saída antecipada já é rápido o bastante.
+Com no máximo 9 janelas por chamada, `find_open_3x3` faz poucas leituras em qualquer tamanho de
+grade.
 
 ## Experimente
 
@@ -134,16 +169,26 @@ for y in range(3):
         if y < 2:
             maze.open_wall(Cell(x, y), Direction.SOUTH)
 print([maze.walls(cell) for cell in maze.cells()])
-print(maze.has_open_3x3(), maze.loop_count())
+print(maze.find_open_3x3(Cell(1, 1)), maze.loop_count())
 maze.close_wall(Cell(1, 1), Direction.EAST)
-print(maze.has_open_3x3())
+print(maze.find_open_3x3(Cell(1, 1)))
+
+big = Maze(5, 5, Pattern42.for_size(5, 5))
+for y in range(3):
+    for x in range(3):
+        if x < 2:
+            big.open_wall(Cell(x, y), Direction.EAST)
+        if y < 2:
+            big.open_wall(Cell(x, y), Direction.SOUTH)
+print(big.find_open_3x3(Cell(2, 2)), big.find_open_3x3(Cell(3, 3)))
 EOF
 ```
 
 ```text
 [9, 1, 3, 8, 0, 2, 12, 4, 6]
-True 4
-False
+Cell(x=0, y=0) 4
+None
+Cell(x=0, y=0) None
 ```
 
 - O laço abre as 12 paredes internas de uma grade 3x3, com a mesma regra de "Leste das duas
@@ -151,5 +196,10 @@ False
 - Na primeira linha impressa, as células vêm na ordem de `cells()`, linha por linha. A do meio,
   `1,1`, vale `0`: as quatro paredes abertas. Os cantos guardam só as duas paredes da borda
   (`9` = Norte + Oeste no canto de cima à esquerda).
-- `loop_count` dá 4: os quatro quadrados 2x2 dentro do bloco.
-- Fechar uma única parede, o Leste de `1,1`, já basta para o bloco deixar de ser aberto.
+- `find_open_3x3` devolve o canto da janela aberta, `Cell(x=0, y=0)`, o jeito como o Python
+  mostra uma `Cell` ([parte 4](../04-value-objects/04-cell.md)). `loop_count` dá 4: os quatro
+  quadrados 2x2 dentro do bloco.
+- Fechar uma única parede, o Leste de `1,1`, já basta para o bloco deixar de ser aberto: `None`.
+- Na grade 5x5, o mesmo bloco aberto ocupa as colunas e as linhas 0 a 2. A célula `2,2` está
+  nele, e a resposta é o canto `0,0`. A célula `3,3` fica fora dele: nenhuma das 9 janelas dela
+  está aberta, e a resposta é `None`, mesmo com um bloco aberto na grade.

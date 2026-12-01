@@ -7,7 +7,7 @@ title: fullmatch e o limite de dígitos
 
 A expressão regular `_INTEGER` da [página anterior](./02-inteiros-sem-surpresa.md) descreve a
 forma de um inteiro aceito, mas ainda falta usá-la direito e tratar o caso dos textos gigantes,
-que o `int()` recusa com uma mensagem enorme. Esta página escreve o método `to_int` do
+que o `int()` recusa com uma mensagem enorme. As duas coisas ficam no método `to_int` do
 `ValueParser`: a conferência do texto inteiro, o limite de dígitos e o que a exceção carrega.
 
 ## `fullmatch`: o texto inteiro

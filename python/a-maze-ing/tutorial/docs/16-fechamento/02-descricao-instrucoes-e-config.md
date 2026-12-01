@@ -7,7 +7,7 @@ title: Descrição, instruções e config
 
 Quem abre o README de um projeto desconhecido pergunta primeiro: o que é isto, como eu rodo e
 como eu configuro. As três primeiras seções respondem nessa ordem. O texto completo de cada uma
-está no [README completo](./05-o-readme-completo.md); esta página explica o que entra e por quê.
+está no [README completo](./05-o-readme-completo.md).
 
 ## Description
 
@@ -34,10 +34,16 @@ diz **o que é** e, quando cabe, **a regra** que a define:
 - **Output file**: um dígito hexadecimal por célula, depois a entrada, a saída e o caminho mais
   curto;
 - **Display**: como o labirinto é desenhado (caracteres de caixa e cores de 24 bits sobre fundo
-  branco) e as quatro opções do menu;
+  branco) e as cinco opções do menu, entre elas a cor do "42";
+- **Three generation algorithms**: o *recursive backtracker*, o padrão, e os de Kruskal e de Prim,
+  escolhidos pela chave opcional `ALGORITHM` ([parte 15](../15-bonus/03-varios-algoritmos.md));
+- **Animation**: a chave `ANIMATION=True` mostra as paredes abrindo durante a geração
+  ([parte 15](../15-bonus/04-a-animacao.md));
 - **Reusable module**: o pacote `mazegen` e os dois arquivos que o distribuem.
 
-O avaliador usa essa lista como roteiro: cada item é algo que ele vai querer ver funcionando.
+A lista serve de roteiro para quem confere o projeto: cada item é algo que se pode ver
+funcionando. O tópico do modo Pac-Man já diz "no real dead end at all", o bônus do tabuleiro sem
+becos ([parte 15](../15-bonus/02-o-tabuleiro-sem-becos.md)).
 
 ## Instructions
 
@@ -53,13 +59,14 @@ na tela:
 - **o que o `make run` faz por baixo**: é o mesmo que `python3 a_maze_ing.py config.txt`, com o
   Python do `.venv`;
 - **como usar outro arquivo de configuração**: `.venv/bin/python a_maze_ing.py my_config.txt`;
-- **a tabela das opções do menu**, de `1` a `4`;
+- **a tabela das opções do menu**, de `1` a `5`: regenerar, mostrar ou esconder o caminho, trocar
+  a cor das paredes, trocar a cor do "42" (com as quatro cores da sequência) e sair;
 - **a tabela das outras regras do `Makefile`**, o arquivo de atalhos de comandos
   ([parte 3](../03-ambiente/02-makefile-instalar-e-rodar.md)): `lint`, `lint-strict`, `debug`,
   `clean` e `build`.
 
 O comando `python3 a_maze_ing.py config.txt` aparece escrito por extenso: é o comando que o
-enunciado manda executar, e o avaliador procura por ele.
+enunciado manda executar, e quem lê o README procura por ele.
 
 Para rodar com outro arquivo, o README manda usar `.venv/bin/python`, o Python do ambiente
 virtual que o `make install` cria e que todas as regras do `Makefile` usam. Assim o comando roda
@@ -77,15 +84,21 @@ tem cinco partes.
    linhas em branco são puladas; coordenadas no formato `x,y`, com `x` a coluna e `y` a linha,
    contando de 0 a partir do canto de cima à esquerda.
 2. **A tabela das chaves**: as seis obrigatórias do enunciado (`WIDTH`, `HEIGHT`, `ENTRY`,
-   `EXIT`, `OUTPUT_FILE`, `PERFECT`) e a opcional `SEED`, que este projeto acrescentou, cada uma
-   com os valores aceitos.
+   `EXIT`, `OUTPUT_FILE`, `PERFECT`) e as três opcionais que este projeto acrescentou, cada uma
+   com os valores aceitos e o padrão: `SEED` ([parte 11](../11-configuracao/01-o-value-object-maze-config.md)),
+   `ALGORITHM` (`backtracker`, o padrão, `kruskal` ou `prim`) e `ANIMATION` (`True` ou `False`, o
+   padrão). O enunciado permite chaves a mais e dá como exemplo justamente "seed, algoritmo, modo
+   de exibição".
 3. **As regras de leitura**, todas decididas na [parte 11](../11-configuracao/06-linha-a-linha.md):
-   - chaves e `True`/`False` em maiúsculas ou minúsculas;
+   - chaves, `True`/`False` e nomes de algoritmo em maiúsculas ou minúsculas (`algorithm=Prim`
+     vale);
    - espaços em volta da chave e do valor ignorados;
    - a linha dividida no **primeiro** `=`;
    - chave desconhecida ignorada; chave repetida vale a **última**;
    - um `#` depois de um valor faz parte do valor (que então fica inválido);
    - todas as chaves que faltam listadas num único erro;
+   - `ALGORITHM` e `ANIMATION` opcionais, mas, quando presentes, só com os valores da tabela:
+     qualquer outro é um erro ([parte 15](../15-bonus/03-varios-algoritmos.md#a-chave-algorithm));
    - os limites: tamanho de 1 a 100, entrada diferente da saída e fora do "42", e o tamanho
      mínimo para o modo Pac-Man (parte 11, [regras 1 a 3](../11-configuracao/03-a-ordem-das-validacoes.md)
      e [4 a 7](../11-configuracao/04-o-42-e-o-arquivo-completo.md)).
@@ -95,7 +108,9 @@ tem cinco partes.
    impressa quando o programa recebe zero ou mais de um argumento: ela começa com `Usage:`, no
    formato tradicional dos programas de terminal
    ([parte 14](../14-menu-e-main/04-o-composition-root.md)).
-5. **O `config.txt` do repositório**, inteiro, num bloco de código.
+5. **O `config.txt` do repositório**, inteiro, num bloco de código. Ele termina com as linhas
+   `# ALGORITHM=prim` e `# ANIMATION=True` comentadas, cada uma com um comentário que diz o que
+   faz: quem quiser experimentar um bônus tira o `#`.
 
 Várias dessas regras são escolhas do projeto (o limite de 100, a chave repetida que vale a
 última, a chave desconhecida ignorada), e não do enunciado. Por isso mesmo precisam estar

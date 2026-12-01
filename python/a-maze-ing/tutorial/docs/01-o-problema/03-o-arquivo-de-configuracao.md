@@ -62,7 +62,7 @@ entrada `0,0` é o canto de cima à esquerda e a saída `19,14` é o canto de ba
 ## A semente (`SEED`)
 
 O labirinto é **sorteado**: cada execução gera um labirinto diferente. Mas o enunciado exige que
-dê para **repetir** um labirinto, por exemplo para mostrar o mesmo resultado na avaliação.
+dê para **repetir** um labirinto, por exemplo para mostrar o mesmo resultado a outra pessoa.
 
 O sorteio de um computador não é aleatório de verdade: ele sai de uma conta que parte de um
 número inicial, a **semente**. Mesma semente, mesma sequência de sorteios, mesmo labirinto.

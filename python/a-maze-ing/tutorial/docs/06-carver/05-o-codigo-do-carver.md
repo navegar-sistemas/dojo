@@ -7,8 +7,8 @@ title: O código do Carver
 
 Com a pilha `stack` e o conjunto `visited` prontos, ambos começando só com a entrada
 ([página anterior](./07-a-assinatura-do-carver.md)), falta o laço que derruba as paredes:
-olhar o topo da pilha, recuar quando não há vizinha nova e avançar quando há. Esta página
-escreve esse laço e mostra o arquivo `mazegen/services/carver.py` inteiro.
+olhar o topo da pilha, recuar quando não há vizinha nova e avançar quando há. Com esse laço, o
+arquivo `mazegen/services/carver.py` fica completo.
 
 ## O topo e as opções
 

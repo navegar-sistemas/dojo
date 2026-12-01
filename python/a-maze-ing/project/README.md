@@ -11,7 +11,7 @@ output file in hexadecimal and shows it in the terminal.
   cells, no loop.
 - **Pac-Man mode** (`PERFECT=False`, the default): a fully connected board
   with loops, open corners and centre, at least two independent routes and
-  at most two real dead ends (none in every maze measured).
+  no real dead end at all.
 - **The "42"**: 18 fully closed cells draw a "42" in the middle of every
   maze of at least 9x7 cells; smaller mazes are generated without it and
   the program prints `Error: maze too small for the "42" pattern`.
@@ -19,7 +19,12 @@ output file in hexadecimal and shows it in the terminal.
   and the shortest path from entry to exit as `N`/`E`/`S`/`W` letters.
 - **Display**: the maze is drawn with box-drawing characters and 24-bit
   ANSI colours on a white background, followed by a menu to regenerate it,
-  show or hide the shortest path, rotate the wall colours and quit.
+  show or hide the shortest path, rotate the wall colours, rotate the
+  colours of the "42" and quit.
+- **Three generation algorithms**: recursive backtracker (default),
+  Kruskal and Prim, chosen with the optional `ALGORITHM` key.
+- **Animation**: with `ANIMATION=True` the walls are drawn opening while
+  the maze is generated.
 - **Reusable module**: the generator lives in the `mazegen` package,
   shipped as `mazegen-1.0.0-py3-none-any.whl` and `mazegen-1.0.0.tar.gz`.
 
@@ -47,7 +52,8 @@ After each drawing the menu reads one choice:
 | `1` | generate a new maze and write it to `OUTPUT_FILE` |
 | `2` | show or hide the shortest path |
 | `3` | rotate the wall colours (charcoal, orange, green, blue) |
-| `4` | quit with exit code 0 |
+| `4` | rotate the colours of the "42" (grey, amber, purple, teal) |
+| `5` | quit with exit code 0 |
 
 Other rules of the `Makefile`:
 
@@ -74,16 +80,20 @@ blank lines are skipped. Coordinates are `x,y`, where `x` is the column and
 | `OUTPUT_FILE` | yes | path of the output file, not empty |
 | `PERFECT` | yes | `True` or `False` |
 | `SEED` | no | integer; the same seed gives the same sequence of mazes |
+| `ALGORITHM` | no | `backtracker` (default), `kruskal` or `prim` |
+| `ANIMATION` | no | `True` or `False` (default); `True` animates every generation |
 
 Reading rules:
 
-- keys and booleans are accepted in any case (`width=20`, `perfect=true`);
+- keys, booleans and algorithm names are accepted in any case
+  (`width=20`, `perfect=true`, `algorithm=Prim`);
 - spaces around the key and the value are ignored; the line is split at
   the first `=`;
 - an unknown key is ignored; a repeated key keeps its last value;
 - a `#` after a value is part of the value, which then is invalid;
 - every missing mandatory key is listed in one error;
 - `SEED` is optional: without it every run draws a different maze;
+- `ALGORITHM` and `ANIMATION` are optional; any other value is an error;
 - `WIDTH` and `HEIGHT` go from 1 to 100; `ENTRY` and `EXIT` must differ and
   stay off the "42"; `PERFECT=False` needs
   `(WIDTH - 1) x (HEIGHT - 1) >= 2`.
@@ -110,26 +120,42 @@ OUTPUT_FILE=maze.txt
 PERFECT=False
 # Uncomment to get the same maze on every run
 # SEED=42
+# Algorithm of the perfect maze: backtracker (default), kruskal or prim
+# ALGORITHM=prim
+# Uncomment to watch the walls open while the maze is generated
+# ANIMATION=True
 ```
 
 ## Algorithm
 
-- **Perfect maze: iterative recursive backtracker.** A randomised
-  depth-first search with an explicit stack starts at the entry and never
-  enters the "42". A stack and a list of neighbours are the whole
-  structure, every cell enters and leaves the stack once, and the
+- **Perfect maze: iterative recursive backtracker (default).** A
+  randomised depth-first search with an explicit stack starts at the entry
+  and never enters the "42". A stack and a list of neighbours are the
+  whole structure, every cell enters and leaves the stack once, and the
   corridors come out long with few dead ends: on 20x15, seeds 1 to 100,
-  24 to 37 real dead ends, against 74 to 95 for Kruskal and 77 to 97 for
-  Prim. Fewer dead ends mean fewer walls to open in Pac-Man mode.
-- **Pac-Man board: braiding.** The same perfect maze, then one wall opened
-  in every dead end, in random order, and, when still needed, random extra
-  walls until there are 2 loops. With more than 2 real dead ends or fewer
-  than 2 loops the generator rebuilds the grid, up to 20 attempts.
+  24 to 37 real dead ends, against 74 to 95 for Kruskal and 74 to 98 for
+  Prim. That is why it is the default: long corridors read well on screen
+  and fewer dead ends mean fewer walls to open in Pac-Man mode.
+- **Other perfect mazes: Kruskal and Prim.** `ALGORITHM=kruskal` opens
+  the inner walls in random order whenever they join two separate trees
+  (a union-find in a dictionary); `ALGORITHM=prim` grows one tree from
+  the entry through a random wall of its frontier. Both give shorter
+  corridors and more dead ends than the backtracker.
+- **Pac-Man board: braiding.** The perfect maze of the chosen algorithm,
+  then one wall opened in every real dead end, in random order, and, when
+  still needed, random extra walls until there are 2 loops. Every maze
+  comes out with no real dead end and at least 2 loops, so there is no
+  retry and no failure.
 - **No open 3x3 area.** A perfect maze is a tree and cannot hold an open
-  3x3 block, which would contain cycles. In Pac-Man mode, after each wall
-  is opened, `Maze.has_open_3x3` scans every 3x3 window of the grid; when
-  one has its 12 inner walls open, `close_wall` undoes the opening.
-  The test suite checks 100 seeds and runs `maze_analyzer.py` on them.
+  3x3 block, which would contain cycles. In Pac-Man mode, after a dead end
+  is opened, `Maze.find_open_3x3` looks at the up to 9 windows around it;
+  when one has its 12 inner walls open, the wall between its centre and
+  its north cell is closed. The dead end is a corner of that window, and
+  the two cells of the closed wall keep at least 2 passages, so no dead
+  end comes back. The extra walls cannot complete a 3x3: a window with 11
+  open inner walls already holds 3 loops, and the opening stops at 2.
+  The test suite checks 100 seeds per algorithm and runs
+  `maze_analyzer.py` on them.
 - **Shortest path**: breadth-first search from the entry, neighbours in
   the order N, E, S, W.
 - **The "42"**: two 3x5 glyphs with a free column between them, 7x5 in
@@ -150,7 +176,7 @@ MazeError. Install it with:
     pip install mazegen-1.0.0-py3-none-any.whl
 
 MazeGenerator(width, height, entry=(0, 0), exit=None, perfect=False,
-seed=None) takes:
+seed=None, algorithm="backtracker") takes:
 
     width (int, required): number of columns, 1 to 100, e.g. 20.
     height (int, required): number of rows, 1 to 100, e.g. 15.
@@ -160,19 +186,23 @@ seed=None) takes:
         e.g. (19, 14); None means the bottom-right cell.
     perfect (bool, default False): True builds a perfect maze, with
         exactly one path between any two cells; False builds a
-        Pac-Man board, with loops and at most two dead ends; e.g. True.
+        Pac-Man board, with at least two loops and no dead end; e.g. True.
     seed (int | None, default None): seed of the random source, e.g. 42;
         the same seed gives the same sequence of mazes; None gives a
         different one on every run.
+    algorithm (str, default "backtracker"): algorithm that carves the
+        perfect maze, "backtracker", "kruskal" or "prim"; the Pac-Man
+        board starts from that perfect maze; e.g. "prim".
 
 The constructor raises MazeError when a parameter has the wrong type
 (width, height or seed not an int, entry or exit not a tuple of two
 ints, perfect not a bool) or an impossible value: width or height
 outside 1..100, entry or exit outside the grid or on the "42", entry
-equal to exit, or perfect=False with (width - 1) * (height - 1) < 2.
-The message names the parameter.
+equal to exit, perfect=False with (width - 1) * (height - 1) < 2, or
+an algorithm other than the three above. The message names the
+parameter.
 
-Each call to generate() builds a new maze and fills:
+Each call to generate(on_step=None) builds a new maze and fills:
 
     grid (list[list[int]]): height rows of width integers; grid[y][x]
         holds the closed walls of cell (x, y) as bits N=1, E=2, S=4,
@@ -181,8 +211,9 @@ Each call to generate() builds a new maze and fills:
     solution (str): the shortest path from entry to exit, one letter
         N, E, S or W per step.
 
-With perfect=False, generate() raises MazeError if 20 attempts in a
-row fail to build a Pac-Man board.
+on_step, when given, is called after every wall change with the grid
+being built, in the same format as grid, to be read during the call
+only; it serves to animate the generation and does not change the maze.
 
 pattern (set[tuple[int, int]]) holds the (x, y) cells of the "42" from
 the constructor on. It is empty when the maze is smaller than 9x7 and
@@ -193,7 +224,7 @@ Example:
 ```python
 from mazegen import MazeGenerator
 
-gen = MazeGenerator(width=20, height=15, seed=42)
+gen = MazeGenerator(width=20, height=15, seed=42, algorithm="prim")
 gen.generate()
 walls = gen.grid[0][0]
 print("north wall of (0, 0) closed:", bool(walls & 1))
@@ -210,32 +241,44 @@ print(gen.solution)
   carver, the solver, the braider, the public generator, the application
   utilities, the configuration, the output file, the drawing, the menu and
   the closing checks. The plan kept its order; the checks of each task
-  were tightened as the test suite grew.
+  were tightened as the test suite grew. The bonuses came after the
+  mandatory part was complete: the braiding was rewritten so that no dead
+  end is ever left, then the Kruskal and Prim carvers, the animation and
+  the colours of the "42" were added on top of the same layers.
 - **What worked well**: one convention for coordinates (`x,y` everywhere),
   the layers that keep files and terminal I/O at the edges, and the
   acceptance commands written next to each task.
-- **What could improve**: the 3x3 check scans the whole grid after every
-  opening; checking only the windows around the opened wall would be
-  faster.
+- **What could improve**: the animation redraws the whole maze on every
+  frame; redrawing only the cells that changed would allow more frames
+  on large mazes.
 - **Tools**: Python 3, `venv`, `flake8`, `mypy`, `build`, `make`, `git`,
   pytest-bdd for the test suite and the `maze_analyzer.py` given with the
   subject.
 
 ## Bonus
 
-The Pac-Man board (`PERFECT=False`, the default) came out with no real
-dead end in every maze measured (seeds 1 to 100 in 9x7, 20x15 and 40x30):
-the braiding opens one wall in every dead end. The code only guarantees
-at most two, because a wall that would open a 3x3 area is never opened.
-Only the 2 dead ends walled in by the "42" remain, and the analyzer does
-not count them. Check it with:
+Four bonuses, each checked on the output file or on the screen:
 
-```sh
-python3 maze_analyzer.py maze.txt --max-dead-ends 0
-```
+- **No dead end** (`PERFECT=False`, the default): every Pac-Man board is
+  perfectly braided; only the 2 cells walled in by the "42" have a single
+  passage, and the analyzer does not count them. With any algorithm:
 
-The verdict starts with `Pac-Man-USABLE` and ends with
-`no real dead-end -> bonus-grade (perfectly braided).`
+  ```sh
+  python3 maze_analyzer.py maze.txt --max-dead-ends 0
+  ```
+
+  The verdict starts with `Pac-Man-USABLE` and ends with
+  `no real dead-end -> bonus-grade (perfectly braided).`
+- **Three algorithms**: `ALGORITHM=backtracker`, `kruskal` or `prim`. With
+  the same `SEED`, each one draws a different maze, and each one passes
+  the analyzer in both modes (`PERFECT maze` and `Pac-Man-USABLE`).
+- **Animation**: `ANIMATION=True` draws about 60 frames of every generation
+  in the terminal before the final maze. The animation only reads the
+  grid: with the same `SEED`, the output file is byte for byte the same
+  with `ANIMATION=True` and `ANIMATION=False`.
+- **Colours of the "42"**: menu option `4` rotates the background of the
+  "42" through grey, amber, purple and teal; the colour stays when the
+  maze is regenerated.
 
 ## Resources
 
@@ -265,5 +308,6 @@ The verdict starts with `Pac-Man-USABLE` and ends with
 | reviewing the specification for gaps and contradictions | the task list and the acceptance commands |
 | suggesting test cases for the configuration errors | the configuration scenarios of the test suite |
 | explaining `mypy --strict` messages | `mazegen/` and `amazeing/` type hints |
+| drafting the bonuses and the proof that the braiding leaves no dead end | `mazegen/services/`, `mazegen/entities/maze.py`, `amazeing/ui/` |
 
 Every line of the project was reviewed and can be explained by its author.

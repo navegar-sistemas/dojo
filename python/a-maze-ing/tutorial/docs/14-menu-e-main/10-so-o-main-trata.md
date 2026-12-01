@@ -7,8 +7,8 @@ title: Só o main trata
 
 A barreira de erros ([página anterior](./05-a-barreira-de-erros.md)) é um `try` que fica no
 `main`, no topo do programa. Nenhuma outra classe trata os erros que levanta: o `FileConfigRepository`,
-o `GenerateMaze` e o gerador só os deixam subir. Esta página explica por que a decisão fica num
-lugar só e mostra os erros que o `main` já conhece.
+o `GenerateMaze` e o gerador só os deixam subir. A decisão do que mostrar ao usuário, e com qual
+código sair, fica num lugar só.
 
 ## Por que só o `main` trata
 

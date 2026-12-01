@@ -7,7 +7,7 @@ title: Booleanos
 
 `PERFECT=True` escolhe o tipo de labirinto (perfeito ou tabuleiro de Pac-Man) e chega ao
 programa como texto. Ele precisa virar o booleano `True` ou `False`, o tipo do Python que só
-tem esses dois valores. Esta página mostra o conversor `to_bool` do `ValueParser`, a classe de
+tem esses dois valores. Quem converte é o `to_bool`, do `ValueParser`, a classe de
 conversores começada na [página 3](./02-inteiros-sem-surpresa.md).
 
 ## A armadilha do `bool()`

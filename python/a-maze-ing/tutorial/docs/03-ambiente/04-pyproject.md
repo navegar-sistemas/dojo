@@ -128,7 +128,7 @@ error: Module "typing" has no attribute "Self"  [attr-defined]
 ```
 
 Sem essa linha, o mypy aceitaria o `Self` num `.venv` com Python 3.11 ou mais novo, e o programa
-quebraria no Python 3.10 do avaliador.
+quebraria numa máquina com Python 3.10.
 
 `exclude` lista as pastas que o mypy não deve conferir: o `.venv` (o código das ferramentas
 instaladas, que não é do projeto) e as pastas temporárias do build. Cada item é uma **expressão

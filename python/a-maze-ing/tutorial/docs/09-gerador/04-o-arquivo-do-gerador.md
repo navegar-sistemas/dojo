@@ -5,10 +5,10 @@ title: O arquivo do gerador
 
 # O arquivo do gerador
 
-Depois do laço de tentativas da [página anterior](./03-generate.md), a variável `maze` guarda um
-labirinto aceito, mas ele ainda está nos tipos internos do pacote (`Maze`, `Cell`). Falta calcular
-o caminho mais curto e entregar o resultado em tipos simples, que é o que a fachada promete. Esta
-página fecha o método `generate()` e mostra o arquivo `mazegen/generator.py` inteiro.
+Depois de cavar e trançar ([página anterior](./03-generate.md)), a variável `maze` guarda o
+labirinto pronto, mas ele ainda está nos tipos internos do pacote (`Maze`, `Cell`). Falta calcular
+o caminho mais curto e entregar o resultado em tipos simples, que é o que a fachada promete. Duas
+linhas fecham o método `generate()` e, com elas, o arquivo `mazegen/generator.py`.
 
 ## Resolver e publicar
 
@@ -33,10 +33,9 @@ saem do pacote.
 
 Juntando as constantes e a assinatura ([página 2](./10-construtor-e-atributos.md)), as funções
 `_is_int` e `_is_point` e as conferências do construtor ([página 3](./02-validar-os-parametros.md))
-e o laço de tentativas
-([página 4](./03-generate.md)). Os imports trazem cada peça das partes 4 a 8; do módulo do
-`Braider` vêm também as constantes `MAX_DEAD_ENDS` e `MIN_LOOPS`. A docstring da classe (o texto
-entre `"""` abaixo de `class MazeGenerator:`) descreve os três atributos públicos.
+e o `generate()` ([página 4](./03-generate.md)). Os imports trazem cada peça das partes 4 a 8. A
+docstring da classe (o texto entre `"""` abaixo de `class MazeGenerator:`) descreve os três
+atributos públicos, e a de `generate()` registra que todas as chamadas usam o mesmo sorteador.
 
 ```python title="mazegen/generator.py"
 """Public facade of the package: MazeGenerator."""
@@ -45,7 +44,7 @@ import random
 
 from mazegen.entities.maze import Maze
 from mazegen.errors import MazeError
-from mazegen.services.braider import MAX_DEAD_ENDS, MIN_LOOPS, Braider
+from mazegen.services.braider import Braider
 from mazegen.services.carver import Carver
 from mazegen.services.solver import Solver
 from mazegen.value_objects.cell import Cell
@@ -53,7 +52,6 @@ from mazegen.value_objects.pattern42 import Pattern42
 
 MIN_SIZE = 1
 MAX_SIZE = 100
-MAX_ATTEMPTS = 20
 
 
 def _is_int(value: object) -> bool:
@@ -155,25 +153,13 @@ class MazeGenerator:
     def generate(self) -> None:
         """Build a new maze and fill grid and solution.
 
-        Every attempt and every call draws from the same random source, so
-        a seed repeats the whole sequence of mazes.
-
-        Raises:
-            MazeError: MAX_ATTEMPTS attempts in a row failed to build a
-                Pac-Man board.
+        Every call draws from the same random source, so a seed repeats
+        the whole sequence of mazes.
         """
-        for _ in range(MAX_ATTEMPTS):
-            maze = Maze(self._width, self._height, self._pattern42)
-            Carver().carve(maze, self._entry, self._rng)
-            if self._perfect:
-                break
+        maze = Maze(self._width, self._height, self._pattern42)
+        Carver().carve(maze, self._entry, self._rng)
+        if not self._perfect:
             Braider().braid(maze, self._rng)
-            if (len(maze.dead_ends()) <= MAX_DEAD_ENDS
-                    and maze.loop_count() >= MIN_LOOPS):
-                break
-        else:
-            raise MazeError("could not build a Pac-Man board after "
-                            f"{MAX_ATTEMPTS} attempts")
         self.solution = Solver().shortest_path(maze, self._entry, self._exit)
         self.grid = maze.rows()
 ```
@@ -209,7 +195,7 @@ EOF
 
 ```text
 [] '' 18
-15 20 SSEEESSSSSENNNESSSSEESSSSEESSEEEENNESSEEEEE
+15 20 SSSSSESWSSESESSSSEEESEEEEENENNEEEESSESEEE
 False
 True
 ```
@@ -265,10 +251,10 @@ perfect=False needs (width - 1) x (height - 1) >= 2 for a Pac-Man board, got 2x2
 entry (6, 5) lies on the "42" pattern
 ```
 
-- A lista tem dez dicionários, um por tentativa. `kwargs` é só o nome da variável, comum em
+- A lista tem dez dicionários, um por caso. `kwargs` é só o nome da variável, comum em
   Python para isto: vem de *keyword arguments*, "argumentos com nome".
 - `MazeGenerator(**kwargs)`: os dois asteriscos desmontam o dicionário e passam cada chave como um
   parâmetro com nome. `{"width": 0, "height": 15}` vira `MazeGenerator(width=0, height=15)`.
-- Cada tentativa levanta um `MazeError`, e o `except` imprime só a mensagem.
+- Cada caso levanta um `MazeError`, e o `except` imprime só a mensagem.
 - Em 20x15, o canto de cima à esquerda do "42" fica na célula `6,5`: por isso a última entrada é
   recusada.

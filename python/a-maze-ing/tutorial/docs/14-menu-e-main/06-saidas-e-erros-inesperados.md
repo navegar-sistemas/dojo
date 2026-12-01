@@ -9,11 +9,11 @@ A barreira de erros do `main` ([página 7](./05-a-barreira-de-erros.md)) transfo
 erros conhecidos, de configuração, de gravação e do gerador, em uma linha `Error: ...` e
 código 1. Sobram dois casos: o usuário que quer sair no meio (Ctrl+C, Ctrl+D) e o erro que
 ninguém previu, um defeito do código. Os dois também não podem terminar num traceback.
-Esta página mostra os dois `except` que cuidam deles e por que a ordem dos `except` importa.
+Dois `except` cuidam deles, e a ordem dos `except` importa.
 
 ```python
     except (KeyboardInterrupt, EOFError):
-        # Keeps the shell prompt off the "Choice? (1-4): " line.
+        # Keeps the shell prompt off the "Choice? (1-5): " line.
         print()
         return EXIT_OK
     except Exception as error:
@@ -30,17 +30,17 @@ sempre parado no `input` do menu). **Ctrl+D**, num terminal de Linux ou macOS, a
 entrada acabou; o `input` levanta `EOFError`. O mesmo acontece quando o texto de um pipe acaba.
 
 Nenhum dos dois é erro: o usuário quis sair. O projeto escolheu terminar com código 0, sem nada
-na stderr, como na opção `4`. Muitos programas terminam com o código 130 no Ctrl+C: é a
+na stderr, como na opção `5`. Muitos programas terminam com o código 130 no Ctrl+C: é a
 convenção dos terminais do Linux e do macOS para "interrompido", 128 mais o número do sinal que
 o Ctrl+C envia ao programa (um **sinal** é um aviso que o sistema manda a um programa em
 execução, identificado por um número; o do Ctrl+C é o `SIGINT`, sinal 2). Aqui, sair pelo Ctrl+C
 é tratado como sair
-pela opção `4`.
+pela opção `5`.
 
-O `print()` imprime só uma quebra de linha. O usuário estava parado em `Choice? (1-4): `, sem
+O `print()` imprime só uma quebra de linha. O usuário estava parado em `Choice? (1-5): `, sem
 quebra no fim; sem o `print()`, o prompt do terminal apareceria colado na pergunta do menu. É o
 que diz o comentário em inglês acima dele: "mantém o prompt do shell fora da linha
-`Choice? (1-4): `".
+`Choice? (1-5): `".
 
 O Experimente no fim da página mostra isso com `< /dev/null`, que liga a entrada do programa a
 um arquivo vazio: o primeiro `input` já encontra o fim da entrada.
@@ -83,7 +83,7 @@ linha de uso e devolve 1.
 
 Os `import` do topo também ficam fora. Se a pasta `amazeing/` não estiver ao lado do script, o
 Python falha com `ModuleNotFoundError` antes de o `main` existir. Isso só acontece com uma
-instalação incompleta, e a [parte 15](../15-fechamento/08-o-roteiro-da-avaliacao.md) mostra por
+instalação incompleta, e a [parte 16](../16-fechamento/08-o-roteiro-da-avaliacao.md) mostra por
 que a pasta `amazeing/` precisa ir junto com o script.
 
 ## O arquivo completo
@@ -129,7 +129,7 @@ def main(argv: list[str]) -> int:
         print(f"Error: {error}", file=sys.stderr)
         return EXIT_ERROR
     except (KeyboardInterrupt, EOFError):
-        # Keeps the shell prompt off the "Choice? (1-4): " line.
+        # Keeps the shell prompt off the "Choice? (1-5): " line.
         print()
         return EXIT_OK
     except Exception as error:
@@ -157,7 +157,7 @@ de cada linha; o segundo descarta a saída e mostra o código de saída:
 ```
 
 ```text
-Choice? (1-4): $
+Choice? (1-5): $
 exit=0
 ```
 

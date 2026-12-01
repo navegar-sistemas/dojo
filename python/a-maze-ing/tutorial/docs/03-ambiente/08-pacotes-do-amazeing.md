@@ -6,8 +6,8 @@ title: Os pacotes do amazeing
 # Os pacotes do `amazeing`
 
 A aplicação (tudo o que é deste programa e não vai para o pacote reutilizável: ler o config,
-gravar a saída, desenhar, o menu) também precisa das suas pastas. Esta página cria o esqueleto
-do `amazeing` e confere que o projeto vazio já passa no lint.
+gravar a saída, desenhar, o menu) também precisa das suas pastas. O esqueleto do `amazeing`
+fica pronto antes de qualquer classe, e o projeto vazio já passa no lint.
 
 ## Uma pasta por camada
 

@@ -4,6 +4,7 @@ from amazeing.domain.value_objects.generated_maze import GeneratedMaze
 from amazeing.domain.value_objects.maze_config import MazeConfig
 from amazeing.use_cases.ports import MazeRepository
 from mazegen import MazeGenerator
+from mazegen.entities.maze import StepListener
 
 
 class GenerateMaze:
@@ -14,17 +15,21 @@ class GenerateMaze:
     """
 
     def __init__(self, generator: MazeGenerator, repository: MazeRepository,
-                 config: MazeConfig) -> None:
+                 config: MazeConfig,
+                 on_step: StepListener | None = None) -> None:
         """Keep the collaborators of the use case.
 
         Args:
             generator: Generator built from the configuration.
             repository: Storage of the output file.
             config: Validated configuration.
+            on_step: Listener of every wall change, such as the animation;
+                None for no listener.
         """
         self._generator = generator
         self._repository = repository
         self._config = config
+        self._on_step = on_step
 
     def execute(self) -> GeneratedMaze:
         """Generate a new maze and store it before anyone draws it.
@@ -33,10 +38,10 @@ class GenerateMaze:
             The stored maze.
 
         Raises:
-            MazeError: The generator could not build the maze.
+            MazeError: The generator broke an internal invariant, a bug.
             OutputError: The output file cannot be written.
         """
-        self._generator.generate()
+        self._generator.generate(self._on_step)
         maze = GeneratedMaze.from_generator(
             self._generator, self._config.entry, self._config.exit)
         self._repository.save(self._config.output_file, maze)

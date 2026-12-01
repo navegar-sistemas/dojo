@@ -8,8 +8,8 @@ title: O formato dos erros
 Muita coisa pode dar errado por causa do que o usuário escreveu: o arquivo de configuração não
 existe, a largura é `abc`, o arquivo de saída aponta para uma pasta que não existe. O enunciado
 do projeto exige que, nesses casos, o programa **nunca quebre**: ele precisa terminar com uma
-mensagem de erro clara. Esta página define como o programa mostra todo erro e por que ele precisa
-de exceções próprias; a [próxima](./05-a-hierarquia-app-error.md) cria essas exceções.
+mensagem de erro clara. Para isso, o programa mostra todo erro num formato só e usa exceções
+próprias, criadas na [próxima página](./05-a-hierarquia-app-error.md).
 
 ## Onde esta parte se encaixa
 
@@ -19,8 +19,8 @@ O projeto tem dois pacotes Python ([parte 2](../02-arquitetura/02-dois-pacotes.m
 - `amazeing`, a aplicação em volta dele: lê o arquivo de configuração, grava o arquivo de saída,
   desenha no terminal e mostra o menu.
 
-As partes 10 a 14 constroem o `amazeing`. Esta parte começa pelas peças pequenas que todas as
-outras usam: as exceções, os conversores de texto e as cores do terminal.
+As partes 10 a 14 constroem o `amazeing`, a começar pelas peças pequenas que todas as outras
+usam: as exceções, os conversores de texto e as cores do terminal.
 
 ## Exceção em poucas palavras
 

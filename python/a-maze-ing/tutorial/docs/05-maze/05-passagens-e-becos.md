@@ -6,8 +6,8 @@ title: Passagens e becos
 # Passagens e becos
 
 Os algoritmos que andam pelo labirinto precisam saber por onde se pode sair de uma célula, e o
-modo Pac-Man precisa achar os **becos sem saída** para abri-los. Esta página escreve os três
-métodos que respondem: `passages`, `closed_sides` e `dead_ends`. Os três entram na classe
+modo Pac-Man precisa achar os **becos sem saída** para abri-los. Três métodos respondem:
+`passages`, `closed_sides` e `dead_ends`. Os três entram na classe
 `Maze`, depois dos da [página anterior](./04-abrir-e-fechar.md), e não precisam de import novo.
 
 ## `passages`: os lados abertos
@@ -49,9 +49,8 @@ falta são justamente as paredes permanentes.
 
 Relembrando a [parte 1](../01-o-problema/05-perfeito-e-pac-man.md): um **beco sem saída** é uma
 célula com exatamente uma passagem. Quem entra só consegue sair por onde entrou. No modo Pac-Man,
-o enunciado pede becos raros, no máximo um ou dois, porque num beco o jogador fica encurralado.
-O `Braider` ([parte 8](../08-braider/01-becos-sem-saida.md)) precisa achá-los para abri-los, e o
-gerador precisa contá-los.
+o enunciado pede becos raros (um ou dois são tolerados), porque num beco o jogador fica encurralado.
+O `Braider` ([parte 8](../08-braider/01-becos-sem-saida.md)) precisa achá-los para abri-los.
 
 Mas nem todo beco é igual:
 

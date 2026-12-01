@@ -25,7 +25,7 @@ class RenderService:
 
         Args:
             maze: Maze to draw.
-            state: Path visibility and wall colour.
+            state: Path visibility, wall colour and "42" colour.
 
         Returns:
             One string per line, each ending with the reset.
@@ -38,7 +38,7 @@ class RenderService:
         texts = [[state.wall_colour] * columns for _ in range(lines)]
         backs = [[Ansi.WHITE] * columns for _ in range(lines)]
         self._draw_walls(maze.grid, chars)
-        self._fill_pattern(maze.pattern, backs)
+        self._fill_pattern(maze.pattern, backs, state.pattern_colour)
         for (x, y), colour in ((maze.entry, Ansi.MAGENTA),
                                (maze.exit, Ansi.RED)):
             for column in range(STEP * x + 1, STEP * x + STEP):
@@ -87,22 +87,23 @@ class RenderService:
                 chars[line][column] = Box.glyph(arms)
 
     def _fill_pattern(self, pattern: frozenset[tuple[int, int]],
-                      backs: list[list[Rgb]]) -> None:
-        """Paint the "42" grey, walls between its cells included.
+                      backs: list[list[Rgb]], colour: Rgb) -> None:
+        """Paint the "42", walls between its cells included.
 
         Args:
             pattern: Cells of the "42".
             backs: Background colours of the drawing, changed in place.
+            colour: Background colour of the "42".
         """
         for x, y in pattern:
             left = STEP * x
             for column in range(left + 1, left + STEP):
-                backs[2 * y + 1][column] = Ansi.GREY
+                backs[2 * y + 1][column] = colour
             if (x + 1, y) in pattern:
-                backs[2 * y + 1][left + STEP] = Ansi.GREY
+                backs[2 * y + 1][left + STEP] = colour
             if (x, y + 1) in pattern:
                 for column in range(left + 1, left + STEP):
-                    backs[2 * y + 2][column] = Ansi.GREY
+                    backs[2 * y + 2][column] = colour
 
     def _draw_path(self, path: list[tuple[int, int]],
                    chars: list[list[str]], texts: list[list[Rgb]]) -> None:

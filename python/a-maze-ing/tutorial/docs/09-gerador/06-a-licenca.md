@@ -7,8 +7,8 @@ title: A licença MIT
 
 O gerador vai ser reaproveitado num projeto seguinte, talvez por outras pessoas. Para
 alguém poder usar legalmente um código que não escreveu, o autor precisa dar essa permissão por
-escrito. Esta página explica o que é uma licença de software, o que o enunciado exige dela e por
-que este projeto usa a licença MIT.
+escrito. Esse texto é a licença de software; o enunciado exige uma, e este projeto usa a licença
+MIT.
 
 ## O que é uma licença
 

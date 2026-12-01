@@ -7,8 +7,8 @@ title: O labirinto perfeito é uma árvore
 
 Todo labirinto do programa começa como uma grade em que **todas** as paredes estão fechadas:
 cada célula é uma caixinha isolada. Para virar labirinto, algumas paredes precisam ser
-derrubadas, e a escolha de quais derrubar decide se o resultado é bom. Esta página mostra que
-paredes um **labirinto perfeito** precisa abrir; a classe que faz isso se chama `Carver`.
+derrubadas, e a escolha de quais derrubar decide se o resultado é bom. Um **labirinto
+perfeito** pede uma escolha precisa; a classe que a faz se chama `Carver`.
 
 ## Cavar: de tudo fechado a um labirinto
 

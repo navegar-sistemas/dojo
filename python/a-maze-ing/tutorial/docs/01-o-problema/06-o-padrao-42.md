@@ -7,8 +7,8 @@ title: O padrão "42"
 
 O enunciado exige que o labirinto mostre o número **42** desenhado por
 células com as quatro paredes fechadas, sempre que houver espaço para ele. Essas células valem
-15, ou `f` no arquivo de saída, e aparecem em cinza no desenho. Esta página define a forma do
-desenho, onde ele fica e o que acontece quando não cabe.
+15, ou `f` no arquivo de saída, e aparecem em cinza no desenho. O desenho tem uma forma fixa,
+um lugar certo na grade e uma regra para quando não cabe.
 
 ## A forma
 
@@ -117,5 +117,5 @@ não há como abrir outra passagem, porque os outros lados dão para o "42".
 
 Um beco assim, em que todas as paredes fechadas dão para a borda da grade ou para o "42", se
 chama **beco cercado**: não há parede que dê para abrir. Os dois de dentro do "2" são os becos
-cercados que todo "42" cria. Becos cercados não contam na regra do Pac-Man de "no máximo dois
-becos"; os outros becos, que dá para abrir, são os **becos reais**.
+cercados que todo "42" cria. Becos cercados não contam na regra dos becos do Pac-Man; os outros
+becos, que dá para abrir, são os **becos reais**.

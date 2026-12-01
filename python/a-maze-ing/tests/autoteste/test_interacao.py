@@ -129,9 +129,9 @@ def test_envio_ao_menu(cenario: Estado) -> None:
         cenario, iniciar(cenario, [OCULTO, f"Invalid choice\n{PROMPT}", ""],
                          codigo=0)
     )
-    envio_ao_menu(cenario, ["9", "4"])
+    envio_ao_menu(cenario, ["9", "5"])
     assert cenario.sessao is not None
-    assert cenario.sessao.enviados == ["9", "4"]
+    assert cenario.sessao.enviados == ["9", "5"]
     assert cenario.sessao.esperar_fim() == 0
     assert cenario.resultado.saida_padrao.endswith(
         f"{TEXTO_DO_MENU}Invalid choice\n{PROMPT}"
@@ -146,7 +146,7 @@ def test_envio_a_programa_que_terminou(cenario: Estado) -> None:
     """
     programa_iniciado(cenario, iniciar(cenario, [OCULTO, ""], codigo=0))
     with pytest.raises(pytest.fail.Exception, match="antes de receber '1'"):
-        envio_ao_menu(cenario, ["4", "1"])
+        envio_ao_menu(cenario, ["5", "1"])
 
 
 def test_envio_sem_sessao(cenario: Estado) -> None:

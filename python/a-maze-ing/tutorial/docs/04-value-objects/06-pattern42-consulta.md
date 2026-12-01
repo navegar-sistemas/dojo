@@ -7,8 +7,8 @@ title: "Pattern42: consultar o padrão"
 
 Com as células do "42" calculadas pelo `for_size` (página
 [Pattern42: o desenho e a posição](./05-pattern42-posicao.md)), o resto do programa precisa
-perguntar ao padrão: "esta célula é do 42?". Esta página dá a essa pergunta a cara de Python
-comum, `cell in pattern`, e mostra o arquivo completo.
+perguntar ao padrão: "esta célula é do 42?". Essa pergunta ganha a cara de Python comum,
+`cell in pattern`, e com ela o arquivo fica completo.
 
 ## Quem pergunta
 

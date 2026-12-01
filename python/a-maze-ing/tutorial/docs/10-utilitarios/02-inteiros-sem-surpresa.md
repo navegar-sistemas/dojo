@@ -7,9 +7,9 @@ title: Inteiros sem surpresa
 
 O arquivo de configuração é texto: a linha `WIDTH=20` chega ao programa como o **texto** `"20"`,
 não como o número 20. Antes de usar a largura, o programa precisa converter esse texto num
-número, e recusar o que não for um número escrito do jeito esperado. Esta página mostra por que o
-`int()` do Python não basta e escreve a regra que define um inteiro aceito; a
-[próxima](./06-fullmatch-e-limite-de-digitos.md) completa a conversão, e as páginas
+número, e recusar o que não for um número escrito do jeito esperado. O `int()` do Python
+sozinho não basta, e o projeto tem a sua própria regra do que é um inteiro aceito; a
+[próxima página](./06-fullmatch-e-limite-de-digitos.md) completa a conversão, e as páginas
 [5](./07-booleanos.md) e [6](./03-booleanos-e-coordenadas.md) convertem booleanos e
 coordenadas.
 

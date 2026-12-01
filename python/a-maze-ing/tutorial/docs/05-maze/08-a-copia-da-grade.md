@@ -7,8 +7,8 @@ title: A cópia da grade
 
 Quando os algoritmos terminam, a grade pronta precisa sair do `Maze` para ser gravada no arquivo
 de saída e desenhada na tela. Mas, se o `Maze` entregar a sua própria lista de paredes, quem a
-receber pode mudá-la sem passar pelas regras. Esta página escreve o método que entrega a grade
-com segurança, `rows`, o último método da classe, e mostra o arquivo completo do `Maze`.
+receber pode mudá-la sem passar pelas regras. O método que entrega a grade com segurança é o
+`rows`, o último da classe; com ele, o arquivo do `Maze` fica completo.
 
 ## `rows`
 
@@ -56,7 +56,7 @@ mexer no `Maze`.
 | `closed_sides` | os lados fechados que poderiam abrir | [Passagens e becos](./05-passagens-e-becos.md) |
 | `dead_ends` | os becos sem saída reais | [Passagens e becos](./05-passagens-e-becos.md) |
 | `loop_count` | quantos ciclos independentes o labirinto tem | [Contar ciclos](./06-contar-ciclos.md) |
-| `has_open_3x3`, `_window_open` | algum bloco 3x3 ficou sem paredes por dentro? | [Áreas abertas 3x3](./07-areas-abertas-3x3.md) |
+| `find_open_3x3`, `_window_open` | algum bloco 3x3 em volta de uma célula ficou sem paredes por dentro? | [Áreas abertas 3x3](./07-areas-abertas-3x3.md) |
 | `rows` | entregar uma cópia da grade | esta |
 
 ## As docstrings
@@ -285,23 +285,32 @@ class Maze:
             count += 1
         return ends // 2 - count + 1
 
-    def has_open_3x3(self) -> bool:
-        """Tell whether some 3x3 window has its 12 inner walls open.
+    def find_open_3x3(self, cell: Cell) -> Cell | None:
+        """Find a 3x3 window around a cell with its 12 inner walls open.
+
+        Only an opening can complete a window, and only a window that holds
+        the opened wall, so looking at the up to 9 windows that hold one of
+        its cells is enough.
+
+        Args:
+            cell: Cell that every window looked at contains.
 
         Returns:
-            True when at least one window of the grid is fully open.
+            The top-left cell of the first fully open window, row by row;
+            None when every such window has a closed inner wall.
         """
-        for y0 in range(self.height - 2):
-            for x0 in range(self.width - 2):
+        for y0 in range(max(cell.y - 2, 0), min(cell.y, self.height - 3) + 1):
+            for x0 in range(max(cell.x - 2, 0),
+                            min(cell.x, self.width - 3) + 1):
                 if self._window_open(x0, y0):
-                    return True
-        return False
+                    return Cell(x0, y0)
+        return None
 
     def _window_open(self, x0: int, y0: int) -> bool:
         """Tell whether the 3x3 window at a corner is fully open.
 
         Stopping at the first closed wall rejects most windows after one
-        or two reads, which keeps 100x100 Pac-Man boards fast.
+        or two reads.
 
         Args:
             x0: Column of the top-left cell of the window.

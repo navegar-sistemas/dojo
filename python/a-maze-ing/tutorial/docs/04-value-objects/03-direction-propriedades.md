@@ -7,8 +7,8 @@ title: "Direction: oposto, passo e letra"
 
 Saber que um lado vale 1, 2, 4 ou 8 não basta para o gerador. Para abrir uma parede ele precisa
 do lado **oposto** na célula vizinha; para andar até a vizinha, de **quanto `x` e `y` mudam**;
-para escrever o caminho mais curto, da **letra** do lado. Esta página acrescenta essas três
-respostas à `Direction` (criada na [página anterior](./02-direction-bits.md)) e mostra o arquivo
+para escrever o caminho mais curto, da **letra** do lado. Essas três respostas entram na
+`Direction` (criada na [página anterior](./02-direction-bits.md)), e com elas o arquivo fica
 completo.
 
 ## As três respostas

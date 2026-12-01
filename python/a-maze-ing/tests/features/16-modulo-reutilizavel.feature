@@ -184,7 +184,7 @@ Funcionalidade: Módulo reutilizável e pacote mazegen
     E o caminho "teste" preparado como "pasta com a_maze_ing.py, amazeing/ e config.txt"
     E o config do repositório
     Quando o ambiente de execução é o virtualenv "uso" na pasta "teste"
-    E eu executo "python a_maze_ing.py config.txt" com a entrada "4"
+    E eu executo "python a_maze_ing.py config.txt" com a entrada "5"
     Então o código de saída é 0
     E a saída de "python -c 'import mazegen; print(mazegen.__file__)'" contém "site-packages"
     Quando eu analiso o labirinto com o maze_analyzer

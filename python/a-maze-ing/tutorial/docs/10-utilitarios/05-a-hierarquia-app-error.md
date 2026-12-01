@@ -8,7 +8,7 @@ title: A hierarquia AppError
 O `main` imprime todo erro do usuário num único `except`, e só pode confiar na mensagem de uma
 exceção que foi levantada de propósito ([página anterior](./01-excecoes-da-aplicacao.md)). O
 programa tem dois tipos desses erros, o do arquivo de configuração e o do arquivo de saída, e o
-`main` precisa capturar os dois de uma vez. Esta página cria as exceções da aplicação, em
+`main` precisa capturar os dois de uma vez. As exceções da aplicação ficam em
 `amazeing/errors.py`: uma classe-base, `AppError`, e duas filhas.
 
 ## Uma hierarquia de exceções

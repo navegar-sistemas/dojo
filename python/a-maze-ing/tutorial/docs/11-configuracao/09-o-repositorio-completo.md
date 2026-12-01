@@ -7,8 +7,7 @@ title: O repositório completo
 
 As mensagens do `MazeConfig` dizem o que está errado, mas não em qual arquivo: ele recebe só um
 dicionário. Quem roda o programa com vários arquivos de configuração precisa saber qual deles
-tem o erro. Esta página acrescenta o nome do arquivo às mensagens e mostra o
-`FileConfigRepository` completo.
+tem o erro. O `FileConfigRepository` completo acrescenta o nome do arquivo às mensagens.
 
 ## O nome do arquivo na frente
 

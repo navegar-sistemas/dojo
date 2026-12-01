@@ -39,10 +39,6 @@ def pytest_bdd_apply_tag(tag: str, function: Callable[..., object]) -> object:
         pytest.mark.manual(function)
         pytest.mark.skip(reason="verificação manual")(function)
         return True
-    if tag == "decisao-I19":
-        pytest.mark.adiado(function)
-        pytest.mark.skip(reason="fora da primeira versão (I19)")(function)
-        return True
     if tag.startswith(REFERENCIAS):
         return True
     return None

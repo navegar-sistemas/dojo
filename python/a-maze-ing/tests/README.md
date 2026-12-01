@@ -107,4 +107,4 @@ tests/
   modelo de `git init`, hooks, assinatura).
 - Arquivo ou pasta que um cenário cria, troca ou apaga em `project/` volta a ser o que era no
   fim do cenário, inclusive as pastas pai que ele criou.
-- Cenários `@manual` e os adiados pela decisão I19 ficam fora de `make run`.
+- Cenários `@manual` ficam fora de `make run`.

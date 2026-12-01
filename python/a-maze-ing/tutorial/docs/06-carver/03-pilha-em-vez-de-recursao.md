@@ -6,8 +6,8 @@ title: Pilha em vez de recursão
 # Pilha em vez de recursão
 
 O backtracker recursivo da [página anterior](./06-a-versao-recursiva.md) guarda a pilha do
-algoritmo na pilha de chamadas do Python, e essa pilha tem limite. Esta página mostra onde a
-versão recursiva quebra, como a pilha da [página 2](./02-recursive-backtracker.md), guardada
+algoritmo na pilha de chamadas do Python, e essa pilha tem limite. A versão recursiva quebra
+num ponto preciso, a pilha da [página 2](./02-recursive-backtracker.md), guardada
 numa lista comum, substitui a pilha de chamadas, e por que não basta aumentar o limite.
 
 ## O limite de recursão do Python

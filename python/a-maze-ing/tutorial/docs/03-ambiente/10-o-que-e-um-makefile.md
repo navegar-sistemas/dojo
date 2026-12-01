@@ -7,8 +7,8 @@ title: O que é um Makefile
 
 O projeto tem comandos longos que se repetem: criar o ambiente virtual, instalar as ferramentas,
 rodar o programa, verificar o código. O enunciado exige que eles fiquem num arquivo `Makefile`,
-cada um com um nome curto. Esta página explica o que é esse arquivo, como se lê uma regra e
-quais regras o projeto escreve.
+cada um com um nome curto. Antes de escrevê-lo, é preciso saber o que é esse arquivo, como se lê
+uma regra e quais regras o projeto tem.
 
 ## O que é o `make`
 
@@ -58,7 +58,7 @@ O enunciado pede estas regras, cada uma com um trabalho:
 | `lint-strict` | opcional e "fortemente recomendada": o `flake8 .` e o `mypy . --strict` |
 
 O projeto acrescenta uma regra por escolha própria, `build`, que monta o pacote do `mazegen`. O
-motivo: na avaliação, o enunciado pede para reconstruir o pacote a partir do código-fonte, e um
+motivo: o enunciado pede que o pacote possa ser reconstruído a partir do código-fonte, e um
 `make build` faz isso com um comando só.
 
 As regras ficam em três páginas: [instalar e rodar](./02-makefile-instalar-e-rodar.md)

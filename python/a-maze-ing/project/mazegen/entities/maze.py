@@ -1,6 +1,6 @@
 """Mutable grid of wall masks, the state the generator carves."""
 
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator, Sequence
 
 from mazegen.errors import MazeError
 from mazegen.value_objects.cell import Cell
@@ -8,6 +8,8 @@ from mazegen.value_objects.direction import Direction
 from mazegen.value_objects.pattern42 import Pattern42
 
 ALL_WALLS = 15
+
+StepListener = Callable[[Sequence[Sequence[int]]], None]
 
 
 class Maze:
@@ -24,17 +26,21 @@ class Maze:
         pattern: Cells of the "42", outside the maze graph.
     """
 
-    def __init__(self, width: int, height: int, pattern: Pattern42) -> None:
+    def __init__(self, width: int, height: int, pattern: Pattern42,
+                 on_change: StepListener | None = None) -> None:
         """Create a grid with every wall closed.
 
         Args:
             width: Number of columns.
             height: Number of rows.
             pattern: Cells of the "42" for this size.
+            on_change: Called with the grid after every wall change; None
+                for no call.
         """
         self.width = width
         self.height = height
         self.pattern = pattern
+        self._on_change = on_change
         self._walls: list[list[int]] = [
             [ALL_WALLS] * width for _ in range(height)
         ]
@@ -115,6 +121,7 @@ class Maze:
         other = self._other_side(cell, side)
         self._walls[cell.y][cell.x] &= ~side
         self._walls[other.y][other.x] &= ~side.opposite
+        self._changed()
 
     def close_wall(self, cell: Cell, side: Direction) -> None:
         """Close the wall between a cell and its neighbour.
@@ -129,6 +136,16 @@ class Maze:
         other = self._other_side(cell, side)
         self._walls[cell.y][cell.x] |= side
         self._walls[other.y][other.x] |= side.opposite
+        self._changed()
+
+    def _changed(self) -> None:
+        """Hand the grid to on_change, when there is one.
+
+        The grid goes without a copy, so a 100x100 animation stays fast;
+        the Sequence type keeps the listener from changing it.
+        """
+        if self._on_change is not None:
+            self._on_change(self._walls)
 
     def _other_side(self, cell: Cell, side: Direction) -> Cell:
         """Neighbour that shares a wall that may change.
@@ -202,23 +219,32 @@ class Maze:
             count += 1
         return ends // 2 - count + 1
 
-    def has_open_3x3(self) -> bool:
-        """Tell whether some 3x3 window has its 12 inner walls open.
+    def find_open_3x3(self, cell: Cell) -> Cell | None:
+        """Find a 3x3 window around a cell with its 12 inner walls open.
+
+        Only an opening can complete a window, and only a window that holds
+        the opened wall, so looking at the up to 9 windows that hold one of
+        its cells is enough.
+
+        Args:
+            cell: Cell that every window looked at contains.
 
         Returns:
-            True when at least one window of the grid is fully open.
+            The top-left cell of the first fully open window, row by row;
+            None when every such window has a closed inner wall.
         """
-        for y0 in range(self.height - 2):
-            for x0 in range(self.width - 2):
+        for y0 in range(max(cell.y - 2, 0), min(cell.y, self.height - 3) + 1):
+            for x0 in range(max(cell.x - 2, 0),
+                            min(cell.x, self.width - 3) + 1):
                 if self._window_open(x0, y0):
-                    return True
-        return False
+                    return Cell(x0, y0)
+        return None
 
     def _window_open(self, x0: int, y0: int) -> bool:
         """Tell whether the 3x3 window at a corner is fully open.
 
         Stopping at the first closed wall rejects most windows after one
-        or two reads, which keeps 100x100 Pac-Man boards fast.
+        or two reads.
 
         Args:
             x0: Column of the top-left cell of the window.

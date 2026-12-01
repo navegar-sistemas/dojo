@@ -7,8 +7,7 @@ title: Abrir e fechar paredes
 
 Gerar o labirinto é abrir paredes, e o modo Pac-Man às vezes precisa fechar uma de volta. Cada
 uma dessas mudanças pode quebrar uma regra do enunciado se for feita pela metade ou no lugar
-errado. Esta página escreve os dois únicos métodos que mudam a grade, `open_wall` e
-`close_wall`, e a guarda que os protege.
+errado. Só dois métodos mudam a grade, `open_wall` e `close_wall`, e uma guarda os protege.
 
 Os três métodos entram na classe `Maze`, depois dos da [página anterior](./03-vizinhos.md). A
 guarda usa o `MazeError`, a exceção do gerador ([parte 4](../04-value-objects/01-maze-error.md)),
@@ -82,8 +81,9 @@ aberto.
 ```
 
 O espelho de `open_wall`: liga os dois bits com `|=` (a forma curta de `x = x | side`). Só o
-`Braider` ([parte 8](../08-braider/04-a-regra-do-3x3.md)) o usa, para desfazer uma abertura que
-deixou um bloco 3x3 sem nenhuma parede por dentro, o que o enunciado proíbe.
+`Braider` ([parte 8](../08-braider/04-a-regra-do-3x3.md)) o usa: quando uma abertura deixa um
+bloco 3x3 sem nenhuma parede por dentro, o que o enunciado proíbe, ele fecha outra parede desse
+bloco.
 
 ## `_other_side`: a guarda
 

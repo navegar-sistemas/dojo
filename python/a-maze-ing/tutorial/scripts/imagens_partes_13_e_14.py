@@ -1,8 +1,8 @@
-"""Gera as imagens das partes 13 (desenho), 14 (menu) e 16 (bônus).
+"""Gera as imagens das partes 13 (desenho) e 14 (menu).
 
 Uso, na pasta tutorial/:
 
-    python3 scripts/imagens_partes_13_a_16.py <raiz da implementação>
+    python3 scripts/imagens_partes_13_e_14.py <raiz da implementação>
 
 A implementação fornece o mazegen e o amazeing reais: os desenhos do
 terminal saem do RenderService, decodificados caractere por caractere.
@@ -11,7 +11,6 @@ terminal saem do RenderService, decodificados caractere por caractere.
 from __future__ import annotations
 
 import sys
-from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -30,11 +29,10 @@ from terminal import (
 IMG = Path(__file__).resolve().parent.parent / "static" / "img"
 TELA = IMG / "tela"
 MENU = IMG / "menu"
-BONUS = IMG / "bonus"
 
 
-def layers(renderer: Any, maze: Any, wall: Any,
-           white: Any) -> tuple[list[str], list[str]]:
+def layers(renderer: Any, maze: Any, wall: Any, white: Any,
+           grey: Any) -> tuple[list[str], list[str]]:
     """Roda as duas primeiras camadas do render, cada uma até o texto.
 
     Usa os métodos do próprio RenderService: _draw_walls, _fill_pattern e
@@ -45,6 +43,7 @@ def layers(renderer: Any, maze: Any, wall: Any,
         maze: GeneratedMaze.
         wall: Cor das paredes.
         white: Cor do fundo.
+        grey: Cor do "42".
 
     Returns:
         As linhas só com as paredes e as linhas com as paredes e o "42".
@@ -61,7 +60,7 @@ def layers(renderer: Any, maze: Any, wall: Any,
 
     renderer._draw_walls(maze.grid, chars)
     walls = joined()
-    renderer._fill_pattern(maze.pattern, backs)
+    renderer._fill_pattern(maze.pattern, backs, grey)
     return walls, joined()
 
 
@@ -97,78 +96,8 @@ def same_except(first: Rows, second: Rows, index: int,
         for column, (a, b) in enumerate(zip(row_a, row_b)))
 
 
-def enclosed_and_real(grid: Sequence[Sequence[int]],
-                      pattern: set[tuple[int, int]]
-                      ) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
-    """Separa os becos reais dos becos cercados pelo "42" e pela borda.
-
-    Args:
-        grid: grid[y][x] com as paredes fechadas.
-        pattern: Células do "42".
-
-    Returns:
-        (reais, cercados).
-    """
-    height, width = len(grid), len(grid[0])
-    steps = {1: (0, -1), 2: (1, 0), 4: (0, 1), 8: (-1, 0)}
-    real: list[tuple[int, int]] = []
-    enclosed: list[tuple[int, int]] = []
-    for y in range(height):
-        for x in range(width):
-            if (x, y) in pattern:
-                continue
-            walls = grid[y][x]
-            if sum(1 for bit in steps if not walls & bit) != 1:
-                continue
-            openable = any(
-                walls & bit and 0 <= x + dx < width and 0 <= y + dy < height
-                and (x + dx, y + dy) not in pattern
-                for bit, (dx, dy) in steps.items())
-            (real if openable else enclosed).append((x, y))
-    return real, enclosed
-
-
-def stuck_dead_end(root: str) -> list[list[int]]:
-    """Monta, com o Maze real, um beco que o braiding não consegue abrir.
-
-    Grade 5x3 com todas as paredes internas abertas, menos o Leste e o
-    Oeste da célula (2, 2): ela fica com uma passagem só, para o Norte.
-
-    Args:
-        root: Raiz da implementação (só para a mensagem de erro).
-
-    Returns:
-        A grade de bits.
-
-    Raises:
-        SystemExit: O Maze real não confirma o que o texto afirma.
-    """
-    from mazegen.entities.maze import Maze
-    from mazegen.value_objects.cell import Cell
-    from mazegen.value_objects.direction import Direction
-    from mazegen.value_objects.pattern42 import Pattern42
-
-    maze = Maze(5, 3, Pattern42.for_size(5, 3))
-    for cell in list(maze.cells()):
-        for side in (Direction.EAST, Direction.SOUTH):
-            if maze.neighbour(cell, side) is not None:
-                maze.open_wall(cell, side)
-    stuck = Cell(2, 2)
-    maze.close_wall(stuck, Direction.EAST)
-    maze.close_wall(stuck, Direction.WEST)
-    blocked = []
-    for side in maze.closed_sides(stuck):
-        maze.open_wall(stuck, side)
-        blocked.append(maze.has_open_3x3())
-        maze.close_wall(stuck, side)
-    if (maze.dead_ends() != [stuck] or maze.has_open_3x3()
-            or blocked != [True, True]):
-        raise SystemExit(f"{root}: o beco preso não se confirmou")
-    return maze.rows()
-
-
 def main() -> None:
-    """Gera todas as imagens das partes 13 a 16."""
+    """Gera todas as imagens das partes 13 e 14."""
     root = sys.argv[1]
     sys.path.insert(0, root)
     from amazeing.domain.entities.view_state import ViewState
@@ -190,12 +119,15 @@ def main() -> None:
         return GeneratedMaze.from_generator(gen, (0, 0),
                                             (width - 1, height - 1))
 
-    def drawn(maze: GeneratedMaze, path: bool, colour: int = 0) -> Rows:
+    def drawn(maze: GeneratedMaze, path: bool, colour: int = 0,
+              pattern: int = 0) -> Rows:
         state = ViewState()
         if path:
             state.toggle_path()
         for _ in range(colour):
             state.next_colour()
+        for _ in range(pattern):
+            state.next_pattern_colour()
         return decode(renderer.render(maze, state))
 
     small = build(4, 3, True, 1)
@@ -217,7 +149,7 @@ def main() -> None:
     first = small.grid[0][0]
     save(bits_svg(first), TELA / f"bits-{first}.svg")
     small_walls, _ = layers(renderer, small, ViewState().wall_colour,
-                            Ansi.WHITE)
+                            Ansi.WHITE, ViewState().pattern_colour)
     walls_rows = decode(small_walls)
     crop = [row[:5] for row in walls_rows[:3]]
     save(drawing_svg(crop, arms, cw=40, ch=80, axes=True,
@@ -252,7 +184,8 @@ def main() -> None:
     board = build(9, 7, False, 4)
     hidden, shown = drawn(board, False), drawn(board, True)
     walls_only, with_pattern = layers(renderer, board,
-                                      ViewState().wall_colour, Ansi.WHITE)
+                                      ViewState().wall_colour, Ansi.WHITE,
+                                      ViewState().pattern_colour)
     walls_rows = decode(walls_only)
     pattern_rows = decode(with_pattern)
     ends = {(c, 2 * y + 1) for x, y in (board.entry, board.exit)
@@ -295,41 +228,12 @@ def main() -> None:
                     arms, cw=6, ch=12, columns=2),
          TELA / "paleta-9x7.svg")
 
-    for perfect, name, caption in (
-            (True, "perfeito-20x15", "PERFECT=True, seed 42"),
-            (False, "pacman-20x15", "PERFECT=False, seed 42")):
-        gen = MazeGenerator(20, 15, perfect=perfect, seed=42)
-        gen.generate()
-        real, enclosed = enclosed_and_real(gen.grid, gen.pattern)
-        fills = {cell: "pattern" for cell in gen.pattern}
-        fills.update({cell: "current" for cell in real})
-        fills.update({cell: "highlight" for cell in enclosed})
-        fills[(0, 0)] = "entry"
-        fills[(19, 14)] = "exit"
-        save(maze_svg(gen.grid, cell=26, wall=3, fills=fills,
-                      caption=f"{caption}: {len(real)} becos reais "
-                              f"(laranja), {len(enclosed)} cercados "
-                              f"pelo 42 (amarelo)"),
-             BONUS / f"{name}.svg")
-
-    stuck = stuck_dead_end(root)
-    save(maze_svg(stuck, cell=60, coords=True, fills={(2, 2): "current"},
-                  show_open=True,
-                  caption="a célula 2,2 é beco: só a passagem Norte"),
-         BONUS / "beco-preso.svg")
-    for side, bit, x0, name in (("Oeste", 8, 0, "oeste"),
-                                ("Leste", 2, 2, "leste")):
-        opened = [row[:] for row in stuck]
-        opened[2][2] &= ~bit
-        nx = 1 if bit == 8 else 3
-        opened[2][nx] &= ~(2 if bit == 8 else 8)
-        fills = {(x, y): "highlight" for y in range(3)
-                 for x in range(x0, x0 + 3)}
-        fills[(2, 2)] = "current"
-        save(maze_svg(opened, cell=60, coords=True, fills=fills,
-                      show_open=True,
-                      caption=f"abrir o {side} deixa este 3x3 todo aberto"),
-             BONUS / f"beco-preso-{name}.svg")
+    pattern_names = ("cinza", "âmbar", "roxo", "verde-azulado")
+    save(panels_svg([(drawn(board, False, 0, index),
+                      f"pattern_index = {index}: {name}")
+                     for index, name in enumerate(pattern_names)],
+                    arms, cw=6, ch=12, columns=2),
+         TELA / "paleta-42-9x7.svg")
 
 
 if __name__ == "__main__":

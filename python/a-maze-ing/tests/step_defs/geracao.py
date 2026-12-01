@@ -16,7 +16,7 @@ from suporte.modulo import (
 )
 from suporte.tipos import TIPOS
 
-SAIR = "4\n"
+SAIR = "5\n"
 
 
 def gerar_pelo_programa(estado: Estado) -> Execucao:

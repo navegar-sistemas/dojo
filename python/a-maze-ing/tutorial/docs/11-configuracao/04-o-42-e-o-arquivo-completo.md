@@ -8,7 +8,7 @@ title: As regras da grade e do "42"
 Com a largura e a altura já conferidas ([página anterior](./03-a-ordem-das-validacoes.md)),
 faltam as regras que dependem delas: a entrada e a saída precisam ficar dentro da grade, ser
 células diferentes e não cair em cima do "42", e o modo Pac-Man precisa de espaço para os seus
-ciclos. Esta página escreve as regras 4 a 7 do `MazeConfig.create`.
+ciclos. São as regras 4 a 7 do `MazeConfig.create`.
 
 ## 4. Dentro da grade
 

@@ -6,9 +6,8 @@ title: "Makefile: verificar o código"
 # Makefile: verificar o código
 
 O enunciado exige que o código siga o padrão do flake8 e passe no mypy sem erros, duas
-ferramentas de verificação. Esta página explica o que cada uma confere e escreve as duas regras
-do `Makefile` que as rodam: `lint`, com as opções que o enunciado fixa, e `lint-strict`, a versão
-mais rigorosa. Como na [página anterior](./02-makefile-instalar-e-rodar.md), cada trecho entra no
+ferramentas de verificação. Cada uma confere uma coisa, e duas regras do `Makefile` as rodam:
+`lint`, com as opções que o enunciado fixa, e `lint-strict`, a versão mais rigorosa. Como na [página anterior](./02-makefile-instalar-e-rodar.md), cada trecho entra no
 fim do `Makefile`.
 
 ## `lint`: o que o flake8 e o mypy fazem

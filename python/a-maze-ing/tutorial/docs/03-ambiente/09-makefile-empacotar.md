@@ -6,10 +6,10 @@ title: "Makefile: limpar, empacotar e o arquivo completo"
 # Makefile: limpar, empacotar e o arquivo completo
 
 O Python e as ferramentas criam arquivos sozinhos, que não fazem parte da entrega. E o enunciado
-exige o gerador num arquivo que outro projeto instala com `pip`, e na avaliação pede para
-reconstruir esse arquivo a partir do código. Esta página escreve as duas regras que faltam no
-`Makefile`: `clean`, que apaga esses arquivos, e `build`, que monta o pacote com um comando só.
-No fim está o `Makefile` completo, com as regras desta página e das duas anteriores
+exige o gerador num arquivo que outro projeto instala com `pip`, reconstruível a partir do
+código. As duas regras que faltam no `Makefile` cuidam disso: `clean`, que apaga esses arquivos,
+e `build`, que monta o pacote com um comando só. No fim está o `Makefile` completo, com essas
+regras e as das duas páginas anteriores
 ([instalar e rodar](./02-makefile-instalar-e-rodar.md) e
 [verificar](./03-makefile-limpar-verificar-empacotar.md)).
 

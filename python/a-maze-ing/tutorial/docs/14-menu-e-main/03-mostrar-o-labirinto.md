@@ -63,10 +63,10 @@ para o "42" (`WIDTH=5`, `HEIGHT=5`, `ENTRY=0,0`, `EXIT=4,4`, `OUTPUT_FILE=pequen
 [página 10](./09-o-programa-rodando.md)), o comando
 
 ```bash
-printf '2\n4\n' | .venv/bin/python a_maze_ing.py pequeno.txt > /dev/null
+printf '2\n5\n' | .venv/bin/python a_maze_ing.py pequeno.txt > /dev/null
 ```
 
-responde `2` e depois `4` ao menu e manda a stdout para o `/dev/null`, um "arquivo" especial que
+responde `2` e depois `5` ao menu e manda a stdout para o `/dev/null`, um "arquivo" especial que
 descarta tudo o que recebe. O desenho e o menu somem, e sobra no terminal só a stderr: o aviso,
 duas vezes, um para cada desenho (o inicial e o redesenho depois do `2`):
 
@@ -80,7 +80,7 @@ As escolhas do projeto sobre esse aviso:
 - vai para a stderr, como toda mensagem `Error:` do programa;
 - sai **antes de cada desenho** daquele labirinto, não só no primeiro: depois de várias trocas de
   cor, o aviso continua perto do desenho a que se refere;
-- não muda o código de saída: a opção `4` ainda termina com 0 ("terminou bem").
+- não muda o código de saída: a opção `5` ainda termina com 0 ("terminou bem").
 
 ## A linha vazia antes do desenho
 
@@ -89,7 +89,7 @@ As escolhas do projeto sobre esse aviso:
 Num terminal, o usuário digita `2` e Enter, e o terminal ecoa o Enter: o cursor vai para uma
 linha nova, e o desenho começa ali. Com a entrada vinda de um pipe, nada é ecoado
 ([página anterior](./02-ler-a-escolha.md)). O cursor continua parado depois de
-`Choice? (1-4): `, e sem a linha vazia a primeira linha do desenho sairia grudada no prompt,
+`Choice? (1-5): `, e sem a linha vazia a primeira linha do desenho sairia grudada no prompt,
 desalinhando a borda de cima.
 
 A linha vazia termina a linha do prompt nos dois casos. No terminal, ela aparece como uma linha
@@ -104,7 +104,7 @@ comparar o labirinto novo com o anterior.
 
 As linhas do `RenderService` já terminam com a sequência que volta as cores ao normal
 ([parte 13](../13-tela/06-as-linhas-de-texto.md)), então o `print` de cada uma só acrescenta a
-quebra de linha. O menu vem logo abaixo. A pergunta `Choice? (1-4): ` não é impressa aqui: quem
+quebra de linha. O menu vem logo abaixo. A pergunta `Choice? (1-5): ` não é impressa aqui: quem
 a mostra é o `input` do `_read_choice`, na volta ao laço do `run`.
 
 Uma sessão num terminal, com um arquivo de configuração `nove.txt` de um labirinto 9x7
@@ -113,8 +113,8 @@ Uma sessão num terminal, com um arquivo de configuração `nove.txt` de um labi
 
 ![Terminal com o comando que roda o nove.txt, o labirinto 9 por 7, o menu, uma escolha inválida e a escolha 2](/img/menu/sessao-9x7.svg)
 
-O desenho tem fundo branco, paredes grafite, o "42" em cinza, a entrada em magenta e a saída em
-vermelho; o texto do comando e do menu sai nas cores normais do terminal, porque cada linha do
+O desenho tem fundo branco, paredes grafite, o "42" em cinza (as cores do começo), a entrada em
+magenta e a saída em vermelho; o texto do comando e do menu sai nas cores normais do terminal, porque cada linha do
 desenho termina com o reset.
 
 O desenho seguinte, depois do `2`: o mesmo labirinto, agora com o caminho em ciano, e o menu de
@@ -130,8 +130,8 @@ flowchart TD
     A -->|não| C["linha vazia"]
     B --> C
     C --> D["2H + 1 linhas do desenho"]
-    D --> E["5 linhas do menu"]
-    E --> F["prompt Choice? (1-4):"]
+    D --> E["6 linhas do menu"]
+    E --> F["prompt Choice? (1-5):"]
 ```
 
 ## O arquivo completo
@@ -148,10 +148,10 @@ from amazeing.use_cases.generate_maze import GenerateMaze
 
 MENU = ("=== A-Maze-ing ===", "1. Re-generate a new maze",
         "2. Show / Hide the shortest path", "3. Rotate the wall colours",
-        "4. Quit")
-PROMPT = "Choice? (1-4): "
+        '4. Rotate the "42" colours', "5. Quit")
+PROMPT = "Choice? (1-5): "
 PATTERN_MISSING = 'Error: maze too small for the "42" pattern'
-CHOICES = ("1", "2", "3", "4")
+CHOICES = ("1", "2", "3", "4", "5")
 
 
 class Menu:
@@ -164,7 +164,7 @@ class Menu:
         Args:
             generate: Use case that builds and stores a maze.
             renderer: Service that draws a maze.
-            state: Path visibility and wall colour of the session.
+            state: Path visibility and colours of the session.
         """
         self._generate = generate
         self._renderer = renderer
@@ -177,7 +177,7 @@ class Menu:
         of the input and Ctrl+C all reach main.
 
         Returns:
-            0 when the user picks option 4.
+            0 when the user picks option 5.
         """
         maze = self._generate.execute()
         while True:
@@ -189,6 +189,8 @@ class Menu:
                 self._state.toggle_path()
             elif choice == "3":
                 self._state.next_colour()
+            elif choice == "4":
+                self._state.next_pattern_colour()
             else:
                 return 0
 
@@ -199,7 +201,7 @@ class Menu:
         the maze.
 
         Returns:
-            "1", "2", "3" or "4".
+            "1", "2", "3", "4" or "5".
         """
         while True:
             choice = input(PROMPT).strip()

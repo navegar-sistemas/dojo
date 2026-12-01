@@ -23,38 +23,46 @@ para cada:
 | **Tools** | as ferramentas usadas | linguagem, ambiente, verificadores de código, controle de versão, scripts |
 
 "What could improve" pede honestidade técnica. O README de referência aponta uma melhoria
-concreta: depois de cada parede aberta no modo Pac-Man, a conferência da regra do 3x3 olha a
-grade inteira, quando bastaria olhar os blocos 3x3 em volta da parede aberta. Um ponto assim
-mostra que você conhece o próprio código; uma frase genérica ("o código poderia ser melhor") não
-mostra nada.
+concreta: a animação redesenha o labirinto inteiro a cada quadro, quando bastaria redesenhar as
+células que mudaram desde o quadro anterior; com isso, labirintos grandes poderiam ter mais
+quadros ([parte 15](../15-bonus/04-a-animacao.md)). Um ponto assim mostra que você conhece o
+próprio código; uma frase genérica ("o código poderia ser melhor") não mostra nada.
 
-Se você seguiu este tutorial, a ordem das partes 3 a 15 é um planejamento real para descrever:
+Se você seguiu este tutorial, a ordem das partes 3 a 16 é um planejamento real para descrever:
 ambiente, valores básicos (coordenada, direção, "42"), a grade de paredes, os três algoritmos
 (cavar, achar o caminho, trançar), o gerador público, os utilitários, a configuração, a geração
-com o arquivo de saída, o desenho, o menu e o fechamento.
+com o arquivo de saída, o desenho, o menu, os bônus por cima da parte obrigatória pronta e o
+fechamento. O `Planning` do README de referência termina dizendo exatamente isso: os bônus vieram
+depois da parte obrigatória completa, sobre as mesmas camadas.
 
 ## Bonus
 
 O enunciado diz que, se o projeto tem funcionalidades além da parte obrigatória, o README as
-descreve. Ele sugere três bônus: um tabuleiro de Pac-Man sem nenhum beco sem saída, vários
-algoritmos de geração e uma animação da geração. Este projeto fez só o primeiro
-([parte 16](../16-bonus/01-o-tabuleiro-sem-becos.md)). A seção diz:
+descreve. Este projeto tem quatro bônus ([parte 15](../15-bonus/01-os-bonus.md)), e a seção abre
+com uma frase que diz quantos são e como se conferem, seguida de um tópico para cada um:
 
-- **o que é**: nos labirintos medidos, o modo `PERFECT=False` (o modo que o enunciado chama de
-  padrão) sai sem nenhum beco real. Não é uma garantia: o código garante no máximo 2, porque a
-  regra obrigatória do 3x3 (nenhum bloco de 3x3 células todo aberto) pode impedir uma abertura
-  ([parte 16, página 2](../16-bonus/02-por-que-nao-e-garantido.md));
-- **por que sai assim**: o *braiding* abre uma parede em cada beco, e sobram só os 2 becos
-  cercados pelo "42", que não podem ser abertos e que o analisador do enunciado não conta
-  ([parte 16, página 3](../16-bonus/03-conferir-com-o-analyzer.md));
-- **como conferir**: o comando do `maze_analyzer.py`, o programa que vem com o enunciado e
-  confere o arquivo de saída, com a opção `--max-dead-ends 0` ("no máximo 0 becos");
-- **o resultado esperado**, exatamente como o analisador o imprime.
+- **No dead end**: todo tabuleiro de Pac-Man (`PERFECT=False`, o padrão) sai perfeitamente
+  trançado, sem nenhum beco real; só as 2 células cercadas pelo "42" têm uma única passagem, e o
+  analisador não as conta ([parte 15](../15-bonus/02-o-tabuleiro-sem-becos.md)). O tópico traz o
+  comando do `maze_analyzer.py`, o programa que acompanha o enunciado e confere o arquivo de
+  saída, com a opção `--max-dead-ends 0` ("no máximo 0 becos"), e o começo e o fim do veredito
+  exatamente como o analisador os imprime. O comando vale para qualquer algoritmo.
+- **Three algorithms**: os três valores de `ALGORITHM`; com a mesma semente, cada um gera um
+  labirinto diferente, e cada um passa no analisador nos dois modos, `PERFECT maze` e
+  `Pac-Man-USABLE` ([parte 15](../15-bonus/03-varios-algoritmos.md)).
+- **Animation**: `ANIMATION=True` desenha cerca de 60 quadros de cada geração antes do labirinto
+  final. A animação só lê a grade: com a mesma `SEED`, o arquivo de saída é igual byte a byte com
+  e sem animação ([parte 15](../15-bonus/04-a-animacao.md)).
+- **Colours of the "42"**: a opção `4` do menu troca o fundo do "42" por cinza, âmbar, roxo e
+  verde-azulado, e a cor fica quando o labirinto é regenerado
+  ([parte 15](../15-bonus/05-a-cor-do-42.md)).
+
+Cada tópico diz **o que faz**, **como se liga** e **como se confere**: quem lê o README consegue
+ver cada bônus funcionando sem abrir o código. Os comandos completos de cada conferência, com a
+saída de cada um, estão na [parte 15](../15-bonus/06-validar-os-bonus.md).
 
 Se você não fez nenhum bônus, a seção pode ser omitida. Se fez outros, cada um entra aqui, com o
-que faz e como ativar. O mesmo vale para a interação opcional do menu que o enunciado sugere,
-escolher cores específicas para o "42": este projeto não a tem (o "42" é sempre cinza), e por
-isso o README não a cita.
+que faz, como ativar e como conferir.
 
 ## Resources
 
@@ -86,13 +94,15 @@ duas colunas resolve:
 | explaining `mypy --strict` messages | `mazegen/` and `amazeing/` type hints |
 ```
 
-- Uma linha por tarefa, começando pelo verbo do que a IA fez: revisar, sugerir, explicar, gerar.
+- Uma linha por tarefa, começando pelo verbo do que a IA fez: revisar, sugerir, explicar, gerar,
+  rascunhar. O README de referência tem quatro; a última, `drafting the bonuses and the proof that
+  the braiding leaves no dead end`, cobre os bônus e aponta os arquivos que eles tocam:
+  `mazegen/services/`, `mazegen/entities/maze.py` e `amazeing/ui/`.
 - A coluna da direita nomeia arquivos ou partes do projeto, e não "o projeto todo".
 - Se você não usou IA, escreva isso numa frase.
 
 A regra por trás está no capítulo do enunciado sobre IA: ela pode ajudar, mas só entra no projeto
 o que você entende por completo e pelo que pode responder. Os exemplos do próprio enunciado
-mostram um aluno que reprova por não conseguir explicar, na avaliação, um código que a IA
-escreveu. A frase final do README de referência ("Every line of
+mostram quem reprova por não conseguir explicar um código que a IA escreveu. A frase final do README de referência ("Every line of
 the project was reviewed and can be explained by its author", "cada linha foi revisada e pode
 ser explicada pelo autor") diz exatamente isso, e só deve ficar lá se for verdade.

@@ -91,7 +91,7 @@ Funcionalidade: Padrão "42"
   @obrigatorio @automatizado @decisao-D06 @decisao-I10 @pdf-p09-L34-L35 @md-L196 @regua-p3
   Cenário: Omitir o "42" imprime uma mensagem de erro no console
     Dado o config base com "WIDTH=5", "HEIGHT=5" e "EXIT=4,4"
-    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "4"
+    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "5"
     Então a saída de erro contém "Error: maze too small for the \"42\" pattern"
     E o código de saída é 0
 

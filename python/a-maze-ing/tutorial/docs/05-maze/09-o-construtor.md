@@ -8,7 +8,7 @@ title: O construtor
 Antes de abrir qualquer parede, o `Maze` (a grade de paredes, da
 [página anterior](./01-a-grade-de-paredes.md)) precisa existir: saber o tamanho da grade, saber
 quais células desenham o "42" e criar todas as células com as quatro paredes fechadas, o valor
-`ALL_WALLS = 15`. Esta página escreve o construtor, `__init__`, e começa o arquivo
+`ALL_WALLS = 15`. Quem faz isso é o construtor, `__init__`, a primeira peça do arquivo
 `mazegen/entities/maze.py`.
 
 ```python
@@ -80,7 +80,7 @@ inteiro não muda, só é trocado por outro.
 ## O começo do arquivo
 
 O `Maze` é construído aos poucos, ao longo desta parte, num único arquivo. Crie agora
-`mazegen/entities/maze.py` com o que esta página mostrou:
+`mazegen/entities/maze.py` com o import, a constante e o construtor:
 
 ```python
 """Mutable grid of wall masks, the state the generator carves."""
@@ -105,7 +105,7 @@ class Maze:
 
 Cada página seguinte acrescenta métodos **dentro** da classe `Maze`, depois dos que já estão lá,
 com a mesma indentação do `__init__` (4 espaços). Quando um método novo precisa de algo de outro
-arquivo, a página mostra o `import` que entra no topo. A última página desta parte,
+arquivo, o `import` que entra no topo aparece junto. A última página desta parte,
 [A cópia da grade](./08-a-copia-da-grade.md), termina com o arquivo completo: o mesmo que se
 monta aqui, mais as docstrings de cada método.
 

@@ -7,10 +7,10 @@ title: "Pattern42: o desenho e a posição"
 
 O enunciado exige que todo labirinto mostre o número **42** desenhado por células com as quatro
 paredes fechadas. O gerador precisa saber, para uma grade de um tamanho qualquer, **quais
-células** formam esse desenho, para nunca abrir paredes nelas. Esta página cria a classe que
-calcula essas células, o `Pattern42`, em `mazegen/value_objects/pattern42.py`.
+células** formam esse desenho, para nunca abrir paredes nelas. A classe que calcula essas
+células é o `Pattern42`, em `mazegen/value_objects/pattern42.py`.
 
-Os trechos desta página ainda não são o arquivo pronto: faltam os imports do topo, as
+Os trechos abaixo ainda não são o arquivo pronto: faltam os imports do topo, as
 docstrings e a pergunta "esta célula é do 42?", que entram na página
 [Pattern42: consultar o padrão](./06-pattern42-consulta.md). Ela termina com o arquivo completo
 de `mazegen/value_objects/pattern42.py`. Dá para criar o arquivo já com estes trechos e

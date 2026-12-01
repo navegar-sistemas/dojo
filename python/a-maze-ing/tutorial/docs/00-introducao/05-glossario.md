@@ -7,8 +7,8 @@ title: Glossário
 
 Ao longo do tutorial aparecem muitos termos novos: do labirinto, das contas com bits, do Python,
 das ferramentas e da arquitetura. Cada página explica os seus, mas um termo explicado lá atrás
-pode ser esquecido. Esta página reúne os termos, cada um com uma frase e o link para a página que
-o explica em detalhe.
+pode ser esquecido. Aqui estão todos, cada um com uma frase e o link para a página que o explica
+em detalhe.
 
 ## O labirinto
 
@@ -27,14 +27,15 @@ o explica em detalhe.
 | **corredor** | uma célula livre do labirinto, que dá para alcançar andando; só as células do "42" não são corredores. [Veja](../01-o-problema/05-perfeito-e-pac-man.md) |
 | **o "42"** | o número 42 desenhado no meio do labirinto por 18 células com as quatro paredes fechadas, fora do labirinto. [Veja](../01-o-problema/06-o-padrao-42.md) |
 | **beco sem saída** | uma célula com uma única abertura: quem entra só sai por onde entrou. [Veja](../01-o-problema/05-perfeito-e-pac-man.md) |
-| **beco real** | um beco que tem pelo menos uma parede dando para uma célula livre, e que por isso dá para abrir; é o que conta na regra "no máximo dois becos". [Veja](../08-braider/01-becos-sem-saida.md) |
+| **beco real** | um beco que tem pelo menos uma parede dando para uma célula livre, e que por isso dá para abrir; é o que conta na regra dos becos, e o tabuleiro deste projeto não tem nenhum. [Veja](../08-braider/01-becos-sem-saida.md) |
 | **beco cercado** | um beco em que todas as paredes fechadas dão para a borda da grade ou para o "42": não há parede que dê para abrir, e ele não conta como beco real. Exemplo: as duas células dentro das curvas do "2", cercadas pelo "42" em três lados, que todo "42" cria. [Veja](../08-braider/01-becos-sem-saida.md) |
 | **ciclo** | um caminho que dá a volta e termina na célula onde começou; existe quando há duas rotas diferentes entre duas células. [Veja](../01-o-problema/05-perfeito-e-pac-man.md) |
 | **rotas independentes** | ciclos que não são combinação de outros; o tabuleiro Pac-Man precisa de pelo menos dois. [Veja](../01-o-problema/05-perfeito-e-pac-man.md) |
 | **labirinto perfeito** | labirinto sem nenhum ciclo: entre duas células existe exatamente um caminho. [Veja](../01-o-problema/05-perfeito-e-pac-man.md) |
 | **árvore geradora** | o nome, em teoria dos grafos, de um conjunto de ligações que conecta tudo sem formar ciclo; é a forma de um labirinto perfeito. [Veja](../06-carver/01-labirinto-perfeito.md) |
-| **tabuleiro Pac-Man** | labirinto com ciclos e quase sem becos, onde quem foge sempre tem outra rota; o enunciado o chama de modo padrão. [Veja](../01-o-problema/05-perfeito-e-pac-man.md) |
+| **tabuleiro Pac-Man** | labirinto com pelo menos dois ciclos e, neste projeto, nenhum beco real, onde quem foge sempre tem outra rota; o enunciado o chama de modo padrão. [Veja](../01-o-problema/05-perfeito-e-pac-man.md) |
 | **braiding** | ("trançar") transformar um labirinto perfeito num tabuleiro Pac-Man, abrindo paredes dos becos e criando ciclos. [Veja](../01-o-problema/09-sem-saloes-e-o-braiding.md) |
+| **bônus** | item opcional, além do obrigatório, que o enunciado premia; só conta com a parte obrigatória toda funcionando. Este projeto tem quatro. [Veja](../15-bonus/01-os-bonus.md) |
 | **área aberta 3x3 (salão)** | um bloco de 3x3 células sem nenhuma parede por dentro; proibido pelo enunciado. [Veja](../01-o-problema/09-sem-saloes-e-o-braiding.md) |
 | **janela** | no código, um bloco 3x3 da grade que o programa examina para ver se virou um salão. [Veja](../05-maze/07-areas-abertas-3x3.md) |
 | **caminho mais curto** | a menor sequência de passos da entrada à saída, escrita com as letras `N`, `E`, `S`, `W`. [Veja](../07-solver/01-busca-em-largura.md) |
@@ -79,7 +80,7 @@ o explica em detalhe.
 | **decorador** | a linha com `@` em cima de um `def` ou `class`, que muda o jeito de usar o que vem abaixo. [Veja](../04-value-objects/03-direction-propriedades.md) |
 | **`@property`** | decorador que faz um método ser lido como atributo, sem parênteses. [Veja](../04-value-objects/03-direction-propriedades.md) |
 | **`@classmethod`** | decorador de um método chamado pela classe, que recebe a classe em `cls`. [Veja](../04-value-objects/05-pattern42-posicao.md) |
-| **`@staticmethod`** | decorador de um método que não usa o objeto nem a classe. [Veja](../08-braider/04-a-regra-do-3x3.md) |
+| **`@staticmethod`** | decorador de um método que não usa o objeto nem a classe. [Veja](../10-utilitarios/02-inteiros-sem-surpresa.md) |
 | **Enum e IntEnum** | uma classe com uma lista fechada de valores com nome; no `IntEnum`, os valores também são números inteiros. [Veja](../04-value-objects/02-direction-bits.md) |
 | **dataclass** | uma classe marcada com `@dataclass`, que ganha sozinha o construtor e a comparação a partir dos campos. [Veja](../04-value-objects/04-cell.md) |
 | **`frozen=True`** | opção da dataclass que impede mudar os campos depois de criado o objeto. [Veja](../04-value-objects/04-cell.md) |
@@ -113,7 +114,7 @@ o explica em detalhe.
 | **`.gitignore`** | a lista de arquivos gerados que o git não guarda. [Veja](../03-ambiente/05-flake8-e-gitignore.md) |
 | **wheel (`.whl`) e sdist (`.tar.gz`)** | os dois formatos de arquivo em que um pacote Python é distribuído e instalado com `pip`. [Veja](../09-gerador/08-o-pacote.md) |
 | **licença MIT** | a licença do projeto: permite a qualquer um usar, copiar e redistribuir o gerador. [Veja](../09-gerador/06-a-licenca.md) |
-| **`maze_analyzer.py`** | o verificador que acompanha o enunciado: lê um arquivo de saída e diz se o labirinto cumpre as regras. [Veja](../16-bonus/03-conferir-com-o-analyzer.md) |
+| **`maze_analyzer.py`** | o verificador que acompanha o enunciado: lê um arquivo de saída e diz se o labirinto cumpre as regras. [Veja](../15-bonus/06-validar-os-bonus.md) |
 | **ANSI** | as sequências de caracteres especiais que mandam o terminal mudar de cor. [Veja](../10-utilitarios/08-sequencias-ansi.md) |
 | **SGR** | a sequência ANSI que escolhe as cores do texto e do fundo (*Select Graphic Rendition*). [Veja](../10-utilitarios/08-sequencias-ansi.md) |
 | **cor RGB (de 24 bits)** | uma cor dada por três números de 0 a 255, as quantidades de vermelho, verde e azul; os três juntos ocupam 24 bits. [Veja](../10-utilitarios/08-sequencias-ansi.md) |

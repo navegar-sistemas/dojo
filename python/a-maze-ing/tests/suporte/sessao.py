@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from typing import IO
 
-PROMPT = "Choice? (1-4): "
+PROMPT = "Choice? (1-5): "
 ESPERA = 30.0
 INTERVALO = 0.02
 FECHAMENTO = 2.0

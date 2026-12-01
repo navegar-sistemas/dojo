@@ -20,7 +20,7 @@ Funcionalidade: Submissão e avaliação entre pares (Capítulo IX)
     Dado o repositório no estado "clone do remoto"
     Quando eu executo "make install" e "make lint"
     Então todos os comandos terminam com código 0
-    Quando eu executo "make run" com a entrada "4"
+    Quando eu executo "make run" com a entrada "5"
     Então o código de saída é 0
 
   # pdf: "Don't hesitate to double-check the names of"

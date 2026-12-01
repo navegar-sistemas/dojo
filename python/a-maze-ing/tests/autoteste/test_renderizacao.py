@@ -48,10 +48,14 @@ from step_defs.renderizacao import (
     marcado_mais_curto,
     marcado_por_paredes_abertas,
     nenhuma_posicao_com_a_cor,
-    nova_abaixo_da_anterior,
+    cada_uma_limpa_a_tela,
+    nenhum_quadro,
+    nova_com_a_tela_limpa,
     paredes_do_arquivo,
+    padrao_em_rodizio,
     paredes_em_rodizio,
     pontas_do_rodape,
+    quadros_da_geracao,
     seguidas_do_menu,
     sequencias_da_i02,
     sequencias_so_na_troca,
@@ -61,7 +65,8 @@ from step_defs.renderizacao import (
 )
 from suporte.config import Config
 from suporte.estado import Estado, Execucao
-from suporte.render import PAR, RESET, Rgb, Tela
+from suporte.labirinto import ler_saida
+from suporte.render import LIMPA_TELA, PAR, RESET, Rgb, Tela
 from suporte.sessao import PROMPT
 
 PAREDE = "\x1b[38;2;31;41;55;48;2;255;255;255m┃\x1b[0m"
@@ -407,34 +412,37 @@ def test_caminho_marcado_mais_longo(cenario: Estado) -> None:
         marcado_mais_curto(cenario)
 
 
-def test_nova_renderizacao_abaixo(cenario: Estado) -> None:
-    """Duas exibições seguidas do menu, sem limpar a tela, passam.
+def test_nova_renderizacao_com_a_tela_limpa(cenario: Estado) -> None:
+    """Duas exibições que limpam a tela, seguidas do menu, passam.
 
     Args:
         cenario: Estado numa pasta temporária.
     """
-    nova_abaixo_da_anterior(com_saida(cenario, saida(grade(), grade())))
+    nova_com_a_tela_limpa(com_saida(cenario, saida(grade(), grade())))
 
 
 @pytest.mark.parametrize(
     ("texto", "mensagem"),
     [
         (saida(grade()), "1 renderização"),
-        (saida(grade()) + saida(grade()).replace("\n", "\n\x1b[2J", 1),
-         "limpar a tela"),
-        (saida(grade()) + saida(grade()).replace("\n", "\n\x1bc", 1),
+        (saida(grade()) + saida(grade()).replace(LIMPA_TELA, "", 1),
+         "não começa limpando a tela"),
+        (saida(grade()) + saida(grade()).replace("━", "\x1b[2J━", 1),
+         "não são SGR.*x1b\\[2J"),
+        (saida(grade()) + saida(grade()).replace("━", "\x1bc━", 1),
          "não são SGR.*x1bc"),
-        (saida(grade()) + saida(grade()).replace("\n", "\n\x1b7", 1),
+        (saida(grade()) + saida(grade()).replace("━", "\x1b7━", 1),
          "não são SGR.*x1b7"),
-        (saida(grade()) + "\n" + desenhar(grade()), "não é seguida do menu"),
+        (saida(grade()) + "\n" + LIMPA_TELA + desenhar(grade()),
+         "não é seguida do menu"),
     ],
-    ids=["uma só", "limpa a tela", "ESC c", "guarda o cursor",
-         "sem menu no fim"],
+    ids=["uma só", "sem limpar a tela", "limpa no meio da linha", "ESC c",
+         "guarda o cursor", "sem menu no fim"],
 )
 def test_nova_renderizacao_com_defeito(
     cenario: Estado, texto: str, mensagem: str
 ) -> None:
-    """Sem segunda exibição, com a tela limpa ou sem menu, falha.
+    """Sem segunda exibição, sem limpar, com controle extra ou sem menu, falha.
 
     Args:
         cenario: Estado numa pasta temporária.
@@ -442,7 +450,7 @@ def test_nova_renderizacao_com_defeito(
         mensagem: Trecho esperado na falha.
     """
     with pytest.raises(pytest.fail.Exception, match=mensagem):
-        nova_abaixo_da_anterior(com_saida(cenario, texto))
+        nova_com_a_tela_limpa(com_saida(cenario, texto))
 
 
 def test_labirinto_diferente(cenario: Estado) -> None:
@@ -518,7 +526,7 @@ def test_elemento_com_a_cor(cenario: Estado, elemento: str, cor: str) -> None:
         (com_fundo(grade(), 1, 2, BRANCO), "entrada", "magenta",
          "1 de 3 posições de \"entrada\" não têm magenta no fundo"),
         (grade(), "corredor", "ciano", "não existe"),
-        (grade(), "entrada", "roxo", "os válidos são: branco"),
+        (grade(), "entrada", "dourado", "os válidos são: branco"),
     ],
     ids=["outra cor", "caminho oculto", "fundo não conta no caminho",
          "texto não conta na entrada", "entrada em parte",
@@ -762,3 +770,127 @@ def test_rodizio_sem_sessao(cenario: Estado) -> None:
     """
     with pytest.raises(pytest.fail.Exception, match="não há sessão"):
         paredes_em_rodizio(com_saida(cenario, saida(grade())))
+
+
+AMBAR: Rgb = (217, 119, 6)
+ROXO: Rgb = (126, 34, 206)
+
+
+def sessao_com_42(
+    cenario: Estado,
+    monkeypatch: pytest.MonkeyPatch,
+    cores: list[Rgb],
+    envios: list[str],
+) -> None:
+    """Abre o programa falso, que exibe um fundo do "42" por exibição.
+
+    O programa falso não grava arquivo de saída; o labirinto de exemplo,
+    cujo "42" é a célula (0, 1), faz o papel dele.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+        monkeypatch: Troca do labirinto lido pelo passo.
+        cores: Fundo do "42" da primeira exibição e de cada resposta.
+        envios: Linhas enviadas ao menu.
+    """
+    monkeypatch.setattr(
+        "step_defs.renderizacao.labirinto_atual",
+        lambda estado: ler_saida(ARQUIVO),
+    )
+    cenario.config = Config(list(CONFIG))
+    exibicoes: list[str] = []
+    for cor in cores:
+        desenho = grade()
+        for coluna in (1, 2, 3):
+            desenho = com_fundo(desenho, 3, coluna, cor)
+        exibicoes.append(saida(desenho))
+    programa_iniciado(cenario, programa_falso(cenario.cwd, exibicoes))
+    envio_ao_menu(cenario, envios)
+
+
+def test_42_em_rodizio(
+    cenario: Estado, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Cinza, âmbar e roxo a cada opção 4; a 3 não mexe no "42".
+
+    Args:
+        cenario: Estado numa pasta temporária.
+        monkeypatch: Troca do labirinto lido pelo passo.
+    """
+    sessao_com_42(
+        cenario, monkeypatch, [CINZA, AMBAR, AMBAR, ROXO], ["4", "3", "4"]
+    )
+    padrao_em_rodizio(cenario)
+
+
+def test_42_fora_do_rodizio(
+    cenario: Estado, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Uma opção 4 que não troca o fundo do "42" quebra o rodízio.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+        monkeypatch: Troca do labirinto lido pelo passo.
+    """
+    sessao_com_42(cenario, monkeypatch, [CINZA, CINZA], ["4"])
+    with pytest.raises(pytest.fail.Exception, match="esperado âmbar"):
+        padrao_em_rodizio(cenario)
+
+
+def test_42_sem_sessao(cenario: Estado) -> None:
+    """Fora de uma sessão não há as opções enviadas para comparar.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+    """
+    with pytest.raises(pytest.fail.Exception, match="não há sessão"):
+        padrao_em_rodizio(com_saida(cenario, saida(grade())))
+
+
+def test_quadros_da_geracao(cenario: Estado) -> None:
+    """Um quadro em construção e depois o labirinto do arquivo com o menu.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+    """
+    fechada = com_simbolo(grade(caminho=False), SUL_DE_1_0, "━")
+    texto = (
+        LIMPA_TELA + desenhar(fechada) + "\n"
+        + tela_com_menu(grade(caminho=False))
+    )
+    quadros_da_geracao(com_saida(cenario, texto))
+
+
+def test_quadros_sem_animacao(cenario: Estado) -> None:
+    """Sem limpar a tela não há quadro.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+    """
+    with pytest.raises(pytest.fail.Exception, match="nenhum quadro"):
+        quadros_da_geracao(com_saida(cenario, saida(grade())))
+
+
+def test_cada_uma_limpa_a_tela(cenario: Estado) -> None:
+    """Toda exibição do programa abre com a limpeza; sem ela, falha.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+    """
+    cada_uma_limpa_a_tela(com_saida(cenario, saida(grade(), grade())))
+    texto = saida(grade()) + saida(grade()).replace(LIMPA_TELA, "", 1)
+    with pytest.raises(pytest.fail.Exception, match=r"\[1\] não começam"):
+        cada_uma_limpa_a_tela(com_saida(cenario, texto))
+
+
+def test_nenhum_quadro(cenario: Estado) -> None:
+    """Só exibições com o menu passam; um quadro antes delas falha.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+    """
+    nenhum_quadro(com_saida(cenario, saida(grade(), grade())))
+    fechada = com_simbolo(grade(caminho=False), SUL_DE_1_0, "━")
+    texto = LIMPA_TELA + desenhar(fechada) + "\n" + saida(grade())
+    with pytest.raises(pytest.fail.Exception, match="quadros de animação"):
+        nenhum_quadro(com_saida(cenario, texto))

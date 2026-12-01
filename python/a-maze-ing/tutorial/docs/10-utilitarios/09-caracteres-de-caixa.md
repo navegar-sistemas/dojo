@@ -8,8 +8,8 @@ title: Caracteres de caixa
 No desenho do labirinto, uma parede é uma **linha** fina, e as linhas precisam se encontrar sem
 falha: uma parede horizontal que chega a uma vertical forma um canto, três paredes que se
 encontram formam um T. O terminal só mostra caracteres, então o desenho precisa de caracteres que
-sejam pedaços de linha. Esta página apresenta esses caracteres e cria a classe `Box`
-(`amazeing/utils/box.py`), que escolhe o caractere certo para cada encontro de paredes.
+sejam pedaços de linha: os caracteres de caixa. A classe `Box` (`amazeing/utils/box.py`)
+escolhe o caractere certo para cada encontro de paredes.
 
 ## O que é um caractere de caixa
 

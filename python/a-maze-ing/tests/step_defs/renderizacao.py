@@ -14,9 +14,12 @@ from suporte.render import (
     ELEMENTOS,
     ESCAPE,
     GLIFOS,
+    LIMPA_TELA,
     PERMITIDOS,
     RESET,
+    RODIZIO_DO_42,
     SEQUENCIA,
+    TROCA_DO_42,
     TEXTO,
     Cor,
     Posicao,
@@ -27,8 +30,10 @@ from suporte.render import (
     caminho_do_arquivo,
     caminho_marcado,
     cantos,
+    conferir_quadros,
     conferir_rodizio,
     cor_das_paredes,
+    cor_do_42,
     cor_em,
     da_celula,
     descrever,
@@ -49,6 +54,7 @@ from suporte.render import (
     problemas_do_formato,
     renderizacoes,
     seguida_do_menu,
+    sem_limpar_a_tela,
     sequencias_que_nao_sao_sgr,
     tela,
     trocas_sem_mudanca,
@@ -340,14 +346,15 @@ def seguidas_do_menu(estado: Estado) -> None:
 
 
 @then(
-    'a renderização confirma "nova renderização abaixo da anterior, seguida '
+    'a renderização confirma "nova renderização com a tela limpa, seguida '
     'do menu"'
 )
-def nova_abaixo_da_anterior(estado: Estado) -> None:
-    """A ação desenhou outra renderização depois do menu da anterior.
+def nova_com_a_tela_limpa(estado: Estado) -> None:
+    """A ação limpou a tela e desenhou outra renderização com o menu.
 
-    O desenho anterior continua na saída: nenhuma sequência ESC além das
-    SGR, CSI ou não (como ``ESC c``), limpa a tela ou move o cursor (I02).
+    Fora da LIMPA_TELA que abre cada renderização, nenhuma sequência ESC
+    além das SGR, CSI ou não (como ``ESC c``), mexe na tela ou no cursor
+    (I02).
 
     Args:
         estado: Estado do cenário.
@@ -361,11 +368,47 @@ def nova_abaixo_da_anterior(estado: Estado) -> None:
                 f"a renderização {numero} não é seguida do menu: "
                 f"{blocos[numero].seguinte[:6]!r}"
             )
+    if not blocos[-1].linhas[0].startswith(LIMPA_TELA):
+        pytest.fail(
+            "a nova renderização não começa limpando a tela: "
+            f"{blocos[-1].linhas[0][:40]!r}"
+        )
     controles = sequencias_que_nao_sao_sgr(estado.resultado.saida_padrao)
     if controles:
         pytest.fail(
-            f"a saída tem sequências ESC que não são SGR, e podem limpar a "
-            f"tela ou mover o cursor: {controles}"
+            f"a saída tem sequências ESC que não são SGR fora da limpeza "
+            f"que abre cada renderização: {controles}"
+        )
+
+
+@then('a renderização confirma "cada renderização começa limpando a tela"')
+def cada_uma_limpa_a_tela(estado: Estado) -> None:
+    """Toda renderização abre com a LIMPA_TELA, e o terminal só mostra uma.
+
+    Args:
+        estado: Estado do cenário.
+    """
+    sujas = sem_limpar_a_tela(desenhos(estado))
+    if sujas:
+        pytest.fail(f"as renderizações {sujas} não começam limpando a tela")
+
+
+@then('a renderização confirma "nenhum quadro de animação"')
+def nenhum_quadro(estado: Estado) -> None:
+    """Toda renderização é seguida do menu: não há quadro da geração.
+
+    Args:
+        estado: Estado do cenário.
+    """
+    blocos = desenhos(estado)
+    quadros = [
+        numero for numero, bloco in enumerate(blocos)
+        if not seguida_do_menu(bloco)
+    ]
+    if quadros:
+        pytest.fail(
+            f"{len(quadros)} renderizações sem o menu depois, quadros de "
+            f"animação: {quadros[:5]}"
         )
 
 
@@ -789,6 +832,47 @@ def paredes_em_rodizio(estado: Estado) -> None:
     cores = [cor_das_paredes(desenho) for desenho in telas(estado)]
     try:
         conferir_rodizio(cores, sessao.enviados)
+    except ValueError as erro:
+        pytest.fail(str(erro))
+
+
+@then(
+    'a renderização confirma "42 em rodízio cinza, âmbar, roxo, '
+    'verde-azulado"'
+)
+def padrao_em_rodizio(estado: Estado) -> None:
+    """O fundo do "42" segue o rodízio da I19 a cada opção 4 da sessão.
+
+    Args:
+        estado: Estado do cenário.
+    """
+    sessao = estado.em_sessao()
+    if sessao is None:
+        pytest.fail(
+            "o rodízio confere as opções enviadas ao menu, e não há sessão "
+            "aberta"
+        )
+    labirinto = labirinto_atual(estado)
+    try:
+        cores = [cor_do_42(desenho, labirinto) for desenho in telas(estado)]
+        conferir_rodizio(
+            cores, sessao.enviados, TROCA_DO_42, RODIZIO_DO_42, '"42"'
+        )
+    except ValueError as erro:
+        pytest.fail(str(erro))
+
+
+@then(
+    'a renderização confirma "quadros da geração antes do labirinto final"'
+)
+def quadros_da_geracao(estado: Estado) -> None:
+    """A animação desenha a grade em construção antes do labirinto final.
+
+    Args:
+        estado: Estado do cenário.
+    """
+    try:
+        conferir_quadros(desenhos(estado), labirinto_atual(estado).grade)
     except ValueError as erro:
         pytest.fail(str(erro))
 

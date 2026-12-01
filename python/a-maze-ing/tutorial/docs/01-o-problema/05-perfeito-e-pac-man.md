@@ -62,7 +62,7 @@ isso o enunciado pede, para esse modo, um labirinto que funcione como **tabuleir
 | toda célula é alcançável | o jogo espalha pontos por todos os corredores, e todos precisam poder ser comidos |
 | os quatro cantos e o centro são corredores | o próprio enunciado explica: os fantasmas e as *super-pac-gums* (as pastilhas especiais) ficam nos cantos, e o jogador começa no centro |
 | pelo menos **duas rotas independentes** (dois ciclos) | quem foge sempre tem um caminho alternativo; um ciclo só não basta |
-| becos sem saída raros: no máximo um ou dois | num beco o jogador fica encurralado; o ideal é nenhum |
+| becos sem saída raros: um ou dois são tolerados | num beco o jogador fica encurralado; o ideal, que o enunciado premia como bônus, é nenhum, e é o que este projeto entrega |
 
 O enunciado chama este modo de **"o padrão"** (*default*). Isso não dispensa a chave no arquivo
 de configuração, onde `PERFECT` continua obrigatória; na classe `MazeGenerator`
@@ -104,13 +104,13 @@ O labirinto 6x4 dos becos, gerado no modo Pac-Man com a mesma semente:
 
 ![Tabuleiro Pac-Man 6 por 4, com a entrada em magenta e a saída em vermelho](/img/problema/pacman-6x4.svg)
 
-O gerador abriu duas paredes: uma entre `0,0` e `1,0`, que acaba com dois becos de uma vez, e
-outra entre `0,3` e `1,3`. Cada parede aberta liga duas células que já se alcançavam por outro
-caminho, e por isso cria um ciclo:
+O gerador abriu três paredes, uma para cada beco: entre `0,0` e `1,0`, entre `1,0` e `1,1` e
+entre `0,3` e `1,3`. Cada parede aberta liga duas células que já se alcançavam por outro caminho,
+e por isso cria um ciclo:
 
-![Os dois ciclos do tabuleiro 6 por 4, cada um criado por uma parede aberta](/img/problema/pacman-6x4-ciclos.svg)
+![Os três ciclos do tabuleiro 6 por 4, cada um criado por uma parede aberta](/img/problema/pacman-6x4-ciclos.svg)
 
-O resultado tem dois ciclos e nenhum beco: cumpre as regras do modo.
+O resultado tem três ciclos e nenhum beco: cumpre as regras do modo.
 
 A [próxima página](./09-sem-saloes-e-o-braiding.md) mostra uma regra que vale para os dois
 modos, a proibição de salões, como o gerador transforma um labirinto perfeito num tabuleiro e

@@ -8,27 +8,25 @@ title: MazeError
 O gerador precisa avisar quem o chamou quando algo dá errado: uma largura 0, por exemplo, não
 dá labirinto nenhum. Em Python, esse aviso é uma **exceção**: um objeto de erro. O código
 **levanta (lança)** uma exceção com `raise` (em inglês, "levantar"): a execução para naquele
-ponto, e quem chamou pode capturar o erro com `try`/`except`. Esta página cria o tipo de exceção
-do gerador, `MazeError`, a primeira peça do pacote `mazegen`.
+ponto, e quem chamou pode capturar o erro com `try`/`except`. O tipo de exceção do gerador,
+`MazeError`, é a primeira peça do pacote `mazegen`.
 
 ## Quando ela aparece
 
-`MazeError` é a única exceção que o `mazegen` levanta. Ela sai em três situações:
+`MazeError` é a única exceção que o `mazegen` levanta. Ela sai em duas situações:
 
 | Quem levanta | Quando | Exemplo de mensagem |
 |---|---|---|
 | a criação do `MazeGenerator` (a classe principal do gerador, [parte 9](../09-gerador/01-a-fachada.md)) | um parâmetro impossível | `width must be between 1 and 100, got 0` |
-| `MazeGenerator.generate()` | o modo Pac-Man não deu certo em 20 tentativas seguidas | `could not build a Pac-Man board after 20 attempts` |
 | o `Maze`, a grade de paredes ([parte 5](../05-maze/01-a-grade-de-paredes.md)) | o próprio gerador tentou abrir uma parede proibida | `internal: cannot change a border or "42" wall` |
 
 O limite de 1 a 100 da primeira mensagem é uma escolha do projeto, não do enunciado
 ([explicada na parte 3](../03-ambiente/06-config-txt.md)).
 
-A segunda linha vem do modo Pac-Man. Ele abre paredes sorteadas, e às vezes o sorteio deixa
-becos sem saída demais ou rotas alternativas de menos. O gerador então descarta o labirinto e
-tenta de novo, com um novo sorteio. Se 20 tentativas seguidas falharem, ele desiste com esse
-erro. O número 20 e o motivo das tentativas estão na
-[parte 9](../09-gerador/03-generate.md).
+A segunda linha nunca deveria aparecer: ela marca um erro no próprio código do gerador, não um
+pedido errado de quem o usa. Gerar o labirinto, com `generate()`, não levanta exceção nenhuma:
+tudo o que poderia dar errado é recusado antes, na criação do `MazeGenerator`
+([parte 9](../09-gerador/03-generate.md)).
 
 `MazeError` vem primeiro porque não depende de nada, e todas as outras peças podem levantá-la.
 

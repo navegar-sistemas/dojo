@@ -7,8 +7,8 @@ title: Validar os parâmetros
 
 Quem chama `MazeGenerator(width=0, height=15)` pediu um labirinto impossível. Se o construtor
 aceitasse, o erro só apareceria mais tarde, no meio da geração, com uma mensagem confusa ou um
-labirinto errado. Esta página mostra o começo do construtor, que confere o tipo e o valor de cada
-parâmetro e recusa os errados com uma mensagem que diz o que corrigir.
+labirinto errado. Por isso o começo do construtor confere o tipo e o valor de cada parâmetro e
+recusa os errados com uma mensagem que diz o que corrigir.
 
 ## Por que o construtor confere
 
@@ -151,8 +151,10 @@ ciclos independentes: um para cada quadradinho 2x2 de células
 ([parte 1](../01-o-problema/09-sem-saloes-e-o-braiding.md#tamanhos-impossíveis)). Se essa conta dá menos que 2, nem abrindo
 tudo o tabuleiro chega lá: grades de 1 linha, de 1 coluna e 2x2 são impossíveis no modo Pac-Man.
 
-Recusar já no construtor é escolha do projeto: evita gastar as tentativas de `generate()` numa
-grade que nunca vai dar certo, e a mensagem explica o motivo.
+Recusar já no construtor é escolha do projeto: o erro aparece ao criar o gerador, com uma
+mensagem que explica o motivo, e o `Braider` só recebe grades em que 2 ciclos cabem
+([parte 8](../08-braider/03-criar-ciclos.md#a-lista-nunca-acaba-antes)). Com isso, `generate()`
+nunca falha ([página 4](./03-generate.md)).
 
 ## Entrada e saída fora do "42"
 

@@ -7,8 +7,8 @@ title: A porta completa
 
 A porta `MazeRepository` ([página anterior](./03-a-porta-maze-repository.md)) só descreve uma
 forma: "algo com um método `save(path, maze)`". Falta ver como o use case, a porta e o
-repositório se ligam, e quem confere que o repositório tem mesmo essa forma. Esta página mostra
-as duas coisas e o arquivo `amazeing/use_cases/ports.py`.
+repositório se ligam, e quem confere que o repositório tem mesmo essa forma. A porta fica no
+arquivo `amazeing/use_cases/ports.py`.
 
 ## Quem depende de quem
 

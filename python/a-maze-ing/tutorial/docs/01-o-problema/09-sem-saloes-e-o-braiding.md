@@ -7,8 +7,8 @@ title: Sem salões e o braiding
 
 Um labirinto é feito de corredores, não de salões: o enunciado proíbe áreas abertas grandes, nos
 dois modos. E o modo Pac-Man precisa abrir paredes extras num labirinto sem criar esses salões.
-Esta página mostra a regra, o processo que transforma um labirinto perfeito num tabuleiro e os
-tamanhos de grade em que esse tabuleiro não existe.
+Três assuntos se juntam aqui: a regra, o processo que transforma um labirinto perfeito num
+tabuleiro e os tamanhos de grade em que esse tabuleiro não existe.
 
 ## Sem salões: nenhuma área aberta 3x3
 
@@ -29,20 +29,20 @@ perfeito não tem nenhum. No modo Pac-Man, que abre paredes extras, ela precisa 
 Não existe um algoritmo separado para o Pac-Man. O gerador:
 
 1. cria um labirinto **perfeito**;
-2. abre uma parede em cada beco sem saída, ligando-o a uma vizinha;
-3. abre mais paredes sorteadas até haver pelo menos 2 ciclos;
-4. em cada parede que abre nos passos 2 e 3, confere se formou um bloco 3x3 aberto; se formou,
-   fecha a parede de novo e tenta outra.
+2. abre uma parede em cada beco sem saída, ligando-o a uma vizinha. Se essa abertura completa um
+   bloco 3x3 aberto, a parede aberta fica, e o gerador fecha outra parede de dentro do bloco,
+   escolhida para não criar beco nenhum nem separar o labirinto;
+3. abre mais paredes sorteadas até haver pelo menos 2 ciclos. Nenhuma dessas aberturas consegue
+   completar um bloco 3x3: o passo só abre enquanto o labirinto tem menos de 2 ciclos, e um bloco
+   a uma parede de ficar aberto já teria 3.
 
 Esse processo se chama **braiding** ("trançar", em inglês): abrir paredes de um labirinto
 perfeito para criar ciclos, como fios que se cruzam numa trança.
 
-Os sorteios podem dar azar: um beco cujas paredes só formariam salões fica sem abrir. Por isso,
-no fim, o gerador confere o resultado (no máximo 2 becos e pelo menos 2 ciclos). Se não deu, ele
-descarta o labirinto e começa de novo, do passo 1, até 20 vezes. Se as 20 falharem, o gerador
-desiste com um erro (na prática, a primeira tentativa já dá certo). O braiding é construído na
-[parte 8](../08-braider/01-becos-sem-saida.md), e as tentativas na
-[parte 9](../09-gerador/03-generate.md).
+O resultado é sempre o mesmo, em todo tamanho que comporta um tabuleiro: nenhum beco sem saída
+que dê para abrir, pelo menos 2 ciclos e nenhum salão. O gerador nunca precisa descartar um
+labirinto e tentar de novo. O braiding é construído na
+[parte 8](../08-braider/01-becos-sem-saida.md).
 
 ## Tamanhos impossíveis
 
@@ -60,8 +60,8 @@ em qualquer linha menos a última. Numa grade `WIDTH x HEIGHT`, são `(WIDTH −
 blocos, e portanto esse tanto de ciclos independentes. Na grade 3x2: `2 × 1 = 2`.
 
 Quando essa conta dá menos de 2, o modo Pac-Man é impossível. Recusar o arquivo de configuração
-antes de tentar é escolha do projeto: o gerador nunca conseguiria cumprir a regra, e a mensagem
-explica o motivo em vez de gastar tentativas. Com `WIDTH=1`, `HEIGHT=10` e a saída dentro dessa
+antes de gerar é escolha do projeto: o gerador nunca conseguiria cumprir a regra, e a mensagem
+explica o motivo. Com `WIDTH=1`, `HEIGHT=10` e a saída dentro dessa
 grade (`EXIT=0,9`), o programa pronto (o da
 [parte 14](../14-menu-e-main/06-saidas-e-erros-inesperados.md)) mostra:
 
@@ -74,6 +74,5 @@ não o resultado da conta, que daria `0 × 9 = 0`.
 
 ## O que vem depois
 
-O "42" deixa dois becos que o braiding não abre e que não entram na conta do "no máximo 2
-becos": a [próxima página](./06-o-padrao-42.md) mostra de onde eles vêm e por que não dá para
-abri-los.
+O "42" deixa dois becos que o braiding não abre e que não entram na conta dos becos. De onde
+eles vêm e por que não dá para abri-los está na [página do "42"](./06-o-padrao-42.md).

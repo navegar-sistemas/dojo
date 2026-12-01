@@ -8,8 +8,8 @@ title: Os papéis das classes
 Um projeto com vinte classes fica difícil de ler se cada uma for um caso à parte. Aqui, toda
 classe tem um **papel** dentre poucos possíveis, e o papel diz, antes de ler o código, o que
 ela pode e o que não pode fazer: um value object nunca muda, um repository é o único que abre
-arquivo. Esta página apresenta os papéis do miolo do programa, cada um com um exemplo do
-próprio projeto; a [página seguinte](./06-os-outros-papeis.md) apresenta os outros.
+arquivo. Os papéis do miolo do programa vêm abaixo, cada um com um exemplo do próprio projeto;
+os das pontas estão na [página seguinte](./06-os-outros-papeis.md).
 
 Duas palavras ajudam a separar os papéis:
 

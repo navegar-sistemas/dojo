@@ -8,8 +8,8 @@ title: A grade de caracteres
 O labirinto está guardado como números: um por célula, com as paredes fechadas em bits
 ([parte 1](../01-o-problema/02-paredes-em-bits.md)). O terminal só mostra linhas de texto. Algo
 precisa transformar a grade de números num desenho colorido, e esse algo é o `RenderService`.
-Esta página mostra onde cada pedaço do labirinto cai nas linhas de texto e as tabelas em que o
-desenho é montado.
+Cada pedaço do labirinto cai num lugar fixo das linhas de texto, e o desenho é montado em
+tabelas antes de virar texto.
 
 ## O `RenderService`
 
@@ -23,7 +23,7 @@ O `RenderService` é um **service**: uma classe que só executa uma operação, 
 - `maze` é o labirinto a desenhar, o retrato `GeneratedMaze` com as paredes, a entrada, a saída,
   o caminho e as células do "42" ([parte 12](../12-geracao-e-saida/01-o-retrato-generated-maze.md));
 - `state` é o `ViewState` das [páginas 1 e 2](./01-o-estado-da-tela.md): o caminho visível ou
-  não e a cor das paredes;
+  não, a cor das paredes e a cor do "42";
 - o `-> list[str]` diz que ele devolve uma lista de textos, um por linha do desenho.
 
 O `render` **não imprime** nada. Quem imprime é o `Menu`
@@ -159,7 +159,7 @@ transforma cada linha em texto:
 
 ```python
         self._draw_walls(maze.grid, chars)
-        self._fill_pattern(maze.pattern, backs)
+        self._fill_pattern(maze.pattern, backs, state.pattern_colour)
         for (x, y), colour in ((maze.entry, Ansi.MAGENTA),
                                (maze.exit, Ansi.RED)):
             for column in range(STEP * x + 1, STEP * x + STEP):
@@ -173,7 +173,7 @@ transforma cada linha em texto:
 | Camada | Quem escreve | Tabela | Página |
 |---|---|---|---|
 | 1. paredes e cantos | `_draw_walls` | `chars` | [Paredes e cantos](./03-paredes-e-cantos.md) |
-| 2. o "42" em cinza | `_fill_pattern` | `backs` | [O "42", a entrada e a saída](./04-o-42-a-entrada-e-a-saida.md) |
+| 2. o "42", na cor do `ViewState` | `_fill_pattern` | `backs` | [O "42", a entrada e a saída](./04-o-42-a-entrada-e-a-saida.md) |
 | 3. entrada e saída | o laço `for (x, y), colour` | `backs` | [O "42", a entrada e a saída](./04-o-42-a-entrada-e-a-saida.md#a-entrada-e-a-saída) |
 | 4. o caminho, só quando visível | `_draw_path` | `chars` e `texts` | [O caminho em ciano](./05-o-caminho-em-ciano.md) |
 
@@ -184,12 +184,12 @@ texto](./06-as-linhas-de-texto.md)).
 Os métodos com `_` no começo do nome são internos da classe: só o próprio `render` os chama.
 
 Cada camada escreve por cima da base e nunca num lugar onde uma camada anterior já escreveu. As
-duas que escrevem em `backs` pintam lugares diferentes: o cinza do "42" nunca cai na entrada nem
+duas que escrevem em `backs` pintam lugares diferentes: a cor do "42" nunca cai na entrada nem
 na saída. As duas que escrevem em `chars` também: o caminho só escreve onde as paredes deixaram
 espaço. E `texts` só muda na camada do caminho.
 
 As quatro camadas, uma por painel, no labirinto 9x7 do modo Pac-Man gerado com a semente 4,
-entrada `0,0` e saída `8,6`:
+entrada `0,0` e saída `8,6`, com o "42" na primeira cor, o cinza:
 
 ![As quatro camadas do desenho do labirinto 9 por 7: paredes e cantos, o 42 em cinza, a entrada e a saída, e o caminho em ciano](/img/tela/etapas-9x7.svg)
 

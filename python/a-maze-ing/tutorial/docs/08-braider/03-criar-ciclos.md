@@ -56,7 +56,7 @@ Na grade 3x2 aberta: 7 passagens, 6 células, `7 − 6 + 1 = 2`.
 
 Em grades grandes, o passo (a) derruba dezenas de paredes e deixa dezenas de ciclos. Em grades
 pequenas há poucos becos, e às vezes dois deles são vizinhos e se resolvem com uma parede só.
-Numa grade 4x3 com a semente 32, cada quadro mostra a conta dos ciclos:
+Numa grade 4x3 com a semente 95, cada quadro mostra a conta dos ciclos:
 
 ![Grade 4 por 3: perfeita com 11 passagens e 0 ciclos; depois do passo (a) com 12 passagens e 1 ciclo; depois do passo (b) com 13 passagens e 2 ciclos](/img/braider/passos-4x3.svg)
 
@@ -73,6 +73,11 @@ Laranja marca os becos reais, e verde a parede derrubada naquele passo.
     def _add_loops(self, maze: Maze, rng: random.Random) -> None:
         """Open random inner walls until the maze has MIN_LOOPS cycles.
 
+        No opening here can complete a 3x3 window: that needs 11 open
+        inner walls in the window first, which already make 3 cycles, and
+        the loop stops at MIN_LOOPS. Each opening links two connected cells
+        and adds exactly one cycle.
+
         Args:
             maze: Maze changed in place.
             rng: The single random source of the generator.
@@ -85,10 +90,9 @@ Laranja marca os becos reais, e verde a parede derrubada naquele passo.
             if side in (Direction.EAST, Direction.SOUTH)
         ]
         rng.shuffle(walls)
-        for cell, side in walls:
-            if maze.loop_count() >= MIN_LOOPS:
-                return
-            self._open_without_3x3(maze, cell, side)
+        while maze.loop_count() < MIN_LOOPS:
+            cell, side = walls.pop()
+            maze.open_wall(cell, side)
 ```
 
 `_add_loops` quer dizer "acrescentar ciclos" (*loop* é outro nome para ciclo).
@@ -121,27 +125,53 @@ derrubadas.
 
 ## Parar na hora certa
 
+```python
+        rng.shuffle(walls)
+        while maze.loop_count() < MIN_LOOPS:
+            cell, side = walls.pop()
+            maze.open_wall(cell, side)
+```
+
 - `rng.shuffle(walls)` sorteia a ordem com o mesmo sorteador de sempre.
-- `for cell, side in walls:` desmonta cada par em duas variáveis.
-- Antes de cada tentativa, `maze.loop_count() >= MIN_LOOPS` confere se já há ciclos suficientes; se
-  há, `return` encerra o método. Quando o passo (a) já deixou 2 ciclos ou mais, isso acontece na
-  primeira volta, e nenhuma parede é derrubada.
-- O resultado de `_open_without_3x3` é ignorado: se a parede formaria um 3x3 aberto, ela volta a
-  ficar fechada e o laço passa para a próxima da lista.
+- O `while` confere, antes de cada abertura, se ainda faltam ciclos. Quando o passo (a) já deixou
+  2 ciclos ou mais, a condição é falsa logo de cara, e nenhuma parede é derrubada.
+- `walls.pop()` tira o **último** item da lista e o devolve. Como a lista foi embaralhada, o
+  último é uma parede sorteada; e como ele sai da lista, a mesma parede nunca é escolhida duas
+  vezes. `cell, side = ...` desmonta o par em duas variáveis.
+- Cada parede derrubada liga duas células que já estavam ligadas e acrescenta exatamente um ciclo,
+  então o laço para assim que o labirinto chega a `MIN_LOOPS`.
 
 `loop_count()` percorre o labirinto inteiro a cada chamada. Isso só pesaria se o passo (b)
 derrubasse muitas paredes, e ele só trabalha de verdade em grades pequenas, onde percorrer tudo é
 barato.
 
+### A lista nunca acaba antes
+
+Chamar `pop()` numa lista vazia é erro (`IndexError`). Isso nunca acontece aqui. Se o laço
+derrubasse todas as paredes da lista, o labirinto ficaria com todas as paredes internas abertas.
+Sem o "42", uma grade assim tem `(largura − 1) × (altura − 1)` ciclos, um por bloco 2x2
+([parte 1](../01-o-problema/09-sem-saloes-e-o-braiding.md#tamanhos-impossíveis)), e o
+`MazeGenerator` só aceita o modo Pac-Man quando essa conta dá pelo menos 2
+([parte 9](../09-gerador/02-validar-os-parametros.md)). O "42" só aparece a partir de 9x7, e
+essas grades, todas abertas e sem as células do "42", têm pelo menos 10 ciclos (o mínimo é o da
+9x7). Nos dois casos, o labirinto passa por 2 ciclos antes de a lista acabar, e o laço para ali.
+
+## Por que o passo (b) não confere o 3x3
+
+As aberturas do passo (a) passam pela regra do 3x3 ([página 4](./04-a-regra-do-3x3.md)); as do
+passo (b), não, e não precisam. Para uma abertura completar um bloco 3x3, o bloco precisa já ter
+11 das 12 paredes de dentro abertas. Essas 11 passagens ligam as 9 células do bloco, e pela mesma
+conta de antes, `11 − 9 + 1`, formam **3 ciclos** só ali dentro. Esses ciclos também são ciclos
+do labirinto inteiro, então o labirinto teria pelo menos 3. Mas o passo (b) só derruba uma parede
+quando o labirinto tem **menos** de 2. Nenhuma abertura do passo (b) completa um 3x3.
+
 ## `MIN_LOOPS`
 
-`MIN_LOOPS = 2` é uma constante no topo do módulo, junto de `MAX_DEAD_ENDS = 2`:
+`MIN_LOOPS = 2` é uma constante no topo do módulo:
 
 ```python
 MIN_LOOPS = 2
-MAX_DEAD_ENDS = 2
 ```
 
-São os números das regras do enunciado: pelo menos 2 ciclos e no máximo 2 becos. O `Braider` usa
-`MIN_LOOPS` para saber quando parar, e o `MazeGenerator` importa as duas para conferir o resultado
-([parte 9](../09-gerador/03-generate.md)). Os números ficam escritos num lugar só.
+É o número da regra do enunciado: pelo menos 2 ciclos. Escrito num lugar só, ele vale para o laço
+do passo (b) e para a docstring da classe ([página 5](./05-o-codigo-do-braider.md)).

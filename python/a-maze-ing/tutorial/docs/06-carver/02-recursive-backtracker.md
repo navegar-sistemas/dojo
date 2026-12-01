@@ -6,9 +6,9 @@ title: O recursive backtracker
 # O recursive backtracker
 
 Uma grade tem muitas árvores geradoras possíveis (muitos jeitos de ligar todas as células sem
-formar ciclo), e o programa precisa **sortear** uma diferente a cada execução. Esta página mostra
-o algoritmo que faz esse sorteio, o *recursive backtracker*, e a estrutura que ele usa para
-lembrar o caminho de volta: a **pilha**.
+formar ciclo), e o programa precisa **sortear** uma diferente a cada execução. O algoritmo que
+faz esse sorteio é o *recursive backtracker*, e a estrutura que ele usa para lembrar o caminho de
+volta é a **pilha**.
 
 ## A ideia: explorar uma caverna com um novelo
 

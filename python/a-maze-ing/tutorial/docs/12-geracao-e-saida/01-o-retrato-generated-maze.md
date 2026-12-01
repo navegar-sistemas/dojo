@@ -8,7 +8,7 @@ title: O retrato GeneratedMaze
 Depois de gerar um labirinto, o programa faz duas coisas com ele: **grava** no arquivo de saída
 e **desenha** na tela. As duas precisam mostrar exatamente o mesmo labirinto, com as mesmas
 paredes e o mesmo caminho; senão o usuário veria na tela um labirinto e encontraria outro no
-arquivo. Esta página cria o objeto que garante isso: uma cópia do labirinto que ninguém consegue
+arquivo. O `GeneratedMaze` garante isso: é uma cópia do labirinto que ninguém consegue
 mudar.
 
 ## O que o gerador entrega

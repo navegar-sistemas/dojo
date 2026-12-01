@@ -7,9 +7,9 @@ title: A busca do Solver
 
 As páginas anteriores definiram o que o `Solver` faz: uma busca em largura a partir da entrada,
 com uma fila, anotando o pai de cada célula num dicionário, e depois a leitura do caminho de trás
-para a frente. Esta página começa a escrever a classe, em `mazegen/services/solver.py`: os
-imports, a assinatura e a busca. A [próxima página](./03-o-codigo-do-solver.md) escreve a
-leitura do caminho e mostra o arquivo completo. Como o `Carver`, o `Solver` é um **service**:
+para a frente. A classe começa, em `mazegen/services/solver.py`, pelos imports, pela assinatura
+e pela busca. A leitura do caminho e o arquivo completo estão na
+[próxima página](./03-o-codigo-do-solver.md). Como o `Carver`, o `Solver` é um **service**:
 só executa uma operação e não guarda nada entre uma chamada e outra.
 
 ## Os imports
@@ -31,7 +31,7 @@ from mazegen.value_objects.direction import Direction
 
 ## A assinatura
 
-Os trechos desta página ficam dentro da classe `Solver`, no arquivo
+Os trechos abaixo ficam dentro da classe `Solver`, no arquivo
 `mazegen/services/solver.py`. Não grave o arquivo ainda: a
 [próxima página](./03-o-codigo-do-solver.md) mostra o arquivo completo, pronto para copiar.
 

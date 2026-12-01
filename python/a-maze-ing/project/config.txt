@@ -12,3 +12,7 @@ OUTPUT_FILE=maze.txt
 PERFECT=False
 # Uncomment to get the same maze on every run
 # SEED=42
+# Algorithm of the perfect maze: backtracker (default), kruskal or prim
+# ALGORITHM=prim
+# Uncomment to watch the walls open while the maze is generated
+ANIMATION=True

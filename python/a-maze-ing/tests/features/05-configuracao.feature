@@ -360,7 +360,7 @@ Funcionalidade: Arquivo de configuração
   Cenário: Chaves extras conhecidas pelo programa são aceitas
     Dado o config sem a chave "SEED"
     E o config com "SEED=7"
-    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "4"
+    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "5"
     Então o código de saída é 0
 
   # pdf: "You may add additional keys (e.g., seed, algorithm, display mode) if useful."
@@ -449,7 +449,7 @@ Funcionalidade: Arquivo de configuração
   Cenário: O config padrão está versionado e funciona
     Dado o repositório no estado "clone limpo"
     Quando eu executo "git ls-files config.txt"
-    E eu executo "python3 a_maze_ing.py config.txt" com a entrada "4"
+    E eu executo "python3 a_maze_ing.py config.txt" com a entrada "5"
     Então a saída de "git ls-files config.txt" é "config.txt"
     E o código de saída é 0
 

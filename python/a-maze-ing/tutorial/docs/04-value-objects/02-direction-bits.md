@@ -6,8 +6,8 @@ title: "Direction: um lado, um bit"
 # `Direction`: um lado, um bit
 
 O gerador fala o tempo todo de um **lado** de uma célula: abrir a parede do Leste, andar um
-passo para o Norte, escrever `N` no caminho mais curto. Esta página cria o tipo que representa
-um lado, a classe `Direction`, em `mazegen/value_objects/direction.py`.
+passo para o Norte, escrever `N` no caminho mais curto. O tipo que representa um lado é a
+classe `Direction`, em `mazegen/value_objects/direction.py`.
 
 ## Relembrando: cada lado é um bit
 

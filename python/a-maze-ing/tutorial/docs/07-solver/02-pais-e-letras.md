@@ -8,8 +8,8 @@ title: Pais, letras e desempate
 A busca em largura da [página anterior](./01-busca-em-largura.md) descobre **a que distância**
 cada célula está da entrada. Mas o arquivo de saída precisa do caminho em letras, um passo por
 letra, e a distância sozinha não diz por onde ir. Para montar o caminho, a busca precisa lembrar
-**de onde** veio cada célula. Esta página mostra como ela anota isso, como lê o caminho de volta
-e como escolhe entre dois caminhos do mesmo tamanho.
+**de onde** veio cada célula. Com essa anotação, ela lê o caminho de volta e escolhe entre dois
+caminhos do mesmo tamanho.
 
 ## O dicionário `parents`
 

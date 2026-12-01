@@ -41,11 +41,21 @@ CORES: dict[str, Rgb] = {
     "vermelho": (239, 68, 68),
     "ciano": (34, 211, 238),
     "cinza": (156, 163, 175),
+    "âmbar": (217, 119, 6),
+    "roxo": (126, 34, 206),
+    "verde-azulado": (13, 148, 136),
 }
 NOMES_DAS_CORES = {rgb: nome for nome, rgb in CORES.items()}
 BRANCO = CORES["branco"]
 CIANO = CORES["ciano"]
 RODIZIO = (CORES["grafite"], CORES["laranja"], CORES["verde"], CORES["azul"])
+RODIZIO_DO_42 = (
+    CORES["cinza"], CORES["âmbar"], CORES["roxo"], CORES["verde-azulado"]
+)
+# Cursor no topo, tela limpa e histórico de rolagem apagado, a sequência do
+# comando clear: abre cada renderização, do menu e da animação (I02, I19).
+LIMPA_TELA = "\x1b[H\x1b[2J\x1b[3J"
+_LIMPEZA_NO_INICIO = re.compile("^" + re.escape(LIMPA_TELA), re.MULTILINE)
 RESET = "\x1b[0m"
 ESCAPE = "\x1b"
 # O menu da figura do subject (I03), como o .feature 15 cita, antes do prompt.
@@ -54,10 +64,12 @@ MENU = (
     "1. Re-generate a new maze",
     "2. Show / Hide the shortest path",
     "3. Rotate the wall colours",
-    "4. Quit",
+    '4. Rotate the "42" colours',
+    "5. Quit",
 )
-ACOES_QUE_DESENHAM = ("1", "2", "3")
+ACOES_QUE_DESENHAM = ("1", "2", "3", "4")
 TROCA_DE_COR = "3"
+TROCA_DO_42 = "4"
 SEQUENCIA = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 SGR = re.compile(r"\x1b\[[0-9;]*m")
 # Qualquer sequência ESC: CSI, ou ESC seguido de um caractere (ex.: ESC c).
@@ -299,8 +311,23 @@ def visiveis(linha: str) -> list[Caractere]:
     return impressos
 
 
+def sem_limpeza(texto: str) -> str:
+    """Texto sem a LIMPA_TELA que abre uma linha (I02).
+
+    Args:
+        texto: Uma linha desenhada ou a saída inteira.
+
+    Returns:
+        O texto sem a LIMPA_TELA do começo de cada linha; uma LIMPA_TELA em
+        outro lugar continua lá.
+    """
+    return _LIMPEZA_NO_INICIO.sub("", texto)
+
+
 def problemas_de_sgr(linha: str) -> list[str]:
     """Sequências da linha que não são cor de 24 bits nem reset, e ESC soltos.
+
+    A LIMPA_TELA que abre a primeira linha de uma renderização não conta.
 
     Args:
         linha: Linha desenhada.
@@ -309,6 +336,7 @@ def problemas_de_sgr(linha: str) -> list[str]:
         A descrição de cada problema, vazia quando a linha só usa as cores
         de 24 bits e o reset.
     """
+    linha = sem_limpeza(linha)
     problemas: list[str] = []
     for casado in SEQUENCIA.finditer(linha):
         sequencia = casado.group()
@@ -326,7 +354,8 @@ def problemas_do_formato(linha: str) -> list[str]:
     """Desvios da forma das sequências que a I02 fixa para cada linha.
 
     A linha abre com ``ESC[38;2;R;G;B;48;2;R;G;Bm``, só usa essa forma até
-    o fim e termina com o reset, o único da linha.
+    o fim e termina com o reset, o único da linha; a LIMPA_TELA que abre a
+    primeira linha de uma renderização vem antes de tudo e não conta.
 
     Args:
         linha: Linha desenhada.
@@ -334,6 +363,7 @@ def problemas_do_formato(linha: str) -> list[str]:
     Returns:
         A descrição de cada desvio, vazia quando a linha segue a forma.
     """
+    linha = sem_limpeza(linha)
     sequencias = list(SEQUENCIA.finditer(linha))
     if not sequencias:
         return ["a linha não tem sequência"]
@@ -368,6 +398,7 @@ def trocas_sem_mudanca(linha: str) -> list[str]:
     Returns:
         A descrição de cada sequência sobrando.
     """
+    linha = sem_limpeza(linha)
     problemas: list[str] = []
     sequencias = list(SEQUENCIA.finditer(linha))
     atual: tuple[str, ...] | None = None
@@ -391,6 +422,9 @@ def trocas_sem_mudanca(linha: str) -> list[str]:
 def sequencias_que_nao_sao_sgr(texto: str) -> list[str]:
     """Sequências ESC do texto que não são SGR, CSI ou não.
 
+    A LIMPA_TELA no começo de uma linha, onde abre uma renderização, não
+    conta.
+
     Args:
         texto: Saída padrão.
 
@@ -398,7 +432,7 @@ def sequencias_que_nao_sao_sgr(texto: str) -> list[str]:
         As sequências, sem repetir, na ordem do texto.
     """
     achadas: list[str] = []
-    for casado in QUALQUER_ESC.finditer(texto):
+    for casado in QUALQUER_ESC.finditer(sem_limpeza(texto)):
         sequencia = casado.group()
         if not SGR.fullmatch(sequencia) and sequencia not in achadas:
             achadas.append(sequencia)
@@ -1009,25 +1043,35 @@ def distancia(labirinto: Labirinto, origem: Celula, destino: Celula) -> int:
     raise ValueError(f"{destino} não é alcançável a partir de {origem}")
 
 
-def conferir_rodizio(cores: list[Cor], acoes: list[str]) -> None:
-    """Confere a cor das paredes de cada renderização contra as ações (I04).
+def conferir_rodizio(
+    cores: list[Cor],
+    acoes: list[str],
+    troca: str = TROCA_DE_COR,
+    rodizio: tuple[Rgb, ...] = RODIZIO,
+    alvo: str = "paredes",
+) -> None:
+    """Confere a cor de cada renderização contra as ações (I04, I19).
 
-    A primeira renderização é grafite; cada ação que desenha (``1``, ``2``
-    ou ``3``) produz uma renderização, e só a ``3`` passa para a próxima
-    cor de grafite → laranja → verde → azul → grafite.
+    A primeira renderização tem a primeira cor do rodízio; cada ação que
+    desenha (``1`` a ``4``) produz uma renderização, e só a ação ``troca``
+    passa para a cor seguinte, voltando à primeira depois da última. Por
+    padrão confere as paredes: grafite → laranja → verde → azul.
 
     Args:
-        cores: Cor das paredes de cada renderização, na ordem.
+        cores: Cor do alvo em cada renderização, na ordem.
         acoes: Linhas enviadas ao menu, na ordem.
+        troca: Opção do menu que avança o rodízio.
+        rodizio: Cores, na ordem do rodízio.
+        alvo: Nome do elemento, para a mensagem.
 
     Raises:
         ValueError: Quando o número de renderizações não bate com as
             ações, nenhuma ação troca a cor ou uma cor sai do rodízio.
     """
     desenham = [acao for acao in acoes if acao in ACOES_QUE_DESENHAM]
-    if TROCA_DE_COR not in desenham:
+    if troca not in desenham:
         raise ValueError(
-            f"nenhuma opção {TROCA_DE_COR} foi enviada ao menu: {acoes}"
+            f"nenhuma opção {troca} foi enviada ao menu: {acoes}"
         )
     if len(cores) != len(desenham) + 1:
         raise ValueError(
@@ -1036,18 +1080,106 @@ def conferir_rodizio(cores: list[Cor], acoes: list[str]) -> None:
         )
     esperada = 0
     for numero, cor in enumerate(cores):
-        if numero and desenham[numero - 1] == TROCA_DE_COR:
-            esperada = (esperada + 1) % len(RODIZIO)
-        if cor != RODIZIO[esperada]:
+        if numero and desenham[numero - 1] == troca:
+            esperada = (esperada + 1) % len(rodizio)
+        if cor != rodizio[esperada]:
             momento = (
                 f"depois de {desenham[numero - 1]!r}" if numero
                 else "a primeira"
             )
             raise ValueError(
-                f"a renderização {numero} ({momento}) tem paredes "
+                f"a renderização {numero} ({momento}) tem {alvo} "
                 f"{nome_da_cor(cor)}, esperado "
-                f"{nome_da_cor(RODIZIO[esperada])}"
+                f"{nome_da_cor(rodizio[esperada])}"
             )
+
+
+def cor_do_42(desenho: Tela, labirinto: Labirinto) -> Cor:
+    """Cor do fundo do "42", lida na primeira posição dele.
+
+    Args:
+        desenho: Caracteres do bloco.
+        labirinto: Labirinto do arquivo, que diz onde está o "42".
+
+    Returns:
+        O fundo da menor posição do "42".
+
+    Raises:
+        ValueError: Quando o labirinto não tem "42".
+    """
+    posicoes = posicoes_do_42(labirinto)
+    if not posicoes:
+        raise ValueError('o labirinto não tem "42" para conferir a cor')
+    linha, coluna = min(posicoes)
+    return desenho[linha][coluna].fundo
+
+
+def sem_limpar_a_tela(blocos: list[Renderizacao]) -> list[int]:
+    """Renderizações que não começam pela LIMPA_TELA (I02).
+
+    Args:
+        blocos: Renderizações da saída, na ordem.
+
+    Returns:
+        O índice de cada renderização cuja primeira linha não abre com a
+        LIMPA_TELA.
+    """
+    return [
+        numero for numero, bloco in enumerate(blocos)
+        if not bloco.linhas[0].startswith(LIMPA_TELA)
+    ]
+
+
+def conferir_quadros(
+    blocos: list[Renderizacao], final: list[list[int]]
+) -> None:
+    """Confere os quadros da animação antes do labirinto final (I19).
+
+    Toda renderização começa pela LIMPA_TELA. Os quadros são as
+    renderizações antes da última: cada um é um desenho completo do
+    labirinto, sem o menu depois. A última é o labirinto final, seguido do
+    menu. Pelo menos um quadro mostra uma grade diferente da final, ainda em
+    construção.
+
+    Args:
+        blocos: Renderizações da saída, na ordem.
+        final: Grade do arquivo de saída.
+
+    Raises:
+        ValueError: Quando uma renderização não limpa a tela, não há
+            quadro, um quadro não é o desenho do labirinto inteiro ou é
+            seguido do menu, o último bloco não é o final ou todo quadro já
+            é o final.
+    """
+    sujas = sem_limpar_a_tela(blocos)
+    if sujas:
+        raise ValueError(
+            f"as renderizações {sujas} não começam limpando a tela"
+        )
+    quadros = len(blocos) - 1
+    if quadros < 1:
+        raise ValueError("nenhum quadro de animação antes do labirinto final")
+    tamanho = (len(final[0]), len(final))
+    for numero, bloco in enumerate(blocos[:quadros]):
+        try:
+            medida = dimensoes(tela(bloco))
+        except ValueError as erro:
+            raise ValueError(f"quadro {numero}: {erro}") from erro
+        if medida != tamanho:
+            raise ValueError(
+                f"o quadro {numero} tem {medida[0]}x{medida[1]} células e o "
+                f"labirinto {tamanho[0]}x{tamanho[1]}"
+            )
+    if any(seguida_do_menu(bloco) for bloco in blocos[:quadros]):
+        raise ValueError("um quadro da animação é seguido do menu")
+    if not seguida_do_menu(blocos[quadros]):
+        raise ValueError("o labirinto final não é seguido do menu")
+    if grade_desenhada(tela(blocos[quadros])) != final:
+        raise ValueError("o desenho final não é o labirinto do arquivo")
+    if all(
+        grade_desenhada(tela(bloco)) == final for bloco in blocos[:quadros]
+    ):
+        raise ValueError("todos os quadros já mostram o labirinto final")
 
 
 def direcoes(texto: str) -> set[str]:

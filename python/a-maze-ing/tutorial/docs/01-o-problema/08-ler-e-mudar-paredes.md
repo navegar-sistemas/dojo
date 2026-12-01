@@ -9,8 +9,8 @@ Para cavar um labirinto, o gerador passa o tempo todo fazendo duas coisas com as
 célula: perguntar ("esta célula tem parede no Leste?") e abrir ou fechar uma parede. Como as
 paredes de uma célula são guardadas num número de 0 a 15
 ([página anterior](./02-paredes-em-bits.md)), as duas coisas se fazem com **operações de bit**:
-contas que comparam dois números casa a casa, escritos em binário. Esta página mostra as três
-que o projeto usa: `&`, `~` e `|`.
+contas que comparam dois números casa a casa, escritos em binário. O projeto usa três: `&`, `~`
+e `|`.
 
 Nas tabelas abaixo, cada coluna é uma casa do binário, na ordem em que ele se escreve (Oeste à
 esquerda, Norte à direita), e a última coluna é o número em decimal.

@@ -8,8 +8,8 @@ title: Conferir e instalar o pacote
 O pacote gerado por `make build` ([página anterior](./08-o-pacote.md)) só cumpre o enunciado se
 levar o código e a documentação e se funcionar **sozinho**: instalado com `pip` num lugar onde a
 pasta `mazegen/` do repositório não existe, como vai acontecer no projeto futuro que o reutilizar.
-Esta página confere o conteúdo do pacote, faz essa instalação e mostra por que os dois arquivos do
-pacote ficam guardados no repositório.
+Por isso o conteúdo do pacote é conferido, a instalação é feita longe do repositório, e os dois
+arquivos do pacote ficam guardados nele.
 
 ## O que vai dentro
 
@@ -118,7 +118,7 @@ rm -rf /tmp/mazegen-test
 ```text
 north wall of (0, 0) closed: True
 18 cells draw the 42
-SSEEESSSSSENNNESSSSEESSSSEESSEEEENNESSEEEEE
+SSSSSESWSSESESSSSEEESEEEEENENNEEEESSESEEE
 ```
 
 O `cd -` também imprime o caminho da pasta para onde voltou, que muda de computador para

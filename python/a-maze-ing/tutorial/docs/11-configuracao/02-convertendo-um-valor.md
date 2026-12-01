@@ -8,8 +8,8 @@ title: Convertendo um valor
 Antes de conferir qualquer regra, cada texto do arquivo de configuração precisa virar o seu
 tipo: `"20"` vira `20`, `"0,0"` vira `(0, 0)`, `"False"` vira `False`. Os conversores já existem
 (o `ValueParser`, da [parte 10](../10-utilitarios/02-inteiros-sem-surpresa.md)). O que falta é
-transformar a falha deles numa mensagem que o usuário entenda. Esta página cria a função que faz
-isso.
+transformar a falha deles numa mensagem que o usuário entenda, e é isso que a função `_parse`
+faz.
 
 ## O problema
 

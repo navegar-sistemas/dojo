@@ -8,7 +8,7 @@ title: Os pacotes do mazegen
 As classes do gerador vão morar em pastas: `mazegen/entities/`, `mazegen/value_objects/` e
 `mazegen/services/` (a [parte 2](../02-arquitetura/05-arvore-de-arquivos.md) mostra a árvore
 inteira). Para o Python conseguir importar uma classe de dentro dessas pastas, cada uma precisa
-virar um **pacote**. Esta página cria as pastas e os arquivos que fazem isso.
+virar um **pacote**, com pastas e arquivos próprios.
 
 ## Módulo e pacote
 

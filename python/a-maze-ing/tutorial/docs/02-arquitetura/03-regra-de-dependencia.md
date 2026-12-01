@@ -6,8 +6,8 @@ title: A regra de dependência
 # A regra de dependência
 
 Separar o código em camadas só ajuda se cada camada usar apenas as que estão mais para dentro:
-se o gerador importasse o menu, ele voltaria a ficar preso ao programa. Esta página diz quem
-pode importar quem. O único caso em que essa regra parece impossível de cumprir fica para a
+se o gerador importasse o menu, ele voltaria a ficar preso ao programa. A regra de dependência
+diz quem pode importar quem. O único caso em que essa regra parece impossível de cumprir fica para a
 [próxima página](./07-a-porta-e-a-inversao.md).
 
 ## Quem pode importar quem

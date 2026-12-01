@@ -10,7 +10,7 @@ chamado `mazegen-...`, na raiz do repositório, que se instala com `pip install`
 entrega dois, `mazegen-1.0.0-py3-none-any.whl` (o *wheel*, pronto para instalar) e
 `mazegen-1.0.0.tar.gz` (o *sdist*, os fontes empacotados), criados pelo `make build`
 ([parte 9](../09-gerador/08-o-pacote.md)). Eles precisam ser gerados de novo **depois** do
-README final. Esta página mostra por quê, como gerar e como conferir o resultado.
+README final e dos bônus.
 
 ## Por que gerar de novo
 
@@ -18,8 +18,9 @@ O `pyproject.toml` declara `readme = "README.md"`. Ao gerar o pacote, o README i
 para dentro dele, como a descrição longa (no arquivo `METADATA` do wheel e no `PKG-INFO` do
 sdist). Um wheel gerado antes do README final carrega o README antigo.
 
-O mesmo vale para qualquer mudança no `mazegen/` depois do último build: o wheel na raiz precisa
-ter exatamente o código entregue.
+O mesmo vale para qualquer mudança no `mazegen/` depois do último build, como as da parte 15
+(os algoritmos de Kruskal e de Prim, o ouvinte `on_step`): o wheel na raiz precisa ter exatamente
+o código entregue.
 
 ## `make build`
 
@@ -105,5 +106,6 @@ frente:
 As 11 primeiras linhas do `METADATA` são os dados do pacote (nome, versão, autor, licença...);
 a cópia do README começa na linha 12, com a frase exigida pelo enunciado e o seu login.
 
-Na avaliação, o aluno reconstrói o pacote a partir dos fontes, a pedido do avaliador; o roteiro
-está em [O roteiro da avaliação](./08-o-roteiro-da-avaliacao.md), a última página desta parte.
+A lista de critérios pede também para reconstruir o pacote a partir dos fontes, num ambiente
+separado, e testá-lo com o programa: o roteiro completo está em
+[O roteiro da reconstrução](./08-o-roteiro-da-avaliacao.md).

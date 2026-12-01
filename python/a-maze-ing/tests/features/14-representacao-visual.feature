@@ -9,7 +9,7 @@ Funcionalidade: Representação visual
   @obrigatorio @automatizado @decisao-I01 @decisao-I03 @pdf-p08-L06-L07 @md-L142
   Cenário: O programa fornece uma representação visual do labirinto
     Dado o config base
-    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "4"
+    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "5"
     Então a renderização confirma "cada renderização seguida do menu"
 
   # pdf: "Your program must provide a way to display the maze visually, using either:"
@@ -19,7 +19,7 @@ Funcionalidade: Representação visual
   @obrigatorio @automatizado @decisao-I02 @pdf-p12-L03 @md-L256 @regua-p2
   Cenário: Existe uma forma de exibir o labirinto
     Dado o config base
-    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "4"
+    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "5"
     Então a renderização confirma "2 × HEIGHT + 1 linhas"
     E a renderização confirma "4 × WIDTH + 1 caracteres por linha"
 
@@ -31,9 +31,10 @@ Funcionalidade: Representação visual
   Cenário: A exibição é uma renderização ASCII no terminal
     Dado o config base
     E o código-fonte de "."
-    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "4"
+    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "5"
     E a análise estática percorre o código-fonte
     Então a renderização confirma "só espaços e caracteres de caixa"
+    E a renderização confirma "cada renderização começa limpando a tela"
     E a renderização confirma "cores por sequências ANSI de 24 bits"
     E a renderização confirma "cada canto com o caractere das suas paredes"
     E a renderização confirma "espaço fora das paredes, dos cantos e do caminho"
@@ -46,7 +47,7 @@ Funcionalidade: Representação visual
   @recomendado @automatizado @decisao-I02 @pdf-p12-L06 @md-L261
   Esquema do Cenário: A renderização mostra cada parede fechada
     Dado o config base
-    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "4"
+    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "5"
     Então na última renderização, as células de dígito "<digito>" mostram exatamente as paredes "<paredes>"
 
     Exemplos:
@@ -61,7 +62,7 @@ Funcionalidade: Representação visual
   @recomendado @automatizado @decisao-D13 @decisao-I02 @decisao-I21 @pdf-p12-L06 @md-L261
   Esquema do Cenário: Entrada e saída aparecem destacadas
     Dado o config base
-    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "4"
+    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "5"
     Então a linha <linha> do rodapé é "<celula>"
     E a renderização confirma "entrada e saída iguais às do rodapé"
     E na última renderização, as posições de "<papel>" têm a cor "<cor>"
@@ -123,7 +124,7 @@ Funcionalidade: Representação visual
   @obrigatorio @automatizado @decisao-D07 @decisao-I02 @decisao-I21 @pdf-p09-L18-L19 @md-L188
   Esquema do Cenário: As células do "42" aparecem na cor do "42"
     Dado o config base com "PERFECT=<perfeito>"
-    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "4"
+    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "5"
     Então na última renderização, as posições de "42" têm a cor "cinza"
     E na última renderização, a cor "cinza" só aparece em "42"
 

@@ -7,8 +7,8 @@ title: Por que separar em camadas
 
 O A-Maze-ing faz cinco trabalhos bem diferentes: lê o arquivo de opções, gera o labirinto, grava
 o resultado num arquivo, desenha o labirinto no terminal e conversa com o usuário por um menu.
-Esta página mostra por que esses trabalhos ficam em pedaços de código separados, e não todos
-misturados num arquivo só.
+Esses trabalhos ficam em pedaços de código separados, e não todos misturados num arquivo só, por
+motivos concretos.
 
 ## O problema do arquivo único
 
@@ -25,8 +25,8 @@ pediu.
 mesmas variáveis. Trocar a cor das paredes pode, por descuido, mudar uma variável de que o
 gerador depende.
 
-**Fica difícil explicar.** Na avaliação, o avaliador pergunta "onde está a regra de que a borda
-é sempre fechada?". Num arquivo de 600 linhas, a resposta vira uma caça ao tesouro.
+**Fica difícil explicar.** Alguém pergunta "onde está a regra de que a borda é sempre
+fechada?". Num arquivo de 600 linhas, a resposta vira uma caça ao tesouro.
 
 ## A ideia: um trabalho por classe
 
@@ -112,5 +112,5 @@ os detalhes (arquivos, telas) na borda, e o centro sem depender de nenhum detalh
 ## O preço
 
 Mais arquivos, mais `import`, e algumas classes pequenas, de dez ou vinte linhas. Para um
-projeto deste tamanho o preço é baixo, e a organização se paga na hora de explicar o código a um
-avaliador ou de mudar uma parte sem medo de quebrar outra.
+projeto deste tamanho o preço é baixo, e a organização se paga na hora de explicar o código a
+outra pessoa ou de mudar uma parte sem medo de quebrar outra.

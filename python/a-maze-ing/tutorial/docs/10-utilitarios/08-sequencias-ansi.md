@@ -6,10 +6,11 @@ title: Sequências ANSI
 # Sequências ANSI
 
 O enunciado exige mostrar o labirinto com as paredes, a entrada, a saída e o caminho bem
-visíveis, e deixar o usuário trocar a cor das paredes. Este projeto desenha no terminal, com
-linhas e fundos coloridos. Para isso, o programa precisa mandar o terminal mudar de cor no meio
-do texto. Esta página mostra como; a [próxima](./04-cores-ansi.md) cria a classe `Ansi`, com as
-cores que o desenho usa.
+visíveis, e deixar o usuário trocar a cor das paredes; como opcional, sugere também cores
+próprias para o "42". Este projeto desenha no terminal, com linhas e fundos coloridos. Para
+isso, o programa precisa mandar o terminal mudar de cor no meio do texto, com as sequências
+ANSI; a [próxima página](./04-cores-ansi.md) cria a classe `Ansi`, com as cores que o desenho
+usa.
 
 ## Caracteres que são comandos
 
@@ -84,4 +85,4 @@ O SGR também tem números curtos para oito cores com nome: `31` é "texto verme
 As cores de 24 bits saem iguais em qualquer terminal que as aceita. Usar só elas é escolha do
 projeto: o desenho tem fundo branco e paredes escuras mesmo num terminal de tema escuro. Em
 troca, o programa precisa de um terminal com cores de 24 bits, e o
-[README](../15-fechamento/02-descricao-instrucoes-e-config.md) avisa isso nos requisitos.
+[README](../16-fechamento/02-descricao-instrucoes-e-config.md) avisa isso nos requisitos.

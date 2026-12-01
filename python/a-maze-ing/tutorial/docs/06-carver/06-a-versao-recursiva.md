@@ -7,9 +7,9 @@ title: A versão recursiva
 
 O nome do algoritmo diz *recursive*, "recursivo": o jeito mais curto de escrever o backtracker
 da [página anterior](./02-recursive-backtracker.md) é com uma função que chama a si mesma. Só
-que essa versão quebra em labirintos grandes. Esta página explica o que é recursão e escreve o
-backtracker recursivo; a [próxima](./03-pilha-em-vez-de-recursao.md) mostra onde ele quebra e
-como o `Carver` evita o problema.
+que essa versão quebra em labirintos grandes. Antes do motivo, é preciso saber o que é recursão
+e como fica o backtracker recursivo; onde ele quebra e como o `Carver` evita o problema estão na
+[próxima página](./03-pilha-em-vez-de-recursao.md).
 
 ## O que é recursão
 

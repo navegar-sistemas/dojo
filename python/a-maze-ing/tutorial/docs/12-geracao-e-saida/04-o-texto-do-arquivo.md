@@ -8,8 +8,8 @@ title: O texto do arquivo de saída
 O enunciado manda gravar cada labirinto num arquivo de texto, num formato exato, que outro
 programa (o `maze_analyzer.py`, que acompanha o enunciado) lê para conferir o labirinto. Antes de
 gravar, é preciso **montar** esse texto a partir do retrato `GeneratedMaze`
-([página 1](./01-o-retrato-generated-maze.md)). Esta página monta o texto; a
-[próxima](./05-gravando-o-arquivo.md) o grava no disco.
+([página 1](./01-o-retrato-generated-maze.md)); a [próxima página](./05-gravando-o-arquivo.md)
+grava esse texto no disco.
 
 ## O formato, relembrado
 
@@ -42,13 +42,13 @@ aafa93fff96
 86fc6857fc3
 c3fffafff92
 9693fafd52a
-a92afafffaa
-aa829451542
-c6c44554556
+a92afafff86
+aac29451543
+c4544554556
 
 0,0
 10,8
-SSSSESWSSSENNESESEEEEEEE
+SSSSESWSSSEEEEEEEEEE
 ```
 
 Cada dígito do arquivo é o número escrito na célula da figura: a linha `y` do arquivo é a linha

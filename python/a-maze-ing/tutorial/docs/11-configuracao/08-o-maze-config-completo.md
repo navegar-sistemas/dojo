@@ -6,8 +6,9 @@ title: O MazeConfig completo
 # O `MazeConfig` completo
 
 As páginas anteriores construíram o `MazeConfig` em pedaços: os campos, a conversão de cada
-texto e as sete regras. Esta página junta tudo no arquivo
-`amazeing/domain/value_objects/maze_config.py` e roda os exemplos que dependiam dele.
+texto e as sete regras. Juntos, eles formam o arquivo
+`amazeing/domain/value_objects/maze_config.py`, e os exemplos que dependiam do arquivo inteiro já
+rodam.
 
 ## Os `import` do topo
 

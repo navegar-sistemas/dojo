@@ -56,7 +56,7 @@ dele.
 
 | Nome | O que é | Explicado na |
 |---|---|---|
-| `ViewState` | o caminho visível ou não e a cor das paredes | [parte 13](../13-tela/01-o-estado-da-tela.md) |
+| `ViewState` | o caminho visível ou não, a cor das paredes e a do "42" | [parte 13](../13-tela/01-o-estado-da-tela.md) |
 | `AppError` | a base dos erros da aplicação (config ruim, saída que não grava) | [parte 10](../10-utilitarios/05-a-hierarquia-app-error.md) |
 | `FileConfigRepository` | lê o arquivo de configuração e devolve um `MazeConfig` | [parte 11](../11-configuracao/05-abrindo-o-arquivo.md) |
 | `FileMazeRepository` | grava o arquivo de saída | [parte 12](../12-geracao-e-saida/05-gravando-o-arquivo.md) |

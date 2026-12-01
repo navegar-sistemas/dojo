@@ -11,8 +11,8 @@ programa para na hora e imprime um *traceback*.
 
 O enunciado proíbe isso. O programa precisa tratar todos os erros: configuração inválida,
 arquivo não encontrado, sintaxe errada, parâmetros impossíveis. Ele **nunca** pode travar
-inesperadamente e precisa **sempre** dar uma mensagem de erro clara. Na avaliação, um programa
-que trava com uma exceção não tratada é considerado não funcional.
+inesperadamente e precisa **sempre** dar uma mensagem de erro clara. O enunciado diz também que
+um programa que trava por uma exceção não tratada é considerado não funcional.
 
 O `main` cumpre isso com um único `try`, a "barreira" por onde toda exceção do programa passa
 antes de chegar ao usuário.
@@ -51,8 +51,8 @@ amazeing.errors.ConfigError: configuration file not found: nao_existe.txt
 O traceback lista as chamadas de função que levaram ao erro, da mais externa para a mais
 interna, com o arquivo e a linha de cada uma, e termina com o tipo da exceção e a mensagem. É
 útil para quem programa e está procurando um defeito. Para o usuário, é ruído: a única
-informação que importa está na última linha, misturada com nomes internos. E, na avaliação, um
-traceback quer dizer que o programa travou.
+informação que importa está na última linha, misturada com nomes internos. E um traceback quer
+dizer que o programa travou, exatamente o que o enunciado proíbe.
 
 Com a barreira, o mesmo erro sai assim, e o programa termina com código 1 (a
 [página 10](./09-o-programa-rodando.md) roda o programa pronto com esse arquivo):
@@ -74,7 +74,7 @@ Error: configuration file not found: nao_existe.txt
         print(f"Error: {error}", file=sys.stderr)
         return EXIT_ERROR
     except (KeyboardInterrupt, EOFError):
-        # Keeps the shell prompt off the "Choice? (1-4): " line.
+        # Keeps the shell prompt off the "Choice? (1-5): " line.
         print()
         return EXIT_OK
     except Exception as error:
@@ -98,7 +98,7 @@ flowchart TD
     A["try: config, gerador, menu"] -->|"AppError ou MazeError"| B["Error: mensagem<br/>em stderr, código 1"]
     A -->|"KeyboardInterrupt ou EOFError"| C["linha vazia<br/>em stdout, código 0"]
     A -->|"qualquer outra Exception"| D["Error: unexpected: Tipo: mensagem<br/>em stderr, código 1"]
-    A -->|"opção 4"| E["código 0"]
+    A -->|"opção 5"| E["código 0"]
 ```
 
 Por que essa decisão fica só no `main`, e quais erros ele já conhece, estão na

@@ -6,8 +6,8 @@ title: Coordenadas e o arquivo completo
 # Coordenadas e o arquivo completo
 
 `ENTRY=0,0` e `EXIT=19,14` dão a célula de entrada e a de saída. Chegam ao programa como texto
-e precisam virar um par de números, a coluna `x` e a linha `y`. Esta página mostra o último
-conversor do `ValueParser`, `to_coordinate`, e o arquivo completo da classe, com os
+e precisam virar um par de números, a coluna `x` e a linha `y`. Quem faz essa conversão é o
+último conversor do `ValueParser`, `to_coordinate`. Com ele, a classe fica completa, junto com os
 conversores das páginas [3](./02-inteiros-sem-surpresa.md),
 [4](./06-fullmatch-e-limite-de-digitos.md) e [5](./07-booleanos.md).
 

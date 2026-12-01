@@ -7,7 +7,7 @@ title: "Makefile: instalar e rodar"
 
 O `Makefile` guarda os comandos do projeto como atalhos: cada **regra** é um nome seguido de
 comandos, e `make <nome>` roda esses comandos
-([página anterior](./10-o-que-e-um-makefile.md)). Esta página escreve as três primeiras regras:
+([página anterior](./10-o-que-e-um-makefile.md)). As três primeiras regras são
 `install`, que cria o ambiente virtual e instala as ferramentas, `run`, que roda o programa, e
 `debug`, que o roda passo a passo. Cada trecho entra no fim do arquivo `Makefile`, na ordem em
 que aparece.
@@ -105,7 +105,7 @@ variáveis. O programa para antes da primeira linha e espera ordens:
 
 ## Experimente
 
-Com os trechos desta página no `Makefile`, na raiz do projeto:
+Com as três regras no `Makefile`, na raiz do projeto:
 
 ```bash
 make install

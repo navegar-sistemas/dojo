@@ -587,7 +587,7 @@ def braider_images(out: Path, mz: dict[str, Any]) -> None:
         wall_marks(after, 22, caption, opened, "green", 6))
     save(compose([left_svg, right_svg], 2), out / "antes-depois.svg")
 
-    seed, width, height = 32, 4, 3
+    seed, width, height = 95, 4, 3
     maze = maze_cls(width, height, pattern_cls.for_size(width, height))
     rng = random.Random(seed)
     mz["Carver"]().carve(maze, cell_cls(0, 0), rng)
@@ -698,26 +698,51 @@ def braider_images(out: Path, mz: dict[str, Any]) -> None:
                   for name, route in loops_drawn], 3),
          out / "ciclos-independentes.svg")
 
-    block = maze_cls(3, 3, pattern_cls.for_size(3, 3))
-    for cell in block.cells():
-        for side in block.closed_sides(cell):
-            if (cell.as_tuple(), side) != ((1, 1), direction.EAST):
-                block.open_wall(cell, side)
+    def almost_open() -> Any:
+        block = maze_cls(3, 3, pattern_cls.for_size(3, 3))
+        for cell in block.cells():
+            for side in block.closed_sides(cell):
+                if (cell.as_tuple(), side) not in (((0, 0), direction.EAST),
+                                                   ((1, 0), direction.WEST)):
+                    block.open_wall(cell, side)
+        return block
+
+    def passage_labels(block: Any) -> dict[XY, str]:
+        return {cell.as_tuple(): str(len(block.passages(cell)))
+                for cell in block.cells()}
+
+    block = almost_open()
+    assert [c.as_tuple() for c in block.dead_ends()] == [(0, 0)]
     almost = block.rows()
-    caption = "11 abertas; a vermelha é a candidata"
+    caption = "11 abertas; 0,0 é beco, a vermelha vai abrir"
     first = overlay(
-        maze_svg(almost, cell=48, show_open=True, caption=caption),
-        wall_marks(almost, 48, caption, [((1, 1), "E")], "red", 6))
-    block.open_wall(cell_cls(1, 1), direction.EAST)
-    assert block.has_open_3x3()
-    second = maze_svg(block.rows(), cell=48, show_open=True,
+        maze_svg(almost, cell=56, show_open=True, fills={(0, 0): "current"},
+                 labels=passage_labels(block), caption=caption),
+        wall_marks(almost, 56, caption, [((0, 0), "E")], "red", 7))
+    block.open_wall(cell_cls(0, 0), direction.EAST)
+    corner = block.find_open_3x3(cell_cls(0, 0))
+    assert corner == cell_cls(0, 0)
+    second = maze_svg(block.rows(), cell=56, show_open=True,
                       fills={(x, y): "#fecaca" for x in range(3)
                              for y in range(3)},
-                      caption="abriu: has_open_3x3() é True")
-    block.close_wall(cell_cls(1, 1), direction.EAST)
-    third = maze_svg(block.rows(), cell=48, show_open=True,
-                     caption="close_wall desfaz")
-    save(compose([first, second, third], 3), out / "desfazer.svg")
+                      labels=passage_labels(block),
+                      caption=f"abriu: find_open_3x3 devolve "
+                              f"{corner.x},{corner.y}")
+    centre = cell_cls(corner.x + 1, corner.y + 1)
+    block.close_wall(centre, direction.NORTH)
+    assert block.find_open_3x3(cell_cls(0, 0)) is None
+    real = almost_open()
+    mz["Braider"]()._remove_dead_ends(real, random.Random(0))
+    assert real.rows() == block.rows()
+    assert not real.dead_ends()
+    closed = block.rows()
+    caption = "fechou centro 1,1 ↔ norte 1,0: nenhum beco"
+    third = overlay(
+        maze_svg(closed, cell=56, show_open=True,
+                 fills={(1, 1): "visited", (1, 0): "visited"},
+                 labels=passage_labels(block), caption=caption),
+        wall_marks(closed, 56, caption, [((1, 0), "S")], "blue", 7))
+    save(compose([first, second, third], 3), out / "regra-3x3.svg")
 
 
 def generator_images(out: Path, mz: dict[str, Any]) -> None:

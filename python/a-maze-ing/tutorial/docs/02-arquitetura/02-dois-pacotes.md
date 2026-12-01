@@ -7,8 +7,8 @@ title: "Dois pacotes: mazegen e amazeing"
 
 O enunciado exige que o gerador de labirintos seja entregue também como um arquivo instalável
 com `pip`, para outro projeto reutilizá-lo. Mas o programa tem partes que só fazem sentido aqui:
-ler o `config.txt`, desenhar no terminal, o menu. Esta página mostra como o código se divide em
-duas pastas para que só a parte reutilizável vá para esse arquivo.
+ler o `config.txt`, desenhar no terminal, o menu. Por isso o código se divide em duas pastas, e
+só a parte reutilizável vai para esse arquivo.
 
 ## Pacote, importar e dependência
 

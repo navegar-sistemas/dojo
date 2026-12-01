@@ -49,7 +49,7 @@ PERFECT=True
 SEED=42
 ```
 
-"A opção de sair pelo stdin" é a linha `4` (Quit) enviada ao menu; os testes a enviam para que
+"A opção de sair pelo stdin" é a linha `5` (Quit) enviada ao menu; os testes a enviam para que
 o programa termine sem intervenção humana.
 
 ## Referências

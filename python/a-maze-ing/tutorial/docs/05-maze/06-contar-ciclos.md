@@ -7,7 +7,7 @@ title: Contar ciclos
 
 No modo Pac-Man, o enunciado exige pelo menos **duas rotas independentes**, para o jogador
 perseguido sempre ter outro caminho para fugir. Depois de abrir paredes extras, o gerador precisa
-conferir se isso aconteceu. Esta página escreve o método que conta essas rotas, `loop_count`.
+conferir se isso aconteceu. O método que conta essas rotas é o `loop_count`.
 Ele entra na classe `Maze`, depois dos métodos da [página anterior](./05-passagens-e-becos.md),
 sem import novo.
 
@@ -84,8 +84,10 @@ nenhum, mas a conta dá `2 - 4 + 1 = -1`.
 
 O gerador nunca chega a esse caso. O `Carver` (o algoritmo que cava,
 [parte 6](../06-carver/02-recursive-backtracker.md)) visita toda célula fora do "42", e o
-braiding (a transformação em tabuleiro Pac-Man, [parte 8](../08-braider/03-criar-ciclos.md)) só
-abre paredes a mais, nunca fecha uma passagem que o `Carver` cavou.
+braiding (a transformação em tabuleiro Pac-Man, [parte 8](../08-braider/03-criar-ciclos.md))
+abre paredes a mais. A única parede que o braiding fecha fica dentro de um bloco 3x3 todo
+aberto, e as duas células dela continuam ligadas pelo resto do bloco
+([parte 8](../08-braider/04-a-regra-do-3x3.md)): o labirinto continua um pedaço só.
 
 Pelo mesmo motivo, numa grade recém-criada, sem passagem nenhuma, a conta não mede ciclo nenhum:
 dá `0 - células + 1`, um número negativo. O método só é chamado depois de cavar.

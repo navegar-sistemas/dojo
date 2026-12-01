@@ -7,6 +7,7 @@ from amazeing.errors import AppError
 from amazeing.repositories.config_repository import FileConfigRepository
 from amazeing.repositories.maze_repository import FileMazeRepository
 from amazeing.services.render_service import RenderService
+from amazeing.ui.animation import Animation
 from amazeing.ui.menu import Menu
 from amazeing.use_cases.generate_maze import GenerateMaze
 from mazegen import MazeError, MazeGenerator
@@ -31,14 +32,22 @@ def main(argv: list[str]) -> int:
     try:
         config = FileConfigRepository().load(argv[0])
         generator = MazeGenerator(config.width, config.height, config.entry,
-                                  config.exit, config.perfect, config.seed)
-        generate = GenerateMaze(generator, FileMazeRepository(), config)
-        return Menu(generate, RenderService(), ViewState()).run()
+                                  config.exit, config.perfect, config.seed,
+                                  config.algorithm)
+        renderer = RenderService()
+        state = ViewState()
+        animation = None
+        if config.animation:
+            animation = Animation(renderer, state, config,
+                                  frozenset(generator.pattern))
+        generate = GenerateMaze(generator, FileMazeRepository(), config,
+                                animation)
+        return Menu(generate, renderer, state).run()
     except (AppError, MazeError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return EXIT_ERROR
     except (KeyboardInterrupt, EOFError):
-        # Keeps the shell prompt off the "Choice? (1-4): " line.
+        # Keeps the shell prompt off the "Choice? (1-5): " line.
         print()
         return EXIT_OK
     except Exception as error:

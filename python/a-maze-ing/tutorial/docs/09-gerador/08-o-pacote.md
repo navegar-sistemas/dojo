@@ -7,8 +7,8 @@ title: "make build: o wheel e o sdist"
 
 Para outro projeto usar o gerador, não basta copiar a pasta `mazegen/` à mão: o enunciado quer que
 ele seja distribuído como um **pacote Python**, um arquivo único que se instala com o comando
-`pip install`. Esta página mostra como gerar esse arquivo com `make build`, o que vai dentro dele
-e como conferir que ele funciona instalado longe do código-fonte.
+`pip install`. O `make build` gera esse arquivo, e ele precisa funcionar instalado longe do
+código-fonte.
 
 ## O que o enunciado pede
 
@@ -17,8 +17,8 @@ e como conferir que ele funciona instalado longe do código-fonte.
 - o nome do arquivo começa com `mazegen-`, e ele fica na **raiz** do repositório;
 - são aceitas as extensões `.whl` e `.tar.gz`, "conforme geradas pelo build padrão de um pacote
   Python";
-- o repositório tem tudo o que é preciso para **reconstruir** o pacote: na avaliação, o avaliador
-  cria um ambiente virtual, instala as ferramentas e refaz o pacote a partir dos fontes.
+- o repositório tem tudo o que é preciso para **reconstruir** o pacote: criar um ambiente virtual,
+  instalar as ferramentas e refazer o pacote a partir dos fontes.
 
 ## O caminho do código até a instalação
 

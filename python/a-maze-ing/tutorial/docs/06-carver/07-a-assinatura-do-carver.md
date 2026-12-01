@@ -7,10 +7,9 @@ title: A assinatura e o estado do Carver
 
 As páginas anteriores definiram o que o `Carver` faz: partindo de uma grade toda fechada, derrubar
 paredes com o backtracker até formar um labirinto perfeito, guardando o caminho numa lista usada
-como pilha e sorteando com o `random.Random` que recebe. Esta página começa a escrever a classe,
-em `mazegen/services/carver.py`: os imports, a assinatura do método e o estado com que ele
-começa. A [próxima página](./05-o-codigo-do-carver.md) escreve o laço e mostra o arquivo
-completo.
+como pilha e sorteando com o `random.Random` que recebe. A classe começa, em
+`mazegen/services/carver.py`, pelos imports, pela assinatura do método e pelo estado com que ele
+começa. O laço e o arquivo completo estão na [próxima página](./05-o-codigo-do-carver.md).
 
 O `Carver` é um **service**: uma classe que só executa uma operação e não guarda nada entre uma
 chamada e outra ([parte 2](../02-arquitetura/04-papeis-das-classes.md)). Tudo de que precisa
@@ -33,7 +32,7 @@ que recebe.
 
 ## A assinatura
 
-Os trechos desta página ficam dentro da classe `Carver`, no arquivo
+Os trechos abaixo ficam dentro da classe `Carver`, no arquivo
 `mazegen/services/carver.py`. Não grave o arquivo ainda: a
 [próxima página](./05-o-codigo-do-carver.md) mostra o arquivo completo, pronto para copiar.
 

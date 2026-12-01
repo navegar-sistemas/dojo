@@ -8,7 +8,7 @@ title: As falhas da leitura
 Abrir e ler o arquivo de configuração ([página anterior](./05-abrindo-o-arquivo.md)) pode dar
 errado: o arquivo pode não existir, ser uma pasta, estar sem permissão de leitura ou não estar
 em UTF-8. O enunciado cita "arquivo não encontrado" entre os erros que precisam virar uma
-mensagem clara. Esta página transforma cada uma dessas falhas numa linha que o usuário entende.
+mensagem clara. Cada uma dessas falhas vira uma linha que o usuário entende.
 
 ## As falhas do sistema viram `ConfigError`
 

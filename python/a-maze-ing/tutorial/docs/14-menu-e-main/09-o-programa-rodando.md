@@ -6,8 +6,8 @@ title: O programa rodando
 # O programa rodando
 
 Com o `a_maze_ing.py` completo ([página anterior](./06-saidas-e-erros-inesperados.md)), o
-programa inteiro funciona. Várias páginas desta parte e da [parte 13](../13-tela/06-as-linhas-de-texto.md)
-mostraram comandos que só podiam rodar agora. Esta página roda cada um deles e mostra a saída.
+programa inteiro funciona, e os comandos que as páginas anteriores e a
+[parte 13](../13-tela/06-as-linhas-de-texto.md) deixaram para o programa pronto já rodam.
 
 Todos os comandos rodam na raiz do projeto, com o Python do ambiente virtual:
 `.venv/bin/python a_maze_ing.py <arquivo>` é o mesmo que o `python3 a_maze_ing.py config.txt` do
@@ -18,11 +18,11 @@ fica, porque o `.gitignore` o deixa fora do repositório.
 ## Responder ao menu por um pipe
 
 O `printf` escreve as respostas, e o `|` as entrega ao programa como se alguém as digitasse
-([página 1](./01-o-laco-do-menu.md)). Com `2` e `4`, o programa desenha, mostra o caminho,
+([página 1](./01-o-laco-do-menu.md)). Com `2` e `5`, o programa desenha, mostra o caminho,
 desenha de novo e sai; o `grep -c` conta as linhas da saída que contêm o título do menu:
 
 ```bash
-printf '2\n4\n' | .venv/bin/python a_maze_ing.py config.txt | grep -c 'A-Maze-ing'
+printf '2\n5\n' | .venv/bin/python a_maze_ing.py config.txt | grep -c 'A-Maze-ing'
 ```
 
 ```text
@@ -31,12 +31,12 @@ printf '2\n4\n' | .venv/bin/python a_maze_ing.py config.txt | grep -c 'A-Maze-in
 
 O menu aparece duas vezes: depois do primeiro desenho e depois do desenho com o caminho.
 
-Com uma resposta inválida, `9`, e depois `4`, as últimas linhas da saída são as da
-[página 3](./02-ler-a-escolha.md). O `tail -n 7` guarda só as sete últimas linhas, e o `cat -e`
+Com uma resposta inválida, `9`, e depois `5`, as últimas linhas da saída são as da
+[página 3](./02-ler-a-escolha.md). O `tail -n 8` guarda só as oito últimas linhas, e o `cat -e`
 marca com `$` o fim de cada uma:
 
 ```bash
-printf '9\n4\n' | .venv/bin/python a_maze_ing.py config.txt | tail -n 7 | cat -e
+printf '9\n5\n' | .venv/bin/python a_maze_ing.py config.txt | tail -n 8 | cat -e
 ```
 
 ```text
@@ -44,12 +44,13 @@ printf '9\n4\n' | .venv/bin/python a_maze_ing.py config.txt | tail -n 7 | cat -e
 1. Re-generate a new maze$
 2. Show / Hide the shortest path$
 3. Rotate the wall colours$
-4. Quit$
-Choice? (1-4): Invalid choice$
-Choice? (1-4): 
+4. Rotate the "42" colours$
+5. Quit$
+Choice? (1-5): Invalid choice$
+Choice? (1-5): 
 ```
 
-A última linha não tem `$`: a resposta `4` sai sem imprimir a quebra de linha.
+A última linha não tem `$`: a resposta `5` sai sem imprimir a quebra de linha.
 
 ## O aviso do "42"
 
@@ -59,7 +60,7 @@ de erros aparece:
 
 ```bash
 printf 'WIDTH=5\nHEIGHT=5\nENTRY=0,0\nEXIT=4,4\nOUTPUT_FILE=pequeno_maze.txt\nPERFECT=False\n' > pequeno.txt
-printf '2\n4\n' | .venv/bin/python a_maze_ing.py pequeno.txt > /dev/null
+printf '2\n5\n' | .venv/bin/python a_maze_ing.py pequeno.txt > /dev/null
 echo "exit=$?"
 rm pequeno.txt pequeno_maze.txt
 ```
@@ -120,7 +121,7 @@ terminal que edita texto linha a linha) copia o `config.txt` trocando a linha qu
 mkdir trancado
 chmod 555 trancado
 sed 's|^OUTPUT_FILE=.*|OUTPUT_FILE=trancado/maze.txt|' config.txt > trancado_config.txt
-printf '4\n' | .venv/bin/python a_maze_ing.py trancado_config.txt; echo "exit=$?"
+printf '5\n' | .venv/bin/python a_maze_ing.py trancado_config.txt; echo "exit=$?"
 chmod 755 trancado
 rm -r trancado trancado_config.txt
 ```
@@ -137,11 +138,11 @@ opção `1`, a mensagem e o código seriam os mesmos.
 
 O comando da [parte 13](../13-tela/06-as-linhas-de-texto.md): o `>` manda o desenho e o menu
 para um arquivo, com as sequências de cor junto. `cat desenho_terminal.txt` mostra o desenho
-colorido, igual ao do terminal; aqui o `tail -n 6` mostra só o fim do arquivo:
+colorido, igual ao do terminal; aqui o `tail -n 7` mostra só o fim do arquivo:
 
 ```bash
-printf '4\n' | .venv/bin/python a_maze_ing.py config.txt > desenho_terminal.txt
-tail -n 6 desenho_terminal.txt | cat -e
+printf '5\n' | .venv/bin/python a_maze_ing.py config.txt > desenho_terminal.txt
+tail -n 7 desenho_terminal.txt | cat -e
 rm desenho_terminal.txt
 ```
 
@@ -150,6 +151,7 @@ rm desenho_terminal.txt
 1. Re-generate a new maze$
 2. Show / Hide the shortest path$
 3. Rotate the wall colours$
-4. Quit$
-Choice? (1-4): 
+4. Rotate the "42" colours$
+5. Quit$
+Choice? (1-5): 
 ```

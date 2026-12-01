@@ -7,10 +7,12 @@ from typing import TypeVar
 from amazeing.errors import ConfigError
 from amazeing.utils.value_parser import ValueParser
 from mazegen.generator import MAX_SIZE, MIN_SIZE
+from mazegen.services.carver import ALGORITHMS
 from mazegen.value_objects.cell import Cell
 from mazegen.value_objects.pattern42 import Pattern42
 
 MANDATORY_KEYS = ("WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE", "PERFECT")
+DEFAULT_ALGORITHM = "backtracker"
 
 _T = TypeVar("_T")
 
@@ -27,6 +29,10 @@ class MazeConfig:
         output_file: Path of the output file.
         perfect: True for a perfect maze, False for a Pac-Man board.
         seed: Seed of the random source; None when SEED is absent.
+        algorithm: Algorithm of the perfect maze, one of ALGORITHMS;
+            DEFAULT_ALGORITHM when ALGORITHM is absent.
+        animation: True when the generation is animated; False when
+            ANIMATION is absent.
     """
 
     width: int
@@ -36,6 +42,8 @@ class MazeConfig:
     output_file: str
     perfect: bool
     seed: int | None
+    algorithm: str
+    animation: bool
 
     @classmethod
     def create(cls, raw: Mapping[str, str]) -> "MazeConfig":
@@ -71,6 +79,15 @@ class MazeConfig:
         seed = None
         if "SEED" in raw:
             seed = _parse(raw, "SEED", ValueParser.to_int, "an integer")
+        algorithm = raw.get("ALGORITHM", DEFAULT_ALGORITHM).lower()
+        if algorithm not in ALGORITHMS:
+            raise ConfigError(
+                f"ALGORITHM must be one of {', '.join(ALGORITHMS)}, "
+                f"got '{raw['ALGORITHM']}'")
+        animation = False
+        if "ANIMATION" in raw:
+            animation = _parse(raw, "ANIMATION", ValueParser.to_bool,
+                               "True or False")
         for key, value in (("WIDTH", width), ("HEIGHT", height)):
             if not MIN_SIZE <= value <= MAX_SIZE:
                 raise ConfigError(f"{key} must be between {MIN_SIZE} and "
@@ -90,7 +107,8 @@ class MazeConfig:
         for key, (x, y) in (("ENTRY", entry), ("EXIT", exit)):
             if Cell(x, y) in pattern:
                 raise ConfigError(f'{key}={x},{y} lies on the "42" pattern')
-        return cls(width, height, entry, exit, output_file, perfect, seed)
+        return cls(width, height, entry, exit, output_file, perfect, seed,
+                   algorithm, animation)
 
 
 def _parse(raw: Mapping[str, str], key: str, parser: Callable[[str], _T],

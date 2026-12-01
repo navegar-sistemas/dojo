@@ -1,7 +1,7 @@
 # language: pt
 Funcionalidade: Bônus
-  Tabuleiro sem nenhum beco sem saída, vários algoritmos de geração e animação durante a
-  geração. Nenhum é obrigatório.
+  Tabuleiro sem nenhum beco sem saída, vários algoritmos de geração, animação durante a
+  geração e cor própria para o "42" (cenários em 15-interacoes). Nenhum é obrigatório.
 
   # pdf: "You may add various bonuses to your project. Here are possible examples:"
   # md:  "Você pode adicionar vários bônus ao seu projeto. Aqui estão alguns exemplos possíveis:"
@@ -36,18 +36,24 @@ Funcionalidade: Bônus
   # regua-md: "Um labirinto padrão sem nenhum beco sem saída (um tabuleiro perfeitamente "trançado"). Verifique com `python3 maze_analyzer.py <output_file> --max-dead-ends 0`: o veredito deve continuar `Pac-Man-USABLE` e reportá-lo como `bonus-grade`."
   @bonus @automatizado @decisao-I06 @pdf-p19-L04-L06 @pdf-p09-L31-L32 @md-L343 @md-L194 @regua-p4
   Esquema do Cenário: O modo Pac-Man não tem nenhum beco sem saída
-    Dado o config base com "PERFECT=False", "WIDTH=<largura>", "HEIGHT=<altura>", "EXIT=<saida>" e "SEED=<seed>"
+    Dado o config base com "PERFECT=False", "ALGORITHM=<algoritmo>", "WIDTH=<largura>", "HEIGHT=<altura>", "EXIT=<saida>" e "SEED=<seed>"
     Quando eu gero o labirinto
     E eu analiso o labirinto com o maze_analyzer "--max-dead-ends 0"
     Então a linha "Verdict:" do maze_analyzer começa com "Pac-Man-USABLE"
     E a linha "Verdict:" do maze_analyzer contém "no real dead-end -> bonus-grade (perfectly braided)"
 
     Exemplos:
-      | largura | altura | saida | seed |
-      | 20      | 15     | 19,14 | 1    |
-      | 21      | 15     | 20,14 | 2    |
-      | 20      | 14     | 19,13 | 3    |
-      | 40      | 30     | 39,29 | 4    |
+      | algoritmo   | largura | altura | saida | seed |
+      | backtracker | 20      | 15     | 19,14 | 1    |
+      | backtracker | 21      | 15     | 20,14 | 2    |
+      | backtracker | 20      | 14     | 19,13 | 3    |
+      | backtracker | 40      | 30     | 39,29 | 4    |
+      | kruskal     | 20      | 15     | 19,14 | 152  |
+      | kruskal     | 3       | 3      | 2,2   | 1    |
+      | prim        | 20      | 15     | 19,14 | 74   |
+      | prim        | 9       | 7      | 8,6   | 68   |
+      | prim        | 3       | 2      | 2,1   | 5    |
+      | kruskal     | 2       | 3      | 1,2   | 6    |
 
   # pdf: "A default (non-perfect) maze with no dead-end at all: a perfectly "braided""
   # pdf: "The maze can't have large open areas. Corridors can't be wider than 2 cells."
@@ -56,11 +62,19 @@ Funcionalidade: Bônus
   # regua: "There is no 3x3 or larger open zone without walls."
   # regua-md: "Não há zona aberta sem paredes de 3x3 ou maior."
   @bonus @derivado @decisao-D11 @automatizado @decisao-I06 @decisao-I07 @pdf-p19-L04 @pdf-p09-L16 @md-L343 @md-L187 @regua-p3
-  Cenário: O tabuleiro trançado continua sem áreas 3x3
-    Dado o config base com "PERFECT=False"
+  Esquema do Cenário: O tabuleiro trançado continua sem áreas 3x3
+    Dado o config base com "PERFECT=False", "ALGORITHM=<algoritmo>", "WIDTH=<largura>", "HEIGHT=<altura>" e "EXIT=<saida>"
     Quando eu gero o labirinto com cada seed de 1 a 100
     Então o validador da suíte confirma "sem área aberta 3x3"
     E o validador da suíte confirma "zero becos reais"
+
+    Exemplos:
+      | algoritmo   | largura | altura | saida |
+      | backtracker | 20      | 15     | 19,14 |
+      | kruskal     | 20      | 15     | 19,14 |
+      | prim        | 20      | 15     | 19,14 |
+      | kruskal     | 3       | 3      | 2,2   |
+      | prim        | 5       | 3      | 4,2   |
 
   # pdf: "Support multiple maze generation algorithms."
   # pdf: "You may add additional keys (e.g., seed, algorithm, display mode) if useful."
@@ -95,6 +109,22 @@ Funcionalidade: Bônus
 
   # pdf: "Support multiple maze generation algorithms."
   # md:  "Suportar múltiplos algoritmos de geração de labirinto."
+  @bonus @derivado @decisao-D04 @automatizado @decisao-I19 @pdf-p19-L07 @md-L344
+  Cenário: O nome do algoritmo vale em qualquer caixa
+    Dado o config base
+    Quando eu gero o labirinto com cada um de "ALGORITHM=prim", "ALGORITHM=Prim" e "algorithm=PRIM"
+    Então os resultados são idênticos em "arquivo de saída"
+
+  # pdf: "Support multiple maze generation algorithms."
+  # md:  "Suportar múltiplos algoritmos de geração de labirinto."
+  @bonus @derivado @automatizado @decisao-I19 @pdf-p19-L07 @md-L344
+  Cenário: Sem ALGORITHM o algoritmo é o backtracker
+    Dado o config base
+    Quando eu gero o labirinto com cada um de "SEED=42" e "ALGORITHM=backtracker"
+    Então os resultados são idênticos em "arquivo de saída"
+
+  # pdf: "Support multiple maze generation algorithms."
+  # md:  "Suportar múltiplos algoritmos de geração de labirinto."
   @bonus @derivado @automatizado @decisao-I19 @pdf-p19-L07 @md-L344
   Cenário: Algoritmos diferentes geram labirintos diferentes com a mesma seed
     Dado o config base
@@ -103,20 +133,56 @@ Funcionalidade: Bônus
 
   # pdf: "Add animation during maze generation."
   # md:  "Adicionar animação durante a geração do labirinto."
-  @bonus @manual @decisao-I19 @pdf-p19-L08 @md-L345
-  Cenário: A geração é animada
-    - Dada a animação ativada
-    - Quando eu gero um labirinto
-    - Então eu vejo as paredes sendo abertas passo a passo antes do labirinto final
+  @bonus @automatizado @decisao-I19 @pdf-p19-L08 @md-L345
+  Esquema do Cenário: A geração é animada
+    Dado o config base com "ANIMATION=True" e "PERFECT=<perfeito>"
+    Quando eu gero o labirinto
+    Então o código de saída é 0
+    E a renderização confirma "quadros da geração antes do labirinto final"
+
+    Exemplos:
+      | perfeito |
+      | True     |
+      | False    |
 
   # pdf: "Add animation during maze generation."
   # md:  "Adicionar animação durante a geração do labirinto."
-  @bonus @derivado @manual @decisao-I19 @pdf-p19-L08 @md-L345
-  Cenário: A animação não altera o labirinto final
-    - Dado o config base
-    - Quando eu gero o labirinto com a animação ativada e depois desativada
-    - Então os dois arquivos de saída são idênticos
-    - E a animação mostra pelo menos um estado intermediário
+  @bonus @manual @decisao-I19 @pdf-p19-L08 @md-L345
+  Cenário: A animação se vê no terminal
+    - Dado o config base com "ANIMATION=True" num terminal de verdade
+    - Quando eu gero um labirinto
+    - Então eu vejo as paredes sendo abertas passo a passo, no mesmo lugar da tela, antes do labirinto final
+
+  # pdf: "Add animation during maze generation."
+  # md:  "Adicionar animação durante a geração do labirinto."
+  @bonus @derivado @automatizado @decisao-I19 @pdf-p19-L08 @md-L345
+  Esquema do Cenário: A animação não altera o labirinto final
+    Dado o config base com "PERFECT=<perfeito>" e "ALGORITHM=<algoritmo>"
+    Quando eu gero o labirinto com cada um de "ANIMATION=True" e "ANIMATION=False"
+    Então os resultados são idênticos em "arquivo de saída"
+
+    Exemplos:
+      | perfeito | algoritmo   |
+      | True     | backtracker |
+      | False    | kruskal     |
+      | False    | prim        |
+
+  # pdf: "Add animation during maze generation."
+  # md:  "Adicionar animação durante a geração do labirinto."
+  @bonus @derivado @decisao-D01 @automatizado @decisao-I19 @pdf-p19-L08 @md-L345
+  Cenário: ANIMATION inválido gera erro
+    Dado o config base com "ANIMATION=sim"
+    Quando eu executo "python3 a_maze_ing.py cfg.txt"
+    Então a mensagem de erro cita "ANIMATION", "True" e "False"
+    E o código de saída é 1
+
+  # pdf: "Add animation during maze generation."
+  # md:  "Adicionar animação durante a geração do labirinto."
+  @bonus @derivado @automatizado @decisao-I19 @pdf-p19-L08 @md-L345
+  Cenário: Sem ANIMATION não há animação
+    Dado o config base
+    Quando eu gero o labirinto
+    Então a renderização confirma "nenhum quadro de animação"
 
   # pdf: "You may add additional keys (e.g., seed, algorithm, display mode) if useful."
   # md:  "Você pode adicionar chaves extras (ex.: seed, algoritmo, modo de exibição) se for útil."

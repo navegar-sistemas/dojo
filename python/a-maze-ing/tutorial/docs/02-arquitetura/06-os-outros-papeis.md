@@ -10,7 +10,7 @@ object (um valor que não muda), entidade (um objeto que muda, mas protege as pr
 service (uma operação sem estado), use case (uma operação completa da aplicação) e port (a
 descrição do que um use case precisa). Faltam os papéis das pontas: a classe que quem reutiliza
 o gerador enxerga, os tipos de erro, quem abre arquivos, quem fala com o usuário e quem liga
-tudo. Esta página apresenta cada um, com um exemplo do projeto.
+tudo. Cada um vem abaixo, com um exemplo do projeto.
 
 Relembrando duas palavras da página anterior: **estado** são os dados que um objeto guarda e que
 podem mudar; **I/O** (entrada e saída) é tudo o que fala com fora do programa, como abrir um

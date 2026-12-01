@@ -6,7 +6,7 @@ title: Construtor e atributos
 # Construtor e atributos
 
 Quem usa a fachada `MazeGenerator` ([página anterior](./01-a-fachada.md)) precisa saber o que
-passar ao criá-la e onde ler o resultado depois. Esta página mostra as constantes do arquivo
+passar ao criá-la e onde ler o resultado depois: as constantes do arquivo
 `mazegen/generator.py`, a assinatura do construtor, com os parâmetros e os valores que valem
 quando um parâmetro é omitido, e os três atributos que o gerador preenche.
 
@@ -15,7 +15,6 @@ quando um parâmetro é omitido, e os três atributos que o gerador preenche.
 ```python
 MIN_SIZE = 1
 MAX_SIZE = 100
-MAX_ATTEMPTS = 20
 ```
 
 Ficam no topo do arquivo, fora da classe. Escritas em maiúsculas, seguem a convenção do Python
@@ -25,8 +24,6 @@ para **constante**: um valor que o programa nunca muda.
   configuração. O mínimo 1 vem da lógica (não há labirinto com 0 colunas); o máximo 100 é escolha
   do projeto, para um valor enorme virar uma mensagem de erro em vez de travar o computador
   ([parte 1](../01-o-problema/03-o-arquivo-de-configuracao.md)).
-- `MAX_ATTEMPTS`: quantas vezes o modo Pac-Man tenta gerar um tabuleiro bom antes de desistir
-  ([página 4](./03-generate.md)).
 
 ## A assinatura
 

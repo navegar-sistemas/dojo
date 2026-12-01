@@ -7,8 +7,8 @@ title: As paredes de uma célula em um número
 
 O enunciado manda gravar o labirinto num arquivo de texto usando **um único caractere por
 célula**. Esse caractere precisa dizer, sozinho, quais dos quatro lados da célula (Norte, Leste,
-Sul e Oeste) têm parede. Esta página mostra como quatro respostas "tem parede / não tem" cabem
-num número de 0 a 15, e esse número num único caractere.
+Sul e Oeste) têm parede. Quatro respostas "tem parede / não tem" cabem num número de 0 a 15, e
+esse número cabe num único caractere.
 
 ## Quatro perguntas de sim ou não
 

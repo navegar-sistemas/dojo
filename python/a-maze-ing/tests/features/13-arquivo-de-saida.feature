@@ -24,7 +24,7 @@ Funcionalidade: Arquivo de saída
     E o config sem a chave "SEED"
     E o programa iniciado com "python3 a_maze_ing.py cfg.txt"
     Então o caminho "maze.txt" existe
-    E o programa aguarda no prompt "Choice? (1-4): "
+    E o programa aguarda no prompt "Choice? (1-5): "
     E a renderização confirma "paredes iguais às do arquivo de saída"
     E a renderização confirma "entrada e saída iguais às do rodapé"
 

@@ -7,8 +7,8 @@ title: A documentação do módulo
 
 Quem for usar o `mazegen` num projeto futuro vai receber só o pacote instalado, sem este tutorial
 e sem acesso a quem o escreveu. Por isso o enunciado exige uma documentação curta que viaje junto
-com o código. Esta página mostra onde ela fica (na **docstring** do pacote), o que ela diz e as
-duas linhas que definem o que o pacote oferece a quem o importa.
+com o código. Ela fica na **docstring** do pacote, e duas linhas definem o que o pacote oferece
+a quem o importa.
 
 ## O que o enunciado pede
 
@@ -48,7 +48,7 @@ docstring é escolha do projeto; o `README.md` da raiz repete o mesmo texto
 |---|---|
 | como instalar | `pip install mazegen-1.0.0-py3-none-any.whl` |
 | como criar o gerador, com parâmetros | a assinatura `MazeGenerator(width, height, entry=(0, 0), exit=None, perfect=False, seed=None)` e um parágrafo por parâmetro, com tipo, padrão e um exemplo (`e.g. 20`, "por exemplo, 20") |
-| o que pode dar errado | quando o construtor e `generate()` levantam `MazeError` |
+| o que pode dar errado | quando o construtor levanta `MazeError`; `generate()` nunca levanta |
 | como ler o labirinto | `grid`: como ler as paredes de cada célula |
 | como ler uma solução | `solution`: as letras do caminho mais curto |
 | o "42" | `pattern` e o caso em que ele fica vazio |
@@ -136,7 +136,7 @@ seed=None) takes:
         e.g. (19, 14); None means the bottom-right cell.
     perfect (bool, default False): True builds a perfect maze, with
         exactly one path between any two cells; False builds a
-        Pac-Man board, with loops and at most two dead ends; e.g. True.
+        Pac-Man board, with at least two loops and no dead end; e.g. True.
     seed (int | None, default None): seed of the random source, e.g. 42;
         the same seed gives the same sequence of mazes; None gives a
         different one on every run.
@@ -156,9 +156,6 @@ Each call to generate() builds a new maze and fills:
         value as one hexadecimal digit.
     solution (str): the shortest path from entry to exit, one letter
         N, E, S or W per step.
-
-With perfect=False, generate() raises MazeError if 20 attempts in a
-row fail to build a Pac-Man board.
 
 pattern (set[tuple[int, int]]) holds the (x, y) cells of the "42" from
 the constructor on. It is empty when the maze is smaller than 9x7 and
@@ -205,7 +202,7 @@ EOF
 ```text
 ['MazeGenerator', 'MazeError']
 Generate random mazes with a "42" drawn by fully closed cells.
-SSEEESSSSSENNNESSSSEESSSSEESSEEEENNESSEEEEE
+SSSSSESWSSESESSSSEEESEEEEENENNEEEESSESEEE
 width must be between 1 and 100, got 0
 ```
 

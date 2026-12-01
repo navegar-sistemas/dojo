@@ -8,8 +8,8 @@ title: O value object MazeConfig
 O programa começa recebendo o caminho de um arquivo de configuração. Dali ele precisa tirar
 valores **confiáveis**: uma largura que é um número entre 1 e 100, uma entrada que está dentro
 da grade, e assim por diante. Se algo estiver errado, ele precisa parar com uma mensagem que
-diga exatamente o quê. Esta parte constrói essa leitura; esta página mostra as duas etapas dela
-e o objeto que guarda o resultado.
+diga exatamente o quê. A leitura tem duas etapas, e o resultado fica guardado num objeto, o
+`MazeConfig`.
 
 ## Lembrando o arquivo
 

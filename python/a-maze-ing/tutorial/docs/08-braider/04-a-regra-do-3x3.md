@@ -6,8 +6,10 @@ title: A regra do 3x3
 # A regra do 3x3
 
 Cada parede que o `Braider` derruba aproxima o labirinto de um salão aberto, e o enunciado proíbe
-salões. Toda abertura feita nos passos (a) e (b) precisa, então, ser conferida e desfeita se
-quebrar a regra. Esta página mostra a regra e o método que abre uma parede só se ela não a quebrar.
+salões. Quando uma abertura do passo (a) completa um salão, o `Braider` não pode simplesmente
+fechá-la de novo: a parede foi aberta para acabar com um beco, e fechá-la devolveria o beco. A
+saída é manter a abertura e fechar **outra** parede do salão, escolhida de um jeito que não cria
+beco nenhum e não separa o labirinto.
 
 ## O que o enunciado proíbe
 
@@ -26,105 +28,145 @@ da volta do bloco não contam: um bloco todo aberto por dentro é um salão, mes
 
 ![Bloco 3 por 3 com as 6 paredes Leste internas em azul e as 6 paredes Sul internas em laranja](/img/braider/paredes-internas-3x3.svg)
 
-Para encontrar um salão, o `Maze` confere todos os blocos 3x3 que cabem na grade, chamados de
-**janelas**, no método `has_open_3x3()` ([parte 5](../05-maze/07-areas-abertas-3x3.md)). Numa
-grade 5x4 cabem 3 × 2 = 6 janelas:
+Os blocos 3x3 que cabem na grade se chamam **janelas**, e cada uma é identificada pela célula do
+canto de cima à esquerda. Numa grade 5x4 cabem 3 × 2 = 6 janelas:
 
 ![As 6 janelas 3 por 3 de uma grade 5 por 4, cada uma destacada em amarelo](/img/braider/janelas-5x4.svg)
 
-Cada quadro destaca uma janela em amarelo; a legenda dá a célula do canto de cima à esquerda da
-janela. O canto vai de `0,0` a `2,1`: 3 posições na horizontal (5 − 3 + 1) vezes 2 na vertical
-(4 − 3 + 1).
+Cada quadro destaca uma janela em amarelo; a legenda dá a célula do canto. O canto vai de `0,0` a
+`2,1`: 3 posições na horizontal (5 − 3 + 1) vezes 2 na vertical (4 − 3 + 1).
 
 ## Onde um 3x3 aberto pode aparecer
 
 - **No labirinto perfeito, nunca.** Um 3x3 aberto tem 12 passagens entre 9 células, e uma árvore
   de 9 células só tem 8 ([parte 6](../06-carver/01-labirinto-perfeito.md)). O `Carver` não precisa
   conferir nada.
-- **No braiding, sim.** Cada parede derrubada pelo `Braider` cria um ciclo, e ciclos suficientes
-  no mesmo canto acabam abrindo um 3x3 inteiro.
+- **No passo (b), nunca.** Ele só abre uma parede enquanto o labirinto tem menos de 2 ciclos, e um
+  bloco a uma parede de ficar aberto já teria 3
+  ([página 3](./03-criar-ciclos.md#por-que-o-passo-b-não-confere-o-3x3)).
+- **No passo (a), sim.** Cada beco aberto cria um ciclo, e ciclos suficientes no mesmo canto
+  acabam abrindo um 3x3 inteiro.
 
-Por isso **toda** abertura do `Braider`, nos dois passos, passa pelo mesmo método:
-`_open_without_3x3` ("abrir sem 3x3").
+Com o recursive backtracker deste projeto, que deixa corredores longos e poucos becos, isso
+dificilmente acontece. Mas o `Braider` não depende de como o labirinto foi cavado: ele recebe um
+labirinto perfeito qualquer, e a garantia de "nenhum 3x3 aberto" não pode depender de sorte.
 
-## Abrir, olhar e desfazer
+## Abrir, conferir e fechar outra parede
+
+As linhas do passo (a) que cuidam da regra ([página 2](./02-abrir-os-becos.md)):
 
 ```python
-    @staticmethod
-    def _open_without_3x3(maze: Maze, cell: Cell, side: Direction) -> bool:
-        """Open a wall and undo it when a 3x3 window becomes fully open.
-
-        Args:
-            maze: Maze changed in place.
-            cell: Cell on one side of the wall.
-            side: Side of the wall.
-
-        Returns:
-            True when the wall stayed open.
-        """
-        maze.open_wall(cell, side)
-        if maze.has_open_3x3():
-            maze.close_wall(cell, side)
-            return False
-        return True
+            maze.open_wall(cell, rng.choice(maze.closed_sides(cell)))
+            corner = maze.find_open_3x3(cell)
+            while corner is not None:
+                centre = Cell(corner.x + 1, corner.y + 1)
+                maze.close_wall(centre, Direction.NORTH)
+                corner = maze.find_open_3x3(cell)
 ```
 
-1. derruba a parede: `open_wall` abre o lado `side` da célula `cell` e o lado oposto da vizinha
-   ([parte 5](../05-maze/04-abrir-e-fechar.md));
-2. pergunta ao `Maze` se agora existe algum 3x3 aberto;
-3. se existe, foi esta parede que o completou, porque antes não havia nenhum: o labirinto
-   perfeito não tem nenhum 3x3 aberto, e toda abertura anterior passou por esta mesma
-   conferência, que desfaz qualquer uma que tenha completado um. `close_wall` fecha a parede de
-   novo, e o método devolve `False`;
-4. senão, a parede fica aberta e o método devolve `True`.
+1. a parede do beco `cell` é derrubada, e fica derrubada;
+2. `find_open_3x3(cell)` confere as janelas que contêm `cell` e devolve o canto da primeira que
+   ficou toda aberta, ou `None` ([parte 5](../05-maze/07-areas-abertas-3x3.md)). Só essas
+   janelas podem ter mudado: antes da abertura não havia nenhuma janela aberta, e a única parede
+   que mudou é uma parede de `cell`;
+3. se uma janela ficou aberta, `centre` é a célula do meio dela, uma coluna à direita e uma linha
+   abaixo do canto;
+4. `close_wall(centre, Direction.NORTH)` fecha a parede entre o centro e a célula logo acima dele,
+   a do meio da primeira linha da janela ([parte 5](../05-maze/04-abrir-e-fechar.md)). Com uma
+   parede interna fechada, a janela deixa de estar aberta;
+5. o `while` confere de novo e só termina quando nenhuma janela em volta de `cell` está aberta.
 
-![Bloco 3 por 3 com 11 paredes abertas e a candidata em vermelho; aberta, o bloco fica todo aberto; close_wall a fecha de novo](/img/braider/desfazer.svg)
+Numa grade 3x3 com 11 das 12 paredes internas abertas, a célula `0,0` é um beco real: só a
+parede entre ela e `1,0` está fechada. O número em cada célula é quantas passagens ela tem:
 
-Nos três quadros, linha cheia é parede fechada e linha tracejada é parede aberta (passagem). No
-primeiro, a parede vermelha é a candidata, ainda fechada. No segundo, ela foi aberta e o bloco
-inteiro, em vermelho claro, ficou aberto. No terceiro, `close_wall` a fechou de novo.
+![Três quadros de uma grade 3 por 3: o beco 0,0 com a parede vermelha a abrir; aberta, o bloco inteiro fica aberto; o Braider fecha a parede azul entre o centro 1,1 e a célula 1,0, e nenhuma célula fica com menos de 2 passagens](/img/braider/regra-3x3.svg)
 
-`close_wall` existe para isto: é o único lugar do pacote que fecha uma parede depois de aberta.
+No primeiro quadro, o beco `0,0` (laranja) tem 1 passagem, e a parede vermelha é a única que ele
+pode abrir: as outras duas são da borda. No segundo, ela foi aberta, o bloco inteiro ficou aberto
+(vermelho claro), e `find_open_3x3` devolve o canto `0,0`. No terceiro, o `Braider` fechou a parede
+azul, entre o centro `1,1` e a célula `1,0` acima dele (as duas em verde): o centro ficou com 3
+passagens, a célula de cima com 2, e o beco `0,0` continua com as suas 2.
 
-## Por que abrir para depois conferir
+## Por que nenhum beco volta
 
-A alternativa seria **prever**: antes de abrir, examinar as janelas 3x3 que contêm a parede e
-calcular se alguma ficaria toda aberta. Abrir e conferir é mais simples:
+Fechar uma parede tira uma passagem das duas células dela. Se uma delas ficasse com 1, viraria um
+beco. A parede entre o centro e a célula de cima nunca faz isso:
 
-- a regra do 3x3 fica escrita num lugar só, `has_open_3x3`, e o `Braider` só a consulta;
-- a parede é conferida no estado real da grade, sem simular nada;
-- desfazer é uma linha, porque `close_wall` é o espelho exato de `open_wall`.
+- **O beco não é tocado.** Antes da abertura, `cell` tinha 1 passagem; depois, tem 2. Numa janela
+  toda aberta, as 4 células dos cantos têm 2 passagens dentro dela, as do meio das bordas têm 3, e
+  o centro tem 4. Como `cell` tem só 2 passagens ao todo, ela só pode ser um canto. A parede
+  fechada liga o centro à célula do meio da primeira linha, e nenhuma das duas é canto.
+- **O centro fica com 3.** Ele tinha as 4 passagens, todas dentro da janela.
+- **A célula de cima fica com pelo menos 2.** Ela tinha 3 passagens dentro da janela (para os
+  dois lados e para o centro), e talvez uma para fora, acima. Perde só a do centro.
 
-O custo é percorrer todas as janelas da grade depois de cada abertura. Em 100x100 são 98 × 98 =
-9604 janelas, mas quase todas param de ser examinadas na primeira parede fechada encontrada, e o
-tabuleiro Pac-Man 100x100 sai em poucos segundos. Conferir só as janelas que contêm a parede
-derrubada seria mais rápido, com mais código; a versão simples é escolha do projeto.
+Nenhuma outra célula muda. Cada fechamento acontece numa janela toda aberta, então o mesmo
+argumento vale para todos, e nenhuma célula do labirinto termina com menos de 2 passagens por
+causa deles.
 
-Quantas janelas contêm uma parede? Pegue a parede Leste da célula `x,y`, entre as colunas `x` e
-`x+1`. Uma janela a contém por dentro quando as duas colunas cabem nas 3 colunas da janela: o
-canto esquerdo da janela pode estar na coluna `x − 1` ou `x` (2 opções). Na vertical, a linha `y`
-precisa estar entre as 3 linhas da janela: o canto de cima pode estar em `y − 2`, `y − 1` ou `y`
-(3 opções). São 2 × 3 = 6 janelas, no máximo; perto da borda, menos. Para uma parede Sul, a conta
-é a mesma com linhas e colunas trocadas.
+A conta de ciclos também fecha: a abertura acrescentou um ciclo, o fechamento tirou um, e o beco
+deixou de ser beco do mesmo jeito.
 
-## Por que `@staticmethod`
+## Por que o labirinto continua ligado
 
-Um método comum recebe o próprio objeto como primeiro parâmetro, `self`. Este método não usa
-`self`: tudo de que precisa chega pelos parâmetros. O `@staticmethod` (um **decorador**, a linha com
-`@` logo acima do `def`, que muda o comportamento da função) diz ao Python que o método não recebe
-`self`, e deixa isso explícito para quem lê.
+Fechar uma parede poderia partir o labirinto em dois pedaços, se ela fosse o único caminho entre
+eles. Aqui não é: o centro e a célula de cima continuam ligados pelo resto da janela, que continua
+aberto. Do centro dá para ir à célula da esquerda, subir para o canto de cima à esquerda e
+seguir para a direita até a célula de cima. Todo caminho que passava pela parede fechada pode dar
+essa volta, e o labirinto continua um pedaço só.
 
-Um `@staticmethod` pode ser chamado de dois jeitos, e os dois fazem a mesma coisa: pelo nome da
-classe, `Braider._open_without_3x3(maze, cell, side)`, ou por um objeto da classe,
-`self._open_without_3x3(maze, cell, side)`. Em nenhum dos dois o Python passa o objeto como
-primeiro parâmetro. Os dois passos usam a forma com `self`, porque já estão dentro de um método
-do objeto.
+## Por que um `while`
 
-## O valor devolvido
+O `while`, em vez de um `if`, deixa a garantia escrita no próprio laço: ele só termina quando
+`find_open_3x3(cell)` devolve `None`. Há no máximo 9 janelas em volta de `cell`; cada volta fecha
+uma delas, e fechar uma parede nunca abre janela nenhuma, então o laço sempre termina.
 
-O `-> bool` da assinatura diz que o método devolve `True` ou `False`:
+Na prática, o corpo roda no máximo uma vez. As duas passagens de `cell` depois da abertura são as
+duas passagens de canto dentro da janela, e elas dizem qual canto `cell` é: com passagens para o
+Leste e para o Sul, `cell` é o canto de cima à esquerda, e a janela começa nela. Só uma janela
+pode ter ficado aberta, e ela já está fechada na segunda conferência. Repetir a conferência é
+escolha do projeto: o laço não depende desse argumento para estar certo.
 
-| Quem chama | O que faz com o resultado |
-|---|---|
-| passo (a), um beco | `True` encerra a busca de uma parede para aquele beco; `False` tenta o próximo lado |
-| passo (b), os ciclos | ignora: a parede recusada fica fechada e o laço segue para a próxima |
+## Experimente
+
+O código monta a grade 3x3 da figura, com todas as paredes internas abertas menos a que separa
+`0,0` de `1,0` (a parede `kept`, "mantida"), e chama o `braid`. Na raiz do projeto:
+
+```bash
+.venv/bin/python - <<'EOF'
+import random
+
+from mazegen.entities.maze import Maze
+from mazegen.services.braider import Braider
+from mazegen.value_objects.cell import Cell
+from mazegen.value_objects.direction import Direction
+from mazegen.value_objects.pattern42 import Pattern42
+
+maze = Maze(3, 3, Pattern42.for_size(3, 3))
+for cell in maze.cells():
+    for side in (Direction.EAST, Direction.SOUTH):
+        kept = (cell, side) == (Cell(0, 0), Direction.EAST)
+        if side in maze.closed_sides(cell) and not kept:
+            maze.open_wall(cell, side)
+print(maze.dead_ends(), maze.loop_count())
+Braider().braid(maze, random.Random(0))
+print([len(maze.passages(cell)) for cell in maze.cells()])
+print(maze.dead_ends(), maze.loop_count(), maze.find_open_3x3(Cell(0, 0)))
+print(maze.is_open(Cell(0, 0), Direction.EAST), maze.is_open(Cell(1, 1), Direction.NORTH))
+EOF
+```
+
+```text
+[Cell(x=0, y=0)] 3
+[2, 2, 2, 3, 3, 3, 2, 3, 2]
+[] 3 None
+True False
+```
+
+- Antes: um beco real, `0,0`, e 3 ciclos (11 passagens − 9 células + 1).
+- Depois, as passagens de cada célula, linha por linha: ninguém tem menos de 2. O centro `1,1`
+  (o quinto número) tem 3, e a célula `1,0` acima dele (o segundo) tem 2.
+- Nenhum beco real, os mesmos 3 ciclos e nenhuma janela aberta.
+- A parede do beco ficou aberta (`True`); a que fechou foi a do Norte do centro (`False`).
+- O passo (b) não abriu nada: o labirinto já tinha 3 ciclos. Por isso a semente não muda o
+  resultado.

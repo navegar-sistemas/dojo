@@ -8,9 +8,9 @@ title: Cores ANSI
 Com as sequências SGR da [página anterior](./08-sequencias-ansi.md), o programa consegue escolher
 a cor do texto e a do fundo de cada trecho do terminal. Falta decidir quais cores o desenho usa
 e onde cada uma entra, e guardar tudo num lugar só, para que nenhuma outra classe precise
-montar uma sequência à mão. Esta página cria a classe `Ansi` (`amazeing/utils/ansi.py`) com as
-cores do desenho ([parte 13](../13-tela/02-a-grade-de-caracteres.md)) e o método que monta a
-sequência.
+montar uma sequência à mão. Esse lugar é a classe `Ansi` (`amazeing/utils/ansi.py`): ela guarda
+as cores do desenho ([parte 13](../13-tela/02-a-grade-de-caracteres.md)) e tem o método que monta
+a sequência.
 
 ## Texto e fundo
 
@@ -28,12 +28,18 @@ em qualquer tema.
 
 ## As constantes
 
-![As nove cores de Ansi: WHITE 255, 255, 255, fundo de tudo; CHARCOAL 31, 41, 55, ORANGE 194, 65, 12, GREEN 21, 128, 61 e BLUE 29, 78, 216, as quatro cores de parede; GREY 156, 163, 175, fundo do 42; MAGENTA 217, 70, 239, fundo da entrada; RED 239, 68, 68, fundo da saída; CYAN 34, 211, 238, linha do caminho](/img/utilitarios/paleta-ansi.svg)
+![As doze cores de Ansi em três linhas. Cores fixas: WHITE 255, 255, 255, fundo de tudo; MAGENTA 217, 70, 239, fundo da entrada; RED 239, 68, 68, fundo da saída; CYAN 34, 211, 238, linha do caminho. Cores de parede: CHARCOAL 31, 41, 55, ORANGE 194, 65, 12, GREEN 21, 128, 61 e BLUE 29, 78, 216. Cores do fundo do 42: GREY 156, 163, 175, AMBER 217, 119, 6, PURPLE 126, 34, 206 e TEAL 13, 148, 136](/img/utilitarios/paleta-ansi.svg)
 
 Cada quadrado mostra a cor, com o nome da constante, os valores de vermelho, verde e azul e o que
-ela pinta no desenho. O menu troca a cor das paredes entre `CHARCOAL`, `ORANGE`, `GREEN` e
-`BLUE`. As cores e o que cada uma pinta são escolha do projeto; o critério das quatro cores de
-parede está na [paleta da parte 13](../13-tela/01-o-estado-da-tela.md#a-paleta).
+ela pinta no desenho. A primeira linha da figura são as cores fixas. A segunda são as quatro
+cores de parede: o menu troca a cor das paredes entre `CHARCOAL`, `ORANGE`, `GREEN` e `BLUE`. A
+terceira são as quatro cores do fundo do "42": o menu também troca essa cor, entre `GREY`,
+`AMBER`, `PURPLE` e `TEAL`.
+
+Trocar as cores das paredes é uma das interações que o enunciado exige; ele também sugere, como
+opcional, deixar escolher cores para o "42", e este projeto oferece as duas. As cores e o que
+cada uma pinta são escolha do projeto; o critério das cores de parede e das do "42" está na
+[paleta da parte 13](../13-tela/01-o-estado-da-tela.md#a-paleta).
 
 ## O tipo `Rgb`
 
@@ -86,8 +92,8 @@ Escrita como f-string com os índices, `{text[0]}` a `{background[2]}`, a mesma 
 teria 111 caracteres, acima do limite de 79 do flake8; com o `format` e o `*`, ela cabe.
 
 As cores ficam guardadas como **tuplas**, e a sequência só é montada na hora de desenhar. Assim
-a lista das cores de parede é uma tupla de cores (`Ansi.CHARCOAL`, `Ansi.ORANGE`...), fácil de
-comparar e de percorrer, e o formato `ESC [ 38;2;R;G;B;48;2;R;G;B m` fica escrito num lugar só.
+a lista das cores de parede é uma tupla de cores (`Ansi.CHARCOAL`, `Ansi.ORANGE`...), e a do
+"42" também (`Ansi.GREY`, `Ansi.AMBER`...), fáceis de comparar e de percorrer, e o formato `ESC [ 38;2;R;G;B;48;2;R;G;B m` fica escrito num lugar só.
 
 Uma linha real do desenho, a segunda do labirinto 3x2 da
 [parte 1](../01-o-problema/07-o-desenho-e-o-menu.md), separada nos trechos de cada sequência:
@@ -99,6 +105,11 @@ trecho. Uma sequência só aparece onde o par de cores muda: o trecho 3 pinta oi
 parede com uma sequência só.
 
 ## O arquivo completo
+
+A seção `Attributes:` da docstring diz o que cada constante pinta. *Rotation* ("rodízio") é a
+ordem em que o menu troca uma cor: as paredes começam em `CHARCOAL` e terminam em `BLUE`, o "42"
+começa em `GREY` e termina em `TEAL`, e depois da última cada rodízio volta à primeira
+([parte 13](../13-tela/07-os-metodos-do-view-state.md)).
 
 ```python title="amazeing/utils/ansi.py"
 """24-bit ANSI colours of the terminal drawing."""
@@ -119,7 +130,10 @@ class Ansi:
         MAGENTA: Background of the entry.
         RED: Background of the exit.
         CYAN: Lines of the shortest path.
-        GREY: Background of the "42".
+        GREY: Background of the "42", the first of its rotation.
+        AMBER: Background of the "42".
+        PURPLE: Background of the "42".
+        TEAL: Background of the "42", the last of its rotation.
     """
 
     RESET = "\x1b[0m"
@@ -132,6 +146,9 @@ class Ansi:
     RED: Rgb = (239, 68, 68)
     CYAN: Rgb = (34, 211, 238)
     GREY: Rgb = (156, 163, 175)
+    AMBER: Rgb = (217, 119, 6)
+    PURPLE: Rgb = (126, 34, 206)
+    TEAL: Rgb = (13, 148, 136)
 
     @staticmethod
     def colours(text: Rgb, background: Rgb) -> str:

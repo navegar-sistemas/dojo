@@ -6,8 +6,7 @@ title: Cell
 # `Cell`
 
 Todo algoritmo do gerador trabalha com posições na grade: "estou na célula `3,4`", "a vizinha
-de cima é `3,3`", "já visitei a `0,0`". Esta página cria o tipo que representa uma posição, a
-classe `Cell`, em `mazegen/value_objects/cell.py`.
+de cima é `3,3`", "já visitei a `0,0`". O tipo que representa uma posição é a classe `Cell`, em `mazegen/value_objects/cell.py`.
 
 ## O que é
 

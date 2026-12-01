@@ -7,8 +7,8 @@ title: A seed e o random.Random único
 
 O enunciado pede duas coisas que parecem opostas: o labirinto deve ser **sorteado** (cada
 execução gera um diferente), mas também **reproduzível** (deve existir um jeito de gerar de novo
-exatamente o mesmo labirinto, por exemplo para mostrá-lo na avaliação). Esta página mostra como
-a **semente** (*seed*) resolve as duas e por que o pacote inteiro sorteia com um único objeto.
+exatamente o mesmo labirinto, por exemplo para mostrá-lo de novo). A **semente** (*seed*)
+resolve as duas, e por isso o pacote inteiro sorteia com um único objeto.
 
 ## Como um computador sorteia
 

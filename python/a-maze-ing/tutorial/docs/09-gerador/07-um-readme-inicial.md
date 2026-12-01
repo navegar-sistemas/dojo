@@ -7,9 +7,9 @@ title: Um README inicial
 
 O próximo passo é empacotar o `mazegen` ([página 9](./08-o-pacote.md)), e o empacotamento lê dois
 arquivos da raiz do repositório: o `README.md` e o `LICENSE.md`. Se um deles faltar, o pacote sai
-incompleto. A licença foi escrita na [página 7](./06-a-licenca.md); esta página escreve um
-`README.md` inicial, só com o que o pacote e a documentação do módulo já precisam. O README
-completo vem na [parte 15](../15-fechamento/01-o-que-o-readme-precisa-ter.md), com o programa
+incompleto. A licença foi escrita na [página 7](./06-a-licenca.md); falta um `README.md`
+inicial, só com o que o pacote e a documentação do módulo já precisam. O README
+completo vem na [parte 16](../16-fechamento/01-o-que-o-readme-precisa-ter.md), com o programa
 pronto.
 
 ## O empacotamento lê o README e a licença
@@ -85,7 +85,7 @@ seed=None) takes:
         e.g. (19, 14); None means the bottom-right cell.
     perfect (bool, default False): True builds a perfect maze, with
         exactly one path between any two cells; False builds a
-        Pac-Man board, with loops and at most two dead ends; e.g. True.
+        Pac-Man board, with at least two loops and no dead end; e.g. True.
     seed (int | None, default None): seed of the random source, e.g. 42;
         the same seed gives the same sequence of mazes; None gives a
         different one on every run.
@@ -105,9 +105,6 @@ Each call to generate() builds a new maze and fills:
         value as one hexadecimal digit.
     solution (str): the shortest path from entry to exit, one letter
         N, E, S or W per step.
-
-With perfect=False, generate() raises MazeError if 20 attempts in a
-row fail to build a Pac-Man board.
 
 pattern (set[tuple[int, int]]) holds the (x, y) cells of the "42" from
 the constructor on. It is empty when the maze is smaller than 9x7 and

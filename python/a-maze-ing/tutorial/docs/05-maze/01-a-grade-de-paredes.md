@@ -7,8 +7,8 @@ title: A grade de paredes
 
 Gerar um labirinto é abrir paredes, uma a uma, numa grade que começa toda fechada. Os
 algoritmos das próximas partes precisam de um lugar para guardar essas paredes enquanto
-trabalham, e esse lugar precisa impedir que eles quebrem as regras do enunciado. Esta parte
-constrói esse lugar: a classe `Maze`, em `mazegen/entities/maze.py`.
+trabalham, e esse lugar precisa impedir que eles quebrem as regras do enunciado. Esse lugar é a
+classe `Maze`, em `mazegen/entities/maze.py`.
 
 ## Onde o `Maze` entra
 
@@ -80,5 +80,5 @@ num único arquivo, `mazegen/entities/maze.py`:
 | [Abrir e fechar paredes](./04-abrir-e-fechar.md) | `open_wall`, `close_wall`, `_other_side` | mudar uma parede sem quebrar as regras |
 | [Passagens e becos](./05-passagens-e-becos.md) | `passages`, `closed_sides`, `dead_ends` | por onde se anda? onde estão os becos sem saída? |
 | [Contar ciclos](./06-contar-ciclos.md) | `loop_count` | o tabuleiro Pac-Man tem rotas alternativas suficientes? |
-| [Áreas abertas 3x3](./07-areas-abertas-3x3.md) | `has_open_3x3`, `_window_open` | algum bloco 3x3 ficou sem paredes por dentro? |
+| [Áreas abertas 3x3](./07-areas-abertas-3x3.md) | `find_open_3x3`, `_window_open` | algum bloco 3x3 em volta de uma célula ficou sem paredes por dentro? |
 | [A cópia da grade](./08-a-copia-da-grade.md) | `rows` | entregar a grade pronta sem deixar ninguém mexer nela |

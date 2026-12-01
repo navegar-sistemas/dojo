@@ -7,8 +7,8 @@ title: Gravando o arquivo de saída
 
 Com o texto montado ([página anterior](./04-o-texto-do-arquivo.md)), falta escrevê-lo no
 arquivo indicado pela opção `OUTPUT_FILE` da configuração. Escrever pode falhar: a pasta pode
-não existir, ou o usuário pode não ter permissão para gravar ali. Esta página grava o arquivo e
-transforma essas falhas numa mensagem clara.
+não existir, ou o usuário pode não ter permissão para gravar ali. O método `save` grava o
+arquivo e transforma essas falhas numa mensagem clara.
 
 ## O método `save`
 

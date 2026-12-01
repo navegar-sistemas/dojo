@@ -7,8 +7,8 @@ title: Consultar a grade
 
 Antes de abrir qualquer parede, os algoritmos fazem três perguntas simples ao `Maze` (a grade de
 paredes, [apresentada no início desta parte](./01-a-grade-de-paredes.md)): esta posição existe
-na grade? quais são as células do labirinto? quais paredes desta célula estão fechadas? Esta
-página escreve os três métodos que respondem.
+na grade? quais são as células do labirinto? quais paredes desta célula estão fechadas? Três
+métodos respondem.
 
 ## Onde cada trecho entra
 

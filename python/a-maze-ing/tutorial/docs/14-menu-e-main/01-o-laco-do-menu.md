@@ -7,11 +7,11 @@ title: O menu e os seus textos
 
 Depois de desenhar o labirinto, o programa não pode simplesmente terminar. O enunciado exige que,
 **com o programa rodando**, o usuário consiga gerar outro labirinto, mostrar ou esconder o
-caminho mais curto e trocar a cor das paredes. O programa precisa repetir sempre o mesmo ciclo:
-desenhar, perguntar o que o usuário quer, reagir, e voltar a desenhar, até o usuário pedir para
-sair. A classe `Menu` (`amazeing/ui/menu.py`) faz esse ciclo. Esta página mostra os textos que
-ela imprime, por que ela lê o teclado com `input()` e as peças que ela recebe; o laço em si está
-na [próxima página](./07-o-laco-do-run.md).
+caminho mais curto e trocar a cor das paredes; como opcional, sugere também deixar escolher a
+cor do "42". O programa precisa repetir sempre o mesmo ciclo: desenhar, perguntar o que o
+usuário quer, reagir, e voltar a desenhar, até o usuário pedir para sair. A classe `Menu` (`amazeing/ui/menu.py`) faz esse ciclo. Antes do laço, que
+está na [próxima página](./07-o-laco-do-run.md), vêm os textos que ela imprime, a leitura do
+teclado com `input()` e as peças que ela recebe.
 
 Na tela, depois de cada desenho, aparece isto ([parte 1](../01-o-problema/07-o-desenho-e-o-menu.md)):
 
@@ -20,8 +20,9 @@ Na tela, depois de cada desenho, aparece isto ([parte 1](../01-o-problema/07-o-d
 1. Re-generate a new maze
 2. Show / Hide the shortest path
 3. Rotate the wall colours
-4. Quit
-Choice? (1-4):
+4. Rotate the "42" colours
+5. Quit
+Choice? (1-5):
 ```
 
 O `Menu` é a camada de **interface**: junto com o `main` do `a_maze_ing.py`, é o único lugar do
@@ -32,13 +33,15 @@ projeto que usa `print` e `input`, isto é, que conversa com o usuário.
 ```python
 MENU = ("=== A-Maze-ing ===", "1. Re-generate a new maze",
         "2. Show / Hide the shortest path", "3. Rotate the wall colours",
-        "4. Quit")
-PROMPT = "Choice? (1-4): "
+        '4. Rotate the "42" colours', "5. Quit")
+PROMPT = "Choice? (1-5): "
 PATTERN_MISSING = 'Error: maze too small for the "42" pattern'
-CHOICES = ("1", "2", "3", "4")
+CHOICES = ("1", "2", "3", "4", "5")
 ```
 
-- `MENU`: as cinco linhas do menu, uma por item da tupla.
+- `MENU`: as seis linhas do menu, uma por item da tupla. A linha da opção `4` vem entre aspas
+  simples porque o próprio texto tem aspas duplas, as do `"42"`; o mesmo vale para o
+  `PATTERN_MISSING`.
 - `PROMPT`: a pergunta que fica esperando a resposta. Termina com um espaço e sem quebra de
   linha, então o cursor fica na mesma linha, logo depois dos dois-pontos.
 - `PATTERN_MISSING`: o aviso para quando o "42" não coube no labirinto
@@ -47,12 +50,15 @@ CHOICES = ("1", "2", "3", "4")
   segue. Por isso o próprio `Menu` o imprime, em vez de deixá-lo subir até o `main` do
   `a_maze_ing.py`, que só imprime os erros que terminam o programa
   ([página 7](./05-a-barreira-de-erros.md)).
-- `CHOICES`: as quatro respostas válidas, como texto.
+- `CHOICES`: as cinco respostas válidas, como texto.
 
 Os textos ficam em constantes no topo do arquivo, e não espalhados pelos métodos: são o que o
-usuário vê do programa, e mudar um deles é mudar uma linha só. Os textos em inglês e as quatro
-opções são escolha do projeto; o enunciado pede no mínimo as três interações (gerar de novo,
-mostrar ou esconder o caminho, trocar a cor das paredes), e a opção `4` é a saída.
+usuário vê do programa, e mudar um deles é mudar uma linha só. Os textos em inglês e as cinco
+opções são escolha do projeto. O enunciado pede no mínimo três interações (gerar de novo,
+mostrar ou esconder o caminho, trocar a cor das paredes), que são as opções `1` a `3`; lista
+como opcional definir cores para o "42", que é a opção `4`; e a opção `5` é a saída. Por ir além
+do mínimo exigido, a cor do "42" é um dos bônus do projeto
+([parte 15](../15-bonus/05-a-cor-do-42.md)).
 
 ## Por que `input()`
 
@@ -69,11 +75,11 @@ A alternativa seria reagir a cada tecla, sem Enter, pondo o terminal num modo es
   restaurá-lo.
 
 Um **pipe** é o `|` do terminal: ele entrega a saída de um comando como entrada de outro, como se
-alguém digitasse. Neste comando, o `printf` escreve `2`, Enter, `4`, Enter, e o programa lê essas
+alguém digitasse. Neste comando, o `printf` escreve `2`, Enter, `5`, Enter, e o programa lê essas
 duas respostas como se o usuário as tivesse digitado: mostra o caminho e sai.
 
 ```bash
-printf '2\n4\n' | .venv/bin/python a_maze_ing.py config.txt
+printf '2\n5\n' | .venv/bin/python a_maze_ing.py config.txt
 ```
 
 O comando roda o programa com o Python do ambiente virtual (`.venv/bin/python`); é o mesmo que o
@@ -93,7 +99,7 @@ programa sem ninguém no teclado.
         Args:
             generate: Use case that builds and stores a maze.
             renderer: Service that draws a maze.
-            state: Path visibility and wall colour of the session.
+            state: Path visibility and colours of the session.
         """
         self._generate = generate
         self._renderer = renderer
@@ -106,7 +112,7 @@ O `Menu` recebe três objetos prontos, e só os guarda:
 |---|---|
 | `generate` | o `GenerateMaze`, a operação que gera um labirinto, grava o arquivo de saída e devolve o retrato `GeneratedMaze` ([parte 12](../12-geracao-e-saida/06-o-caso-de-uso-generate-maze.md)) |
 | `renderer` | o `RenderService`, que transforma o labirinto em linhas coloridas ([parte 13](../13-tela/02-a-grade-de-caracteres.md)) |
-| `state` | o `ViewState`, com o caminho visível ou não e a cor das paredes ([parte 13](../13-tela/01-o-estado-da-tela.md)) |
+| `state` | o `ViewState`, com o caminho visível ou não, a cor das paredes e a do "42" ([parte 13](../13-tela/01-o-estado-da-tela.md)) |
 
 O `_` no começo de `self._generate` é uma convenção do Python: avisa que o atributo é de uso
 interno da classe.

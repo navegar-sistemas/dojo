@@ -5,9 +5,8 @@ title: A árvore de arquivos
 
 # A árvore de arquivos
 
-Com as camadas e os papéis definidos, falta decidir onde cada classe mora no disco. Esta página
-mostra a estrutura completa de pastas e arquivos que o tutorial constrói, e a ordem em que cada
-peça é escrita.
+Com as camadas e os papéis definidos, falta decidir onde cada classe mora no disco, e em que
+ordem cada peça é escrita.
 
 ## Uma classe por arquivo
 
@@ -58,6 +57,7 @@ amazeing/                                  a aplicação
         render_service.py                  RenderService
     ui/
         menu.py                            Menu
+        animation.py                       Animation (bônus, parte 15)
     utils/
         value_parser.py                    ValueParser
         ansi.py                            Ansi
@@ -96,8 +96,9 @@ toda peça nova só importa peças que já existem e já funcionam:
 | [12](../12-geracao-e-saida/01-o-retrato-generated-maze.md) | `GeneratedMaze`, `MazeRepository`, `FileMazeRepository`, `GenerateMaze` |
 | [13](../13-tela/01-o-estado-da-tela.md) | `ViewState`, `RenderService` |
 | [14](../14-menu-e-main/01-o-laco-do-menu.md) | `Menu`, `a_maze_ing.py` |
-| [15](../15-fechamento/01-o-que-o-readme-precisa-ter.md) | o `README.md` e o pacote final |
-| [16](../16-bonus/01-o-tabuleiro-sem-becos.md) | o bônus |
+| [15](../15-bonus/01-os-bonus.md) | os bônus: mais dois algoritmos no `Carver`, a `Animation` e o que ela precisa no `Maze`, no `MazeGenerator` e na aplicação |
+| [16](../16-fechamento/01-o-que-o-readme-precisa-ter.md) | o `README.md` e o pacote final |
 
 Os dois pacotes são construídos em sequência: as partes 4 a 9 fazem o `mazegen` inteiro, e só
-depois as partes 10 a 14 fazem a aplicação que o usa.
+depois as partes 10 a 14 fazem a aplicação que o usa. A árvore acima é a do projeto entregue; até
+o fim da parte 14 ela só não tem o `animation.py`, que a parte 15 acrescenta.

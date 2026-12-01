@@ -7,8 +7,8 @@ title: 'Vizinhos: a borda e o "42"'
 
 Para cavar, o algoritmo precisa saber quem está do outro lado de cada parede de uma célula: há
 uma célula ali para onde ir, ou é a borda da grade, ou é o "42"? E, para andar pelo labirinto
-pronto, precisa saber se uma parede está aberta. Esta página escreve os dois métodos que
-respondem, `neighbour` e `is_open`.
+pronto, precisa saber se uma parede está aberta. Os dois métodos que respondem são `neighbour`
+e `is_open`.
 
 Os dois entram na classe `Maze`, depois dos métodos da
 [página anterior](./02-consultar-a-grade.md). Eles recebem um lado da célula, uma `Direction`

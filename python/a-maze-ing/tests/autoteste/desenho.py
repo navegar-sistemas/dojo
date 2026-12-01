@@ -7,7 +7,16 @@ caractere a caractere em PAREDES e CAMINHO, sem passar pelo código que a
 suíte confere.
 """
 
-from suporte.render import MENU, RESET, Caractere, Cor, Posicao, Rgb, Tela
+from suporte.render import (
+    LIMPA_TELA,
+    MENU,
+    RESET,
+    Caractere,
+    Cor,
+    Posicao,
+    Rgb,
+    Tela,
+)
 from suporte.sessao import PROMPT
 
 BRANCO: Rgb = (255, 255, 255)
@@ -218,7 +227,7 @@ def desenhar(desenho: Tela) -> str:
 
 
 def tela_com_menu(desenho: Tela) -> str:
-    """Uma exibição do programa: linha vazia, desenho, menu e prompt.
+    """Uma exibição do programa: linha vazia, limpeza, desenho e menu.
 
     Args:
         desenho: Caracteres e cores.
@@ -226,7 +235,7 @@ def tela_com_menu(desenho: Tela) -> str:
     Returns:
         O texto, terminado no prompt.
     """
-    return f"\n{desenhar(desenho)}\n{TEXTO_DO_MENU}"
+    return f"\n{LIMPA_TELA}{desenhar(desenho)}\n{TEXTO_DO_MENU}"
 
 
 def saida(*telas: Tela) -> str:

@@ -8,8 +8,6 @@ title: Gravar antes de desenhar
 O `execute` do `GenerateMaze` ([página anterior](./06-o-caso-de-uso-generate-maze.md)) grava o
 arquivo de saída antes de devolver o retrato a quem vai desenhá-lo. A ordem importa quando a
 gravação falha: o usuário não pode ver na tela um labirinto diferente do que está no arquivo.
-Esta página explica essa ordem, as exceções que o `execute` deixa passar e mostra o arquivo
-completo.
 
 ## Quando a gravação falha
 
@@ -43,13 +41,18 @@ antigo.
 
 ## As exceções
 
-O `execute` não captura nada: as duas falhas possíveis já chegam com a mensagem pronta para o
-usuário.
+O `execute` não captura nada: as duas exceções que podem passar por ele já chegam com a
+mensagem pronta.
 
 | Exceção | De onde | Quando |
 |---|---|---|
-| `MazeError` | `generate()` | o gerador não conseguiu montar um tabuleiro de Pac-Man em 20 tentativas |
 | `OutputError` | `save()` | o `OUTPUT_FILE` não pode ser gravado |
+| `MazeError` | `generate()` | o `Solver` não achou caminho da entrada à saída: um defeito do gerador, nunca um erro do usuário ([parte 7](../07-solver/03-o-codigo-do-solver.md)) |
+
+A geração em si não falha: com os parâmetros já conferidos, o `generate()` sempre monta o
+labirinto, perfeito ou de Pac-Man ([parte 9](../09-gerador/03-generate.md)). O `MazeError` da
+tabela só apareceria se o código tivesse um defeito, e a mensagem dele começa com `internal:`
+para dizer isso. A docstring registra os dois casos na seção `Raises:`.
 
 O `main` captura as duas na mesma linha, `except (AppError, MazeError)`
 ([parte 14](../14-menu-e-main/05-a-barreira-de-erros.md)).
@@ -92,7 +95,7 @@ class GenerateMaze:
             The stored maze.
 
         Raises:
-            MazeError: The generator could not build the maze.
+            MazeError: The generator broke an internal invariant, a bug.
             OutputError: The output file cannot be written.
         """
         self._generator.generate()
@@ -137,8 +140,8 @@ print(first.solution, second.solution)
 ```
 
 ```text
-[('maze.txt', 'EESEEESS'), ('maze.txt', 'EEEEESSS')]
-EESEEESS EEEEESSS
+[('maze.txt', 'EESEEESS'), ('maze.txt', 'EEESWSWSEEEE')]
+EESEEESS EEESWSWSEEEE
 ```
 
 Duas chamadas, dois labirintos, duas gravações no mesmo caminho, cada uma com o retrato que o

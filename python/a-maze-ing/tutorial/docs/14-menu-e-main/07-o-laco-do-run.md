@@ -6,8 +6,8 @@ title: O laço do menu
 # O laço do menu
 
 O menu ([página anterior](./01-o-laco-do-menu.md)) precisa repetir o mesmo ciclo até o usuário
-pedir para sair: desenhar, perguntar, reagir. Esta página escreve o método `run`, que gera o
-primeiro labirinto e faz esse ciclo, e mostra o que pode interrompê-lo.
+pedir para sair: desenhar, perguntar, reagir. O método `run` gera o primeiro labirinto e faz
+esse ciclo, até o usuário sair ou algo interrompê-lo.
 
 ## O método `run`
 
@@ -19,7 +19,7 @@ primeiro labirinto e faz esse ciclo, e mostra o que pode interrompê-lo.
         of the input and Ctrl+C all reach main.
 
         Returns:
-            0 when the user picks option 4.
+            0 when the user picks option 5.
         """
         maze = self._generate.execute()
         while True:
@@ -31,6 +31,8 @@ primeiro labirinto e faz esse ciclo, e mostra o que pode interrompê-lo.
                 self._state.toggle_path()
             elif choice == "3":
                 self._state.next_colour()
+            elif choice == "4":
+                self._state.next_pattern_colour()
             else:
                 return 0
 ```
@@ -41,28 +43,30 @@ Passo a passo:
    guarda o retrato em `maze`.
 2. `while True:` repete o bloco de baixo para sempre. A única saída é o `return`.
 3. `self._show(maze)` imprime o desenho e o menu ([página 4](./03-mostrar-o-labirinto.md)).
-4. `self._read_choice()` pergunta até vir uma resposta válida e devolve `"1"`, `"2"`, `"3"` ou
-   `"4"` ([próxima página](./02-ler-a-escolha.md)).
+4. `self._read_choice()` pergunta até vir uma resposta válida e devolve `"1"`, `"2"`, `"3"`,
+   `"4"` ou `"5"` ([próxima página](./02-ler-a-escolha.md)).
 5. Conforme a resposta:
    - `"1"`: gera outro labirinto (e regrava o arquivo); `maze` passa a ser o novo;
    - `"2"`: liga ou desliga o caminho no `ViewState`;
    - `"3"`: passa as paredes para a próxima cor;
-   - qualquer outra: só pode ser `"4"`, porque `_read_choice` nunca devolve outra coisa. O
+   - `"4"`: passa o "42" para a próxima cor;
+   - qualquer outra: só pode ser `"5"`, porque `_read_choice` nunca devolve outra coisa. O
      `return 0` sai do laço e do método.
-6. Nas opções `1`, `2` e `3`, o laço volta ao passo 3 e desenha de novo, já com a mudança.
+6. Nas opções `1` a `4`, o laço volta ao passo 3 e desenha de novo, já com a mudança.
 
-Uma sessão em que o usuário digita `2`, depois `3`, depois `1` e por fim `4`:
+Uma sessão em que o usuário digita `2`, depois `3`, depois `4`, depois `1` e por fim `5`:
 
 | Resposta | O que muda | Desenho seguinte |
 |---|---|---|
-| (início) | gera e grava o primeiro labirinto | labirinto 1, sem caminho, paredes grafite |
-| `2` | `show_path` vira `True` | labirinto 1, com caminho, paredes grafite |
-| `3` | a cor passa para laranja | labirinto 1, com caminho, paredes laranja |
-| `1` | gera e grava o labirinto 2 | labirinto 2, com caminho, paredes laranja |
-| `4` | `return 0` | nenhum: o programa termina |
+| (início) | gera e grava o primeiro labirinto | labirinto 1, sem caminho, paredes grafite, "42" cinza |
+| `2` | `show_path` vira `True` | labirinto 1, com caminho, paredes grafite, "42" cinza |
+| `3` | a cor das paredes passa para laranja | labirinto 1, com caminho, paredes laranja, "42" cinza |
+| `4` | a cor do "42" passa para âmbar | labirinto 1, com caminho, paredes laranja, "42" âmbar |
+| `1` | gera e grava o labirinto 2 | labirinto 2, com caminho, paredes laranja, "42" âmbar |
+| `5` | `return 0` | nenhum: o programa termina |
 
 A opção `1` troca só o `maze`. O `ViewState` é o mesmo objeto do começo ao fim, então o caminho
-continua visível e a cor continua a escolhida.
+continua visível e as duas cores continuam as escolhidas.
 
 O desenho acontece num lugar só, no topo do laço. As opções não desenham nada: só mudam o estado
 e deixam o laço voltar ao `_show`.
@@ -74,10 +78,12 @@ flowchart TD
     C -->|"1"| D["maze = generate.execute()"]
     C -->|"2"| E["state.toggle_path()"]
     C -->|"3"| F["state.next_colour()"]
-    C -->|"4"| G["return 0"]
+    C -->|"4"| H["state.next_pattern_colour()"]
+    C -->|"5"| G["return 0"]
     D --> B
     E --> B
     F --> B
+    H --> B
 ```
 
 O `0` devolvido é o **código de saída** do programa: o número que um programa entrega ao sistema
@@ -98,9 +104,10 @@ Quatro coisas podem interromper o laço:
 - a gravação do arquivo falha numa regeneração: o `GenerateMaze` levanta (lança) `OutputError`, o
   erro da aplicação para "não consegui gravar o arquivo de saída"
   ([parte 10](../10-utilitarios/05-a-hierarquia-app-error.md));
-- a geração falha: no modo Pac-Man, o `generate()` do gerador levanta `MazeError` quando 20
-  tentativas seguidas não montam um tabuleiro válido
-  ([parte 9](../09-gerador/03-generate.md));
+- o gerador acusa um defeito interno: o `generate()` nunca falha ao montar o labirinto
+  ([parte 9](../09-gerador/03-generate.md)), mas, se um defeito do código deixasse a saída sem
+  caminho, o `Solver` levantaria `MazeError` com uma mensagem começando por `internal:`
+  ([parte 7](../07-solver/03-o-codigo-do-solver.md));
 - a entrada acaba: o `input` levanta `EOFError` (*End Of File*, "fim do arquivo") quando não há
   mais nada para ler, por exemplo quando o usuário aperta Ctrl+D ou quando o texto de um pipe
   termina;

@@ -7,7 +7,7 @@ title: O .flake8 e o .gitignore
 
 Três pastas da raiz não são código do projeto: o `.venv`, com as ferramentas instaladas, e as
 pastas temporárias `build` e `dist`, que o empacotamento cria. O flake8 não deve conferi-las, e o
-git não deve guardá-las. Esta página escreve os dois arquivos que dizem isso.
+git não deve guardá-las. Dois arquivos dizem isso: o `.flake8` e o `.gitignore`.
 
 ## `.flake8`: o que o flake8 pula
 

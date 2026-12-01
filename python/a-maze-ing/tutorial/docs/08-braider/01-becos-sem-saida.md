@@ -9,8 +9,8 @@ No modo Pac-Man (`PERFECT=False`), o enunciado pede um labirinto que funcione co
 jogo: quem foge dos fantasmas sempre precisa ter outra rota e quase nunca pode ficar encurralado.
 O labirinto perfeito que o `Carver` acabou de cavar
 ([parte 6](../06-carver/01-labirinto-perfeito.md)) é o oposto disso: nenhuma rota alternativa e
-dezenas de becos. A classe `Braider` resolve isso abrindo paredes extras. Esta página mostra as
-regras que ela precisa cumprir e quais becos dá para abrir.
+dezenas de becos. A classe `Braider` resolve isso abrindo paredes extras; antes do código, é
+preciso saber que regras ela cumpre e quais becos dá para abrir.
 
 O enunciado chama o modo Pac-Man de "padrão" (o que vale quando o modo perfeito não é pedido). No
 arquivo de configuração, porém, a chave `PERFECT` é obrigatória e precisa estar escrita; o
@@ -25,11 +25,14 @@ O que o enunciado exige do modo Pac-Man, e que depende do `Braider`
 | Regra do enunciado | Em números |
 |---|---|
 | pelo menos **duas rotas independentes**: dois ciclos, dois jeitos diferentes de dar a volta | pelo menos 2 ciclos |
-| becos sem saída raros: "um ou dois são tolerados" | no máximo 2 becos; zero vale ponto de **bônus** (item opcional que dá nota extra) |
+| becos sem saída raros: "um ou dois são tolerados", e um tabuleiro sem nenhum é "o ideal" | **zero** becos reais (o que conta como beco real vem logo abaixo) |
 | nenhuma área aberta grande: nenhum bloco de 3x3 células sem parede por dentro | nenhum bloco 3x3 aberto |
 
 O labirinto perfeito tem 0 ciclos e dezenas de becos. O trabalho do `Braider` é abrir paredes até
-cumprir as duas primeiras regras, sem nunca quebrar a terceira.
+não sobrar nenhum beco real e haver pelo menos 2 ciclos, sem nunca deixar um bloco 3x3 aberto.
+Zero becos é escolha do projeto: a regra tolera dois, mas o enunciado chama o tabuleiro sem
+nenhum de "o ideal" e o premia como **bônus**, um item opcional além do obrigatório
+([parte 15](../15-bonus/02-o-tabuleiro-sem-becos.md)).
 
 ## O que é um beco
 
@@ -72,8 +75,8 @@ curvas do "2" (na coluna 5 do desenho, linhas 1 e 3), cada uma com o "42" em tr�
 ([parte 1](../01-o-problema/06-o-padrao-42.md)). Toda geração com "42", em qualquer tamanho, tem
 esses dois becos cercados.
 
-Se eles contassem, nenhum tabuleiro com "42" chegaria ao bônus de zero becos. Por isso a regra
-conta só os becos **reais**. É também o que faz o `maze_analyzer.py`, o programa de conferência
+Se eles contassem, nenhum tabuleiro com "42" chegaria a zero becos. Por isso a regra conta só os
+becos **reais**. É também o que faz o `maze_analyzer.py`, o programa de conferência
 que vem com o enunciado: ele não conta os becos causados pelo "42".
 
 ## Quem sabe a diferença é o `Maze`
@@ -87,7 +90,8 @@ O `Maze`, a classe que guarda as paredes da grade
 | `closed_sides(cell)` | os lados fechados que dão para uma célula livre: as paredes que **podem** abrir |
 | `dead_ends()` | os becos reais: células com uma passagem e `closed_sides` não vazio |
 | `loop_count()` | o número de ciclos independentes ([página 3](./03-criar-ciclos.md)) |
-| `has_open_3x3()` | se algum bloco 3x3 está todo aberto ([página 4](./04-a-regra-do-3x3.md)) |
+| `find_open_3x3(cell)` | o canto de um bloco 3x3 todo aberto em volta da célula, ou `None` ([página 4](./04-a-regra-do-3x3.md)) |
+| `open_wall`, `close_wall` | abrem e fecham uma parede, sempre nas duas células ([parte 5](../05-maze/04-abrir-e-fechar.md)) |
 
 `closed_sides` é o que separa os dois tipos: num beco cercado, a lista sai vazia. Por isso os becos
 cercados nem aparecem em `dead_ends()`, e o `Braider` nunca tenta abri-los.
@@ -95,21 +99,23 @@ cercados nem aparecem em `dead_ends()`, e o `Braider` nunca tenta abri-los.
 ## O plano: trançar
 
 A técnica se chama **braiding**, "trançar" em inglês: como numa trança de cabelo, os ramos
-separados do labirinto perfeito passam a se cruzar e a formar voltas. São dois passos, e toda
-abertura passa pela regra do 3x3:
+separados do labirinto perfeito passam a se cruzar e a formar voltas. São dois passos, e cada
+abertura do passo (a) passa pela regra do 3x3:
 
 ```mermaid
 flowchart LR
     perfect["labirinto perfeito<br/>0 ciclos, muitos becos"]
     a["passo (a)<br/>abre uma parede<br/>de cada beco real"]
     b["passo (b)<br/>abre paredes sorteadas<br/>até ter 2 ciclos"]
-    board["tabuleiro Pac-Man"]
-    rule{{"cada abertura:<br/>formou um 3x3 aberto?<br/>então fecha de novo"}}
+    board["tabuleiro Pac-Man<br/>0 becos reais, 2 ciclos ou mais"]
+    rule{{"a abertura completou<br/>um 3x3 aberto?<br/>fecha outra parede<br/>do bloco"}}
 
     perfect --> a --> b --> board
     a -.-> rule
-    b -.-> rule
 ```
+
+O passo (b) não precisa da regra: com menos de 2 ciclos no labirinto, nenhuma abertura consegue
+completar um bloco 3x3 ([página 3](./03-criar-ciclos.md#por-que-o-passo-b-não-confere-o-3x3)).
 
 O passo (a) está na [página 2](./02-abrir-os-becos.md), o passo (b) na
 [página 3](./03-criar-ciclos.md) e a regra do 3x3 na [página 4](./04-a-regra-do-3x3.md).

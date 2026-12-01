@@ -7,7 +7,7 @@ title: A porta e a inversão de dependência
 
 A [regra de dependência](./03-regra-de-dependencia.md) diz que uma camada só importa as que
 estão mais para dentro. Há um caso em que isso parece impossível: uma camada de dentro precisa
-usar algo que mora numa camada de fora. Esta página mostra o caso e a saída.
+usar algo que mora numa camada de fora. A saída é uma porta, e a dependência se inverte.
 
 Duas palavras novas:
 

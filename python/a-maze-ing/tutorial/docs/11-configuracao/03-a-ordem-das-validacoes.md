@@ -6,9 +6,9 @@ title: A ordem das validações
 # A ordem das validações
 
 Um arquivo de configuração pode ter vários erros ao mesmo tempo: uma chave faltando, uma largura
-`abc`, uma entrada fora da grade. O programa precisa decidir qual erro contar ao usuário. Esta
-página mostra a escolha do projeto: o `MazeConfig.create` confere as regras numa **ordem fixa** e
-**para no primeiro erro**.
+`abc`, uma entrada fora da grade. O programa precisa decidir qual erro contar ao usuário. A
+escolha do projeto: o `MazeConfig.create` confere as regras numa **ordem fixa** e **para no
+primeiro erro**.
 
 ## Por que parar no primeiro erro
 

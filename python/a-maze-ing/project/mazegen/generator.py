@@ -2,17 +2,16 @@
 
 import random
 
-from mazegen.entities.maze import Maze
+from mazegen.entities.maze import Maze, StepListener
 from mazegen.errors import MazeError
-from mazegen.services.braider import MAX_DEAD_ENDS, MIN_LOOPS, Braider
-from mazegen.services.carver import Carver
+from mazegen.services.braider import Braider
+from mazegen.services.carver import ALGORITHMS, Carver
 from mazegen.services.solver import Solver
 from mazegen.value_objects.cell import Cell
 from mazegen.value_objects.pattern42 import Pattern42
 
 MIN_SIZE = 1
 MAX_SIZE = 100
-MAX_ATTEMPTS = 20
 
 
 def _is_int(value: object) -> bool:
@@ -54,7 +53,8 @@ class MazeGenerator:
     def __init__(self, width: int, height: int,
                  entry: tuple[int, int] = (0, 0),
                  exit: tuple[int, int] | None = None, perfect: bool = False,
-                 seed: int | None = None) -> None:
+                 seed: int | None = None,
+                 algorithm: str = "backtracker") -> None:
         """Validate the parameters and prepare the single random source.
 
         Args:
@@ -64,6 +64,7 @@ class MazeGenerator:
             exit: Exit cell as (x, y); None means the bottom-right cell.
             perfect: True for a perfect maze, False for a Pac-Man board.
             seed: Seed of the random source; None for a fresh one.
+            algorithm: Algorithm of the perfect maze, one of ALGORITHMS.
 
         Raises:
             MazeError: A parameter has the wrong type or an impossible
@@ -90,6 +91,9 @@ class MazeGenerator:
             raise MazeError(f"perfect must be True or False, got {perfect!r}")
         if seed is not None and not _is_int(seed):
             raise MazeError(f"seed must be an integer or None, got {seed!r}")
+        if algorithm not in ALGORITHMS:
+            raise MazeError(f"algorithm must be one of {', '.join(ALGORITHMS)}"
+                            f", got {algorithm!r}")
         if not perfect and (width - 1) * (height - 1) < 2:
             raise MazeError(
                 "perfect=False needs (width - 1) x (height - 1) >= 2 for a "
@@ -103,6 +107,7 @@ class MazeGenerator:
         self._entry = Cell(*entry)
         self._exit = Cell(*exit)
         self._perfect = perfect
+        self._algorithm = algorithm
         self._pattern42 = pattern42
         self._rng = random.Random(seed)
         self.grid: list[list[int]] = []
@@ -111,27 +116,21 @@ class MazeGenerator:
             cell.as_tuple() for cell in pattern42.cells
         }
 
-    def generate(self) -> None:
+    def generate(self, on_step: StepListener | None = None) -> None:
         """Build a new maze and fill grid and solution.
 
-        Every attempt and every call draws from the same random source, so
-        a seed repeats the whole sequence of mazes.
+        Every call draws from the same random source, so a seed repeats
+        the whole sequence of mazes.
 
-        Raises:
-            MazeError: MAX_ATTEMPTS attempts in a row failed to build a
-                Pac-Man board.
+        Args:
+            on_step: Called after every wall change with the grid being
+                built, height rows of width wall masks, to be read during
+                the call only; None for no call. It does not change the
+                maze.
         """
-        for _ in range(MAX_ATTEMPTS):
-            maze = Maze(self._width, self._height, self._pattern42)
-            Carver().carve(maze, self._entry, self._rng)
-            if self._perfect:
-                break
+        maze = Maze(self._width, self._height, self._pattern42, on_step)
+        Carver().carve(maze, self._entry, self._rng, self._algorithm)
+        if not self._perfect:
             Braider().braid(maze, self._rng)
-            if (len(maze.dead_ends()) <= MAX_DEAD_ENDS
-                    and maze.loop_count() >= MIN_LOOPS):
-                break
-        else:
-            raise MazeError("could not build a Pac-Man board after "
-                            f"{MAX_ATTEMPTS} attempts")
         self.solution = Solver().shortest_path(maze, self._entry, self._exit)
         self.grid = maze.rows()

@@ -5,11 +5,10 @@ title: O que entregar
 
 # O que entregar
 
-A entrega é um **repositório Git**: a pasta do projeto com o histórico de versões, enviada para o
-servidor de entrega. O enunciado é claro: só o que está dentro do repositório é avaliado, e vale
-conferir duas vezes o nome de cada arquivo. Esta página lista o que entra e o que fica de fora;
-a [próxima](./09-enviar-e-conferir.md) mostra como enviar e provar, numa cópia nova, que a
-entrega funciona sozinha.
+A entrega é um **repositório Git**: a pasta do projeto com o histórico de versões. O enunciado
+é claro: só conta o que está dentro do repositório, e vale conferir duas vezes o nome de cada
+arquivo. Enviar o repositório e provar, numa cópia nova, que ele funciona sozinho é o assunto de
+[Enviar e conferir](./09-enviar-e-conferir.md).
 
 ## O que entra
 
@@ -19,8 +18,8 @@ A raiz do repositório tem exatamente estes arquivos, com estes nomes:
 |---|---|
 | `a_maze_ing.py` | o programa; o enunciado exige esse nome |
 | `mazegen/` | o gerador reutilizável |
-| `amazeing/` | a aplicação: configuração, arquivo de saída, desenho e menu |
-| `config.txt` | a configuração padrão, com um comentário antes de cada chave |
+| `amazeing/` | a aplicação: configuração, arquivo de saída, desenho, menu e animação |
+| `config.txt` | a configuração padrão, com um comentário antes de cada chave, e as chaves dos bônus `ALGORITHM` e `ANIMATION` comentadas |
 | `Makefile` | os atalhos `install`, `run`, `debug`, `clean`, `lint`, `lint-strict` e `build` |
 | `pyproject.toml` | a descrição do pacote `mazegen` e de como construí-lo |
 | `.flake8` | as pastas que o verificador de estilo flake8 ignora (`.venv`, `build`, `dist`) |
@@ -32,8 +31,8 @@ A raiz do repositório tem exatamente estes arquivos, com estes nomes:
 
 O wheel e o sdist ficam **no repositório**, mesmo sendo gerados: o enunciado exige o arquivo do
 pacote na raiz. Ao mesmo tempo, tudo o que é preciso para reconstruí-lo também está lá
-(`pyproject.toml`, `mazegen/`, `README.md`, `LICENSE.md`), porque a avaliação o reconstrói
-([O roteiro da avaliação](./08-o-roteiro-da-avaliacao.md)).
+(`pyproject.toml`, `mazegen/`, `README.md`, `LICENSE.md`), porque a lista de critérios manda
+reconstruí-lo ([O roteiro da reconstrução](./08-o-roteiro-da-avaliacao.md)).
 
 ## O que não entra
 
@@ -59,14 +58,14 @@ maze.txt
 - `maze.txt` é o arquivo de saída do `config.txt`, regravado a cada execução.
 
 Também não entram programas de teste: o enunciado sugere escrever testes para conferir o projeto,
-mas diz que eles não são entregues nem avaliados.
+mas diz que eles "não são submetidos nem avaliados".
 
 ## Conferir a lista de arquivos
 
-O Git só leva para o servidor os arquivos que ele acompanha. `git add -A` marca para o próximo
+O Git só leva para o repositório remoto os arquivos que ele acompanha. `git add -A` marca para o próximo
 registro de versão todos os arquivos da pasta, menos os que o `.gitignore` ignora; depois disso,
-`git ls-files` lista exatamente os que o Git acompanha. A
-[próxima página](./09-enviar-e-conferir.md) explica o `git add` com calma e registra a versão.
+`git ls-files` lista exatamente os que o Git acompanha. O `git add` e o registro da versão estão
+explicados em [Enviar e conferir](./09-enviar-e-conferir.md).
 
 ```bash
 git add -A
@@ -94,6 +93,7 @@ amazeing/repositories/maze_repository.py
 amazeing/services/__init__.py
 amazeing/services/render_service.py
 amazeing/ui/__init__.py
+amazeing/ui/animation.py
 amazeing/ui/menu.py
 amazeing/use_cases/__init__.py
 amazeing/use_cases/generate_maze.py
@@ -123,4 +123,4 @@ pyproject.toml
 ```
 
 Confira os nomes letra por letra. Um `a-maze-ing.py` (com hífen) ou um `Readme.md` não é o
-arquivo que o avaliador procura.
+arquivo que o enunciado exige.

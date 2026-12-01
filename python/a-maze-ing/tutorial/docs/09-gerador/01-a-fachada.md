@@ -8,8 +8,8 @@ title: A fachada MazeGenerator
 O enunciado quer que o gerador de labirintos seja reaproveitado num projeto futuro. Para
 isso, ele exige que a geração seja "uma **classe única** dentro de um **módulo independente** que
 possa ser importado em um projeto futuro". Até aqui o pacote `mazegen` tem sete classes, fora a
-exceção `MazeError`, e quem for reutilizá-lo não deveria precisar conhecer nenhuma delas. Esta
-página apresenta a classe que resolve isso, o `MazeGenerator`, e o papel dela.
+exceção `MazeError`, e quem for reutilizá-lo não deveria precisar conhecer nenhuma delas. A classe que
+resolve isso é o `MazeGenerator`.
 
 ## O problema: sete classes para entender
 
@@ -78,5 +78,5 @@ geração, o `MazeGenerator`, mais a exceção `MazeError` para os erros; as cla
 internas são permitidas. Pôr todo o código numa classe só também cumpriria a regra, mas a deixaria
 enorme e difícil de ler; essa leitura da regra é escolha do projeto.
 
-A [próxima página](./10-construtor-e-atributos.md) mostra o que o `MazeGenerator` recebe ao ser
-criado e onde ele entrega o resultado.
+O que o `MazeGenerator` recebe ao ser criado e onde ele entrega o resultado está na
+[próxima página](./10-construtor-e-atributos.md).

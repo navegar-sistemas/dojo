@@ -7,8 +7,8 @@ title: "Pattern42: três tamanhos"
 
 O `for_size` da [página anterior](./05-pattern42-posicao.md) recebe o tamanho da grade e devolve
 as células do "42": calcula o canto `x0,y0` do bloco 7x5 (`x0 = (width - 7) // 2`,
-`y0 = (height - 5) // 2`) e desloca cada `X` do desenho até ali. Esta página mostra onde o bloco
-cai em três tamanhos de grade, e por que nenhum tamanho permitido deixa o "42" colado na borda.
+`y0 = (height - 5) // 2`) e desloca cada `X` do desenho até ali. Em três tamanhos de grade, o
+bloco cai em lugares diferentes, e nenhum tamanho permitido deixa o "42" colado na borda.
 
 ## Três tamanhos
 

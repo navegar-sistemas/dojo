@@ -6,13 +6,14 @@ from amazeing.domain.entities.view_state import ViewState
 from amazeing.domain.value_objects.generated_maze import GeneratedMaze
 from amazeing.services.render_service import RenderService
 from amazeing.use_cases.generate_maze import GenerateMaze
+from amazeing.utils.ansi import Ansi
 
 MENU = ("=== A-Maze-ing ===", "1. Re-generate a new maze",
         "2. Show / Hide the shortest path", "3. Rotate the wall colours",
-        "4. Quit")
-PROMPT = "Choice? (1-4): "
+        '4. Rotate the "42" colours', "5. Quit")
+PROMPT = "Choice? (1-5): "
 PATTERN_MISSING = 'Error: maze too small for the "42" pattern'
-CHOICES = ("1", "2", "3", "4")
+CHOICES = ("1", "2", "3", "4", "5")
 
 
 class Menu:
@@ -25,7 +26,7 @@ class Menu:
         Args:
             generate: Use case that builds and stores a maze.
             renderer: Service that draws a maze.
-            state: Path visibility and wall colour of the session.
+            state: Path visibility and colours of the session.
         """
         self._generate = generate
         self._renderer = renderer
@@ -38,7 +39,7 @@ class Menu:
         of the input and Ctrl+C all reach main.
 
         Returns:
-            0 when the user picks option 4.
+            0 when the user picks option 5.
         """
         maze = self._generate.execute()
         while True:
@@ -50,6 +51,8 @@ class Menu:
                 self._state.toggle_path()
             elif choice == "3":
                 self._state.next_colour()
+            elif choice == "4":
+                self._state.next_pattern_colour()
             else:
                 return 0
 
@@ -60,7 +63,7 @@ class Menu:
         the maze.
 
         Returns:
-            "1", "2", "3" or "4".
+            "1", "2", "3", "4" or "5".
         """
         while True:
             choice = input(PROMPT).strip()
@@ -69,17 +72,20 @@ class Menu:
             print("Invalid choice")
 
     def _show(self, maze: GeneratedMaze) -> None:
-        """Print the "42" warning, a blank line, the drawing and the menu.
+        """Clear the terminal and print the "42" warning, drawing and menu.
 
         With piped input nobody echoes the Enter; the blank line ends the
-        previous prompt line before the drawing starts.
+        previous prompt line before the clearing. The warning comes after
+        the clearing, so it stays on screen; the flush keeps stdout ahead
+        of it.
 
         Args:
             maze: Maze to draw.
         """
+        print()
+        print(Ansi.CLEAR, end="", flush=True)
         if not maze.pattern:
             print(PATTERN_MISSING, file=sys.stderr)
-        print()
         for line in self._renderer.render(maze, self._state):
             print(line)
         for line in MENU:

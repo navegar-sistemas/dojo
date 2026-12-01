@@ -6,7 +6,7 @@ title: O arquivo de saída
 # O arquivo de saída
 
 Além de desenhar o labirinto na tela, o programa precisa **gravá-lo num arquivo de texto**, no
-formato que o enunciado define. É esse arquivo que outro programa (ou um avaliador) lê para
+formato que o enunciado define. É esse arquivo que outro programa (ou uma pessoa) lê para
 conferir se o labirinto está certo. O nome do arquivo vem da opção `OUTPUT_FILE` do arquivo de
 configuração.
 

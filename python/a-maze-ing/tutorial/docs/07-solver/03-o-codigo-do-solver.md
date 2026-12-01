@@ -7,8 +7,8 @@ title: O código do Solver
 
 Quando a busca da [página anterior](./04-a-busca-do-solver.md) termina, o dicionário
 `parents` tem o pai de cada célula descoberta, mas o `Solver` ainda precisa devolver o
-caminho em letras, e decidir o que fazer se a saída nunca foi descoberta. Esta página escreve
-esses dois trechos e mostra o arquivo `mazegen/services/solver.py` inteiro.
+caminho em letras, e decidir o que fazer se a saída nunca foi descoberta. Com esses dois
+trechos, o arquivo `mazegen/services/solver.py` fica completo.
 
 ## A saída inalcançável
 

@@ -32,7 +32,7 @@ Funcionalidade: Makefile
   Cenário: make run executa o script principal com o config padrão
     Dado o repositório no estado "instalado"
     E o caminho "maze.txt" preparado como "inexistente"
-    Quando eu executo "make run" com a entrada "4"
+    Quando eu executo "make run" com a entrada "5"
     Então o código de saída é 0
     E a saída de "make -n run" contém "a_maze_ing.py config.txt"
 

@@ -8,8 +8,8 @@ title: Linha a linha
 Com as linhas do arquivo lidas ([página 7](./05-abrindo-o-arquivo.md)), falta separar
 cada uma em chave e valor e montar o dicionário que o `MazeConfig.create` espera, como
 `{"WIDTH": "20", "ENTRY": "0,0", ...}`. O arquivo é escrito por pessoas, e pessoas põem espaços,
-misturam maiúsculas e minúsculas, deixam linhas em branco. Esta página mostra como a leitura
-aceita o que é inofensivo e recusa o que é ambíguo.
+misturam maiúsculas e minúsculas, deixam linhas em branco. A leitura aceita o que é inofensivo e
+recusa o que é ambíguo.
 
 ## As regras de leitura
 

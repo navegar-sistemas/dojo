@@ -18,6 +18,6 @@ reais. Cada script recebe a raiz de uma implementação pronta do A-Maze-ing, de
 
 ```sh
 for script in scripts/imagens_*.py; do
-  ../project-validate/.venv/bin/python -B "$script" ../project-validate
+  ../project/.venv/bin/python -B "$script" ../project
 done
 ```

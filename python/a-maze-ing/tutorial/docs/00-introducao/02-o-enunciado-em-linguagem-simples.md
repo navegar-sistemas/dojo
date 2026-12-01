@@ -5,8 +5,8 @@ title: O enunciado em linguagem simples
 
 # O enunciado em linguagem simples
 
-Esta página resume o que o enunciado do projeto (o *subject*) exige. Cada item diz a regra, o
-que ela quer dizer na prática e onde o tutorial a constrói.
+O enunciado do projeto (o *subject*) pede, em resumo, as dez coisas abaixo; só a última é
+opcional. Cada item diz a regra, o que ela quer dizer na prática e onde o tutorial a constrói.
 
 ## 1. Como o programa é chamado
 
@@ -87,7 +87,8 @@ A opção `PERFECT` escolhe o tipo:
     pastilhas especiais do jogo) ficam nos cantos, e o jogador começa no centro;
   - há pelo menos **duas rotas independentes** (dois ciclos), para quem foge sempre ter outra
     saída;
-  - **becos sem saída** (células com uma só abertura) são raros: no máximo um ou dois.
+  - **becos sem saída** (células com uma só abertura) são raros: um ou dois são tolerados, e
+    nenhum é o ideal. Este projeto não deixa nenhum (item 10).
 
 O enunciado chama o modo Pac-Man de **"o padrão"** (*default*, em inglês). No arquivo de opções
 isso não dispensa a chave: `PERFECT` continua obrigatória, e o `config.txt` do projeto traz
@@ -121,9 +122,10 @@ usuário precisa poder:
 
 - gerar outro labirinto;
 - mostrar ou esconder o caminho mais curto;
-- trocar a cor das paredes.
+- trocar a cor das paredes;
+- opcionalmente, escolher cores para o "42".
 
-Este projeto desenha no terminal. Explicado na
+Este projeto desenha no terminal e oferece as quatro, inclusive a opcional. Explicado na
 [parte 1](../01-o-problema/07-o-desenho-e-o-menu.md).
 
 ## 7. O gerador reutilizável
@@ -155,7 +157,7 @@ Construído na [parte 3](../03-ambiente/01-o-ambiente-virtual.md).
 - `README.md`: a apresentação do projeto, com seções obrigatórias (descrição, instruções,
   formato do arquivo de opções, algoritmo escolhido e o porquê, o que é reutilizável, como a
   equipe trabalhou, como a IA foi usada). Construído na
-  [parte 15](../15-fechamento/01-o-que-o-readme-precisa-ter.md).
+  [parte 16](../16-fechamento/01-o-que-o-readme-precisa-ter.md).
 - `LICENSE.md`: a licença que permite a outros projetos reutilizarem o gerador. Construído na
   [parte 9](../09-gerador/06-a-licenca.md).
 - `.gitignore`: a lista de arquivos gerados que não entram no repositório. Construído na
@@ -163,5 +165,12 @@ Construído na [parte 3](../03-ambiente/01-o-ambiente-virtual.md).
 
 ## 10. Bônus
 
-Itens opcionais que valem nota extra. O deste projeto é o tabuleiro de Pac-Man **sem nenhum**
-beco sem saída. Explicado na [parte 16](../16-bonus/01-o-tabuleiro-sem-becos.md).
+Itens opcionais, além do obrigatório, que só contam com a parte obrigatória toda funcionando. O
+enunciado dá exemplos, e este projeto tem quatro:
+
+- o tabuleiro de Pac-Man **sem nenhum** beco sem saída;
+- três algoritmos diferentes para cavar o labirinto;
+- a animação da geração no terminal;
+- as cores do "42", a interação opcional do item 6.
+
+Explicados na [parte 15](../15-bonus/01-os-bonus.md).

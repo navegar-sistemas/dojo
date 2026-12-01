@@ -8,8 +8,7 @@ title: Abrindo o arquivo de configuração
 O programa recebe na linha de comando o caminho do arquivo de configuração (o `config.txt` de
 `python3 a_maze_ing.py config.txt`) e precisa ler as linhas dele. O arquivo pode ter sido salvo
 por qualquer editor, no Linux, no macOS ou no Windows, e cada um grava o texto de um jeito um
-pouco diferente. Esta página abre o arquivo e lê as linhas de modo que todos esses jeitos
-funcionem.
+pouco diferente. A leitura precisa funcionar com todos esses jeitos.
 
 ## O `FileConfigRepository`
 

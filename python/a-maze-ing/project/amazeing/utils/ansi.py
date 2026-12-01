@@ -8,6 +8,8 @@ class Ansi:
 
     Attributes:
         RESET: Sequence that restores the terminal colours.
+        CLEAR: Sequence that moves the cursor home, clears the screen and
+            erases the scrollback, the same one the clear command sends.
         WHITE: Background of the whole drawing.
         CHARCOAL: Wall colour, the first of the rotation.
         ORANGE: Wall colour.
@@ -16,10 +18,16 @@ class Ansi:
         MAGENTA: Background of the entry.
         RED: Background of the exit.
         CYAN: Lines of the shortest path.
-        GREY: Background of the "42".
+        GREY: Background of the "42", the first of its rotation.
+        AMBER: Background of the "42".
+        PURPLE: Background of the "42".
+        TEAL: Background of the "42", the last of its rotation.
     """
 
     RESET = "\x1b[0m"
+    # Some terminals, the one of VS Code included, keep the screen in the
+    # scrollback on 2J; 3J erases it, so only one maze is ever left.
+    CLEAR = "\x1b[H\x1b[2J\x1b[3J"
     WHITE: Rgb = (255, 255, 255)
     CHARCOAL: Rgb = (31, 41, 55)
     ORANGE: Rgb = (194, 65, 12)
@@ -29,6 +37,9 @@ class Ansi:
     RED: Rgb = (239, 68, 68)
     CYAN: Rgb = (34, 211, 238)
     GREY: Rgb = (156, 163, 175)
+    AMBER: Rgb = (217, 119, 6)
+    PURPLE: Rgb = (126, 34, 206)
+    TEAL: Rgb = (13, 148, 136)
 
     @staticmethod
     def colours(text: Rgb, background: Rgb) -> str:

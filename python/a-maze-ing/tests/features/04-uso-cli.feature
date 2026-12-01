@@ -22,7 +22,7 @@ Funcionalidade: Uso pela linha de comando
   @obrigatorio @automatizado @decisao-I03 @decisao-I20 @pdf-p08-L09-L10 @md-L146-L150
   Cenário: O programa roda com o comando exato do subject
     Dado o arquivo "config.txt" na raiz do repositório
-    Quando eu executo "python3 a_maze_ing.py config.txt" com a entrada "4"
+    Quando eu executo "python3 a_maze_ing.py config.txt" com a entrada "5"
     Então o código de saída é 0
     E a saída não contém "Traceback"
 
@@ -56,7 +56,7 @@ Funcionalidade: Uso pela linha de comando
   @opcional @automatizado @pdf-p08-L13 @md-L153
   Esquema do Cenário: O arquivo de configuração pode ter qualquer nome
     Dado o config do repositório salvo em "<nome>"
-    Quando eu executo "python3 a_maze_ing.py <nome>" com a entrada "4"
+    Quando eu executo "python3 a_maze_ing.py <nome>" com a entrada "5"
     Então o código de saída é 0
 
     Exemplos:

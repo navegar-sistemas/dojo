@@ -6,14 +6,15 @@ title: Enviar e conferir
 # Enviar e conferir
 
 Com os arquivos certos na raiz ([página anterior](./07-o-que-entregar.md)), falta registrar a
-versão final no Git, enviá-la ao servidor de entrega e conferir que o que foi enviado funciona
+versão final no Git, enviá-la ao repositório remoto e conferir que o que foi enviado funciona
 sozinho. Antes disso, nenhum arquivo de experiência pode ter sobrado na pasta.
 
 ## Limpar os arquivos de experiência
 
 Os blocos Experimente do tutorial criam arquivos e pastas na raiz do projeto
 (`solto_config.txt`, `pasta_saida/`, `trancado/`, `pequeno.txt`, `troca_porta.py`,
-`sem_barreira.py` e outros) e os apagam no fim do próprio bloco. Um bloco interrompido no meio,
+`sem_barreira.py`, as cópias `bonus_*.txt` do `config.txt` da parte 15 e outros) e os apagam
+no fim do próprio bloco. Um bloco interrompido no meio,
 porém, pode deixar algum para trás.
 
 `git status --porcelain` lista, uma por linha, as mudanças que o Git ainda não registrou num
@@ -50,7 +51,7 @@ git push
   modificados e apagados, menos os ignorados pelo `.gitignore`. Por isso a limpeza vem antes.
 - `git commit -m "..."` cria o commit com essas mudanças; o texto depois do `-m` é a descrição
   dele, que aparece no histórico. Escreva o que mudou, com as suas palavras.
-- `git push` envia os commits novos ao servidor de onde o repositório foi clonado, o de entrega
+- `git push` envia os commits novos ao repositório remoto de onde o seu foi clonado
   ([parte 3](../03-ambiente/01-o-ambiente-virtual.md)). Num repositório criado com `git init`,
   o primeiro envio precisa do endereço: `git remote add origin <url-do-repositório>` e depois
   `git push -u origin HEAD`.
@@ -61,8 +62,8 @@ nem arquivo esquecido.
 
 ## Rodar a entrega num clone novo
 
-O último passo é fazer o que o avaliador vai fazer, numa pasta nova, fora da pasta do projeto
-(por exemplo, na pasta acima dela). `git clone` baixa uma cópia nova do repositório, só com o
+O último passo é fazer o que qualquer pessoa que receba o projeto vai fazer, numa pasta nova,
+fora da pasta do projeto (por exemplo, na pasta acima dela). `git clone` baixa uma cópia nova do repositório, só com o
 que está nele; o endereço é o mesmo do clone da [parte 3](../03-ambiente/01-o-ambiente-virtual.md):
 
 ```bash
@@ -70,15 +71,15 @@ git clone <url-do-repositório> entrega
 cd entrega
 make install
 make lint
-printf '4\n' | make run
+printf '5\n' | make run
 ```
 
 - `make install` cria o `.venv` do zero e instala as ferramentas.
 - `make lint` roda o flake8 (estilo) e o mypy (tipos) e precisa terminar sem nenhuma linha do
   flake8 e com `Success: no issues found` do mypy.
-- `printf '4\n' | make run` desenha o labirinto e responde `4` ao menu, que sai com código 0.
+- `printf '5\n' | make run` desenha o labirinto e responde `5` ao menu, que sai com código 0.
 
 Se algum desses passos depende de algo que só existe na sua máquina (um arquivo que o
 `.gitignore` deixou de fora, uma ferramenta instalada fora do `.venv`), é no clone novo que isso
-aparece. Não apague a pasta `entrega` ainda: a [próxima página](./08-o-roteiro-da-avaliacao.md)
-usa esse mesmo clone para reconstruir o pacote como na avaliação.
+aparece. Não apague a pasta `entrega` ainda: [O roteiro da reconstrução](./08-o-roteiro-da-avaliacao.md)
+usa esse mesmo clone para reconstruir o pacote num ambiente separado.

@@ -89,11 +89,11 @@ continuariam lá, mas a entrada, a saída e o "42" sumiriam, e o caminho se conf
 paredes. Num arquivo redirecionado, as sequências de cor vão junto, e o comando `cat`, que mostra
 o conteúdo de um arquivo, reproduz o mesmo desenho colorido. O comando abaixo grava o desenho
 num arquivo, mostra o arquivo e o apaga. Ele só funciona com o programa pronto e roda na
-[parte 14](../14-menu-e-main/09-o-programa-rodando.md). O `printf '4\n' |`
-responde `4`, "sair", ao menu ([parte 14](../14-menu-e-main/01-o-laco-do-menu.md)).
+[parte 14](../14-menu-e-main/09-o-programa-rodando.md). O `printf '5\n' |`
+responde `5`, "sair", ao menu ([parte 14](../14-menu-e-main/01-o-laco-do-menu.md)).
 
 ```bash
-printf '4\n' | .venv/bin/python a_maze_ing.py config.txt > desenho_terminal.txt
+printf '5\n' | .venv/bin/python a_maze_ing.py config.txt > desenho_terminal.txt
 cat desenho_terminal.txt
 rm desenho_terminal.txt
 ```
@@ -105,8 +105,9 @@ mostra, com o caminho escondido e com o caminho visível:
 
 ![Desenho do labirinto 9 por 7 com o caminho oculto e com o caminho visível](/img/tela/desenho-9x7.svg)
 
-Paredes em grafite sobre o fundo branco, o "42" em cinza, a entrada em magenta, a saída em
-vermelho e, à direita, o caminho em ciano. A moldura escura é o terminal em volta do desenho.
+Paredes em grafite sobre o fundo branco e o "42" em cinza, as cores com que o programa começa; a
+entrada em magenta, a saída em vermelho e, à direita, o caminho em ciano. A moldura escura é o
+terminal em volta do desenho.
 
 ## O arquivo completo
 
@@ -138,7 +139,7 @@ class RenderService:
 
         Args:
             maze: Maze to draw.
-            state: Path visibility and wall colour.
+            state: Path visibility, wall colour and "42" colour.
 
         Returns:
             One string per line, each ending with the reset.
@@ -151,7 +152,7 @@ class RenderService:
         texts = [[state.wall_colour] * columns for _ in range(lines)]
         backs = [[Ansi.WHITE] * columns for _ in range(lines)]
         self._draw_walls(maze.grid, chars)
-        self._fill_pattern(maze.pattern, backs)
+        self._fill_pattern(maze.pattern, backs, state.pattern_colour)
         for (x, y), colour in ((maze.entry, Ansi.MAGENTA),
                                (maze.exit, Ansi.RED)):
             for column in range(STEP * x + 1, STEP * x + STEP):
@@ -200,22 +201,23 @@ class RenderService:
                 chars[line][column] = Box.glyph(arms)
 
     def _fill_pattern(self, pattern: frozenset[tuple[int, int]],
-                      backs: list[list[Rgb]]) -> None:
-        """Paint the "42" grey, walls between its cells included.
+                      backs: list[list[Rgb]], colour: Rgb) -> None:
+        """Paint the "42", walls between its cells included.
 
         Args:
             pattern: Cells of the "42".
             backs: Background colours of the drawing, changed in place.
+            colour: Background colour of the "42".
         """
         for x, y in pattern:
             left = STEP * x
             for column in range(left + 1, left + STEP):
-                backs[2 * y + 1][column] = Ansi.GREY
+                backs[2 * y + 1][column] = colour
             if (x + 1, y) in pattern:
-                backs[2 * y + 1][left + STEP] = Ansi.GREY
+                backs[2 * y + 1][left + STEP] = colour
             if (x, y + 1) in pattern:
                 for column in range(left + 1, left + STEP):
-                    backs[2 * y + 2][column] = Ansi.GREY
+                    backs[2 * y + 2][column] = colour
 
     def _draw_path(self, path: list[tuple[int, int]],
                    chars: list[list[str]], texts: list[list[Rgb]]) -> None:
