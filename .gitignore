@@ -25,3 +25,6 @@ python/a-maze-ing/project-validate
 python/a-maze-ing/spec
 .mypy_cache
 .venv
+poetry.lock
+lab_env
+__pycache__
