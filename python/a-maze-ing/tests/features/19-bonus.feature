@@ -139,6 +139,8 @@ Funcionalidade: Bônus
     Quando eu gero o labirinto
     Então o código de saída é 0
     E a renderização confirma "quadros da geração antes do labirinto final"
+    E a animação mostra pelo menos 40 quadros
+    E os quadros da animação têm uma pausa de pelo menos 20 ms
 
     Exemplos:
       | perfeito |

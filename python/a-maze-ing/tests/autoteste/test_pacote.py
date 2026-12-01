@@ -14,6 +14,7 @@ from step_defs.pacote import (
     arquivo_contem,
     metadado_do_pacote,
     pacote_confirma,
+    readme_igual_a_docstring,
     secao_do_readme_contem,
     virtualenv_novo,
 )
@@ -674,3 +675,64 @@ def test_ambiente_do_virtualenv(cenario: Estado, tmp_path: Path) -> None:
     )
     with pytest.raises(pytest.fail.Exception, match="já é um virtualenv"):
         ambiente_do_virtualenv(cenario, "v", ".")
+
+
+DOCSTRING = (
+    '"""Generate mazes.\n\nMazeGenerator(width, height).\n\nExample:\n'
+    '    gen = MazeGenerator(2, 3)\n    print(gen.solution)\n"""\n'
+)
+README_COM_DOC = (
+    "# A\n\nGenerate mazes.\n\nMazeGenerator(width, height).\n\n"
+    "Example:\n\n```python\ngen = MazeGenerator(2, 3)\n"
+    "print(gen.solution)\n```\n"
+)
+
+
+def com_pacote(cenario: Estado, readme: str) -> Estado:
+    """Grava um README e um mazegen/__init__.py com DOCSTRING.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+        readme: Texto do README.md.
+
+    Returns:
+        O cenário.
+    """
+    (cenario.cwd / "mazegen").mkdir()
+    (cenario.cwd / "mazegen" / "__init__.py").write_text(
+        DOCSTRING, encoding="utf-8"
+    )
+    (cenario.cwd / "README.md").write_text(readme, encoding="utf-8")
+    return cenario
+
+
+def test_readme_igual_a_docstring(cenario: Estado) -> None:
+    """Texto e exemplo da docstring no README passam.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+    """
+    readme_igual_a_docstring(com_pacote(cenario, README_COM_DOC))
+
+
+@pytest.mark.parametrize(
+    ("readme", "mensagem"),
+    [
+        ("# A\n\nSee mazegen.\n", "até Example:"),
+        (README_COM_DOC.replace("```python\n", "```\n"), "bloco"),
+        (README_COM_DOC.replace("(2, 3)", "(4, 5)"), "bloco"),
+    ],
+    ids=["sem a documentação", "exemplo sem python", "exemplo diferente"],
+)
+def test_readme_sem_a_docstring(
+    cenario: Estado, readme: str, mensagem: str
+) -> None:
+    """README sem o texto ou sem o exemplo da docstring falha.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+        readme: Texto do README.md.
+        mensagem: Trecho esperado na falha.
+    """
+    with pytest.raises(pytest.fail.Exception, match=mensagem):
+        readme_igual_a_docstring(com_pacote(cenario, readme))

@@ -24,9 +24,12 @@ def ler_chaves(arquivo: Path) -> dict[str, str]:
         arquivo: Arquivo de configuração.
 
     Returns:
-        Chave em maiúsculas para valor; vazio se o arquivo não pode ser
-        lido como UTF-8.
+        Chave em maiúsculas para valor; vazio se o arquivo não é um arquivo
+        regular ou não pode ser lido como UTF-8.
     """
+    # Um dispositivo como /dev/zero nunca termina de ser lido (D04).
+    if not arquivo.is_file():
+        return {}
     try:
         with arquivo.open(encoding="utf-8-sig") as entrada:
             linhas = entrada.read().splitlines()
@@ -72,7 +75,10 @@ def arquivo_de_saida(comando: str, cwd: Path) -> Path | None:
     for indice, parte in enumerate(partes[:-1]):
         if Path(parte).name == "a_maze_ing.py":
             saida = ler_chaves(cwd / partes[indice + 1]).get("OUTPUT_FILE")
-            return cwd / saida if saida else None
+            # Um caminho com caractere nulo não existe e quebra o os.stat.
+            if not saida or "\x00" in saida:
+                return None
+            return cwd / saida
     return None
 
 

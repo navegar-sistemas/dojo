@@ -97,7 +97,7 @@ Funcionalidade: Uso pela linha de comando
   @obrigatorio @derivado @automatizado @decisao-D01 @decisao-D04 @pdf-p08-L14 @md-L155
   Cenário: Um dispositivo no lugar do arquivo de configuração é recusado sem ser lido
     Quando eu executo "python3 a_maze_ing.py /dev/zero"
-    Então a mensagem de erro cita "/dev/zero" e "not a regular file"
+    Então a mensagem de erro cita "not a regular file" e "/dev/zero"
     E o código de saída é 1
     E a saída não contém "Traceback"
 
@@ -107,7 +107,7 @@ Funcionalidade: Uso pela linha de comando
   Cenário: Saída padrão fechada no meio da execução vira mensagem clara
     Dado o config base salvo em "cfg.txt"
     Quando eu executo "yes 1 | head -n 8 | python3 a_maze_ing.py cfg.txt | head -n 1"
-    Então a mensagem de erro cita "standard output was closed"
+    Então a saída de erro contém "Error: standard output was closed"
     E a saída não contém "Traceback"
     E a saída não contém "Exception ignored"
 

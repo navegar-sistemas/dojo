@@ -53,6 +53,8 @@ from step_defs.renderizacao import (
     nova_com_a_tela_limpa,
     paredes_do_arquivo,
     padrao_em_rodizio,
+    pausa_entre_quadros,
+    pelo_menos_quadros,
     paredes_em_rodizio,
     pontas_do_rodape,
     quadros_da_geracao,
@@ -894,3 +896,43 @@ def test_nenhum_quadro(cenario: Estado) -> None:
     texto = LIMPA_TELA + desenhar(fechada) + "\n" + saida(grade())
     with pytest.raises(pytest.fail.Exception, match="quadros de animação"):
         nenhum_quadro(com_saida(cenario, texto))
+
+
+def com_quadros(cenario: Estado, n: int, duracao: float) -> Estado:
+    """Saída com n quadros em construção e o final com o menu.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+        n: Número de quadros.
+        duracao: Duração registrada da execução, em segundos.
+
+    Returns:
+        O cenário.
+    """
+    fechada = com_simbolo(grade(caminho=False), SUL_DE_1_0, "━")
+    quadro = LIMPA_TELA + desenhar(fechada) + "\n"
+    com_saida(cenario, quadro * n + tela_com_menu(grade(caminho=False)))
+    cenario.resultados[-1].duracao = duracao
+    return cenario
+
+
+def test_pelo_menos_quadros(cenario: Estado) -> None:
+    """Três quadros passam com mínimo 3 e falham com mínimo 4.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+    """
+    pelo_menos_quadros(com_quadros(cenario, 3, 1.0), 3)
+    with pytest.raises(pytest.fail.Exception, match="3 quadros"):
+        pelo_menos_quadros(cenario, 4)
+
+
+def test_pausa_entre_quadros(cenario: Estado) -> None:
+    """Dez quadros de 20 ms pedem 0,18 s; 0,05 s falha.
+
+    Args:
+        cenario: Estado numa pasta temporária.
+    """
+    pausa_entre_quadros(com_quadros(cenario, 10, 0.2), 20)
+    with pytest.raises(pytest.fail.Exception, match="10 quadros em 0.05"):
+        pausa_entre_quadros(com_quadros(cenario, 10, 0.05), 20)

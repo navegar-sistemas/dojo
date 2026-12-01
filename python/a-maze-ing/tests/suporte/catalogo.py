@@ -185,17 +185,8 @@ def _uso_cli() -> list[Caso]:
             "sem ser lido",
             (),
             "python3 a_maze_ing.py /dev/zero",
-            ("/dev/zero", "not a regular file"),
+            ("not a regular file", "/dev/zero"),
             config=None,
-        ),
-        Caso(
-            "04",
-            "Saída padrão fechada no meio da execução vira mensagem clara",
-            (),
-            # Nove desenhos passam do buffer do pipe: o head sai antes do
-            # fim e o programa escreve num stdout fechado.
-            f"yes 1 | head -n 8 | {COMANDO} | head -n 1",
-            ("standard output was closed",),
         ),
     ]
     return casos

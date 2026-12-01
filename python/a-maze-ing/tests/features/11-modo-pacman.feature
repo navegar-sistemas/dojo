@@ -86,16 +86,22 @@ Funcionalidade: Modo Pac-Man (PERFECT=False, o padrão)
   # regua-md: "(o script também imprime a contagem de ciclos e de becos sem saída contra seus limiares)"
   @obrigatorio @automatizado @decisao-D10 @decisao-I06 @pdf-p09-L28-L29 @md-L193 @regua-p3
   Esquema do Cenário: Há pelo menos duas rotas independentes
-    Dado o config com "SEED=<seed>"
+    Dado o config com "WIDTH=<largura>", "HEIGHT=<altura>", "EXIT=<saida>" e "SEED=<seed>"
     Quando eu gero o labirinto e o analiso com o maze_analyzer
     Então o número na linha "Independent loops" do maze_analyzer é pelo menos 2
     E o validador da suíte confirma "pelo menos 2 rotas independentes"
 
     Exemplos:
-      | seed |
-      | 11   |
-      | 12   |
-      | 13   |
+      | largura | altura | saida | seed |
+      | 20      | 15     | 19,14 | 11   |
+      | 20      | 15     | 19,14 | 12   |
+      | 20      | 15     | 19,14 | 13   |
+      | 3       | 2      | 2,1   | 1    |
+      | 3       | 2      | 2,1   | 2    |
+      | 3       | 2      | 2,1   | 3    |
+      | 2       | 3      | 1,2   | 1    |
+      | 2       | 3      | 1,2   | 2    |
+      | 3       | 3      | 2,2   | 1    |
 
   # pdf: "(a perfect maze, or a perfect maze with merely one"
   # pdf: "wall removed (a single loop), is therefore not acceptable in this mode)"

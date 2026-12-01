@@ -218,4 +218,10 @@ Funcionalidade: Módulo reutilizável e pacote mazegen
     - Então ele explica como instanciar e usar o gerador, com exemplo
     - E ele explica como passar tamanho e seed
     - E ele explica como acessar a estrutura e uma solução
-    - E o texto é o mesmo da docstring de "mazegen/__init__.py"
+
+  # pdf: "The main README.md file (not part of the reusable module) must also contain this short"
+  # pdf: "documentation."
+  # md:  "O arquivo `README.md` principal (que não faz parte do módulo reutilizável) também deve conter essa documentação curta."
+  @obrigatorio @automatizado @decisao-I11 @decisao-I22 @pdf-p16-L03-L04 @md-L304
+  Cenário: A documentação do módulo no README é o texto da docstring
+    Então o README confirma "documentação do módulo igual à docstring do pacote"

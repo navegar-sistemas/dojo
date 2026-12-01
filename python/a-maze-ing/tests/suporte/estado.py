@@ -7,6 +7,7 @@ import shutil
 import signal
 import stat
 import subprocess
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -76,6 +77,7 @@ class Execucao:
     arquivo_saida: Path | None = None
     conteudo_saida: str | None = None
     labirinto: Labirinto | None = None
+    duracao: float = field(default=0.0, compare=False)
 
     def fluxo(self, nome: str) -> str:
         """Devolve o texto do fluxo pedido pelo passo.
@@ -348,6 +350,7 @@ class Estado:
         if saida is not None and not self.reservado(saida):
             self.proteger(saida)
         ambiente = self.ambiente()
+        inicio = time.monotonic()
         # Sessão própria: no tempo limite o grupo inteiro morre, inclusive o
         # programa que o shell ou o make iniciou.
         with subprocess.Popen(
@@ -390,6 +393,7 @@ class Estado:
             estourou,
             saida,
             self.ler_saida_de(saida),
+            duracao=time.monotonic() - inicio,
         )
         self.registrar_labirinto(execucao)
         self.resultados.append(execucao)

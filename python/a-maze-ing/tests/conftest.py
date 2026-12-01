@@ -1,5 +1,6 @@
 """Ligação da suíte com o pytest: passos, tags, python3 e estado."""
 
+import signal
 from collections.abc import Callable, Iterator
 
 import pytest
@@ -22,6 +23,13 @@ pytest_plugins = [
 ]
 
 REFERENCIAS = ("pdf-", "md-", "regua-", "decisao-")
+
+# Num job em segundo plano (``&``, ``nohup``, alguns CI) o SIGINT chega
+# ignorado e os programas que a suíte inicia também o ignorariam, e os
+# cenários de Ctrl+C falhariam culpando o programa. Com um tratador aqui,
+# cada filho nasce com o SIGINT padrão.
+if signal.getsignal(signal.SIGINT) is signal.SIG_IGN:
+    signal.signal(signal.SIGINT, signal.default_int_handler)
 
 
 def pytest_bdd_apply_tag(tag: str, function: Callable[..., object]) -> object:

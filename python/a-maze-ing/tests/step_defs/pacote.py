@@ -5,6 +5,7 @@ import csv
 import io
 import re
 import shlex
+import textwrap
 from collections.abc import Callable
 from email.parser import Parser
 from pathlib import Path
@@ -199,6 +200,40 @@ def arquivo_contem(
         textos: Textos procurados.
     """
     conferir_textos(ler_texto(estado, arquivo), verbo, textos, f'"{arquivo}"')
+
+
+@then(
+    'o README confirma "documentação do módulo igual à docstring do '
+    'pacote"'
+)
+def readme_igual_a_docstring(estado: Estado) -> None:
+    """O README repete a docstring do pacote: o texto e o exemplo (I22).
+
+    O texto até ``Example:`` aparece igual no README; o exemplo, recuado na
+    docstring, aparece sem o recuo num bloco ```python.
+
+    Args:
+        estado: Estado do cenário.
+    """
+    readme = ler_texto(estado, "README.md")
+    docstring = ast.get_docstring(
+        ast.parse(ler_texto(estado, "mazegen/__init__.py"))
+    )
+    if not docstring:
+        pytest.fail("mazegen/__init__.py não tem docstring")
+    texto, separador, exemplo = docstring.partition("Example:")
+    if not separador:
+        pytest.fail("a docstring de mazegen/__init__.py não tem Example:")
+    if texto.strip() not in readme:
+        pytest.fail(
+            "o README não traz o texto da docstring de mazegen/__init__.py "
+            "até Example:"
+        )
+    codigo = textwrap.dedent(exemplo).strip("\n")
+    if f"```python\n{codigo}\n```" not in readme:
+        pytest.fail(
+            "o README não traz o exemplo da docstring num bloco ```python"
+        )
 
 
 @then(

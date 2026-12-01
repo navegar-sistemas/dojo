@@ -393,6 +393,45 @@ def cada_uma_limpa_a_tela(estado: Estado) -> None:
         pytest.fail(f"as renderizações {sujas} não começam limpando a tela")
 
 
+@then(parsers.parse("a animação mostra pelo menos {n:d} quadros"))
+def pelo_menos_quadros(estado: Estado, n: int) -> None:
+    """Conta as renderizações sem o menu depois: os quadros da geração.
+
+    Args:
+        estado: Estado do cenário.
+        n: Mínimo de quadros.
+    """
+    quadros = sum(
+        1 for bloco in desenhos(estado) if not seguida_do_menu(bloco)
+    )
+    if quadros < n:
+        pytest.fail(f"a animação mostrou {quadros} quadros; esperados {n}+")
+
+
+@then(
+    parsers.parse(
+        "os quadros da animação têm uma pausa de pelo menos {n:d} ms"
+    )
+)
+def pausa_entre_quadros(estado: Estado, n: int) -> None:
+    """A execução dura pelo menos quadros × pausa, com 10% de folga.
+
+    Args:
+        estado: Estado do cenário.
+        n: Pausa mínima entre dois quadros, em milissegundos.
+    """
+    quadros = sum(
+        1 for bloco in desenhos(estado) if not seguida_do_menu(bloco)
+    )
+    minimo = 0.9 * quadros * n / 1000
+    duracao = estado.resultado.duracao
+    if duracao < minimo:
+        pytest.fail(
+            f"{quadros} quadros em {duracao:.2f} s; com {n} ms de pausa "
+            f"seriam pelo menos {minimo:.2f} s"
+        )
+
+
 @then('a renderização confirma "nenhum quadro de animação"')
 def nenhum_quadro(estado: Estado) -> None:
     """Toda renderização é seguida do menu: não há quadro da geração.
