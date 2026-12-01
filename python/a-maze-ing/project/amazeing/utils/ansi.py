@@ -9,7 +9,8 @@ class Ansi:
     Attributes:
         RESET: Sequence that restores the terminal colours.
         CLEAR: Sequence that moves the cursor home, clears the screen and
-            erases the scrollback, the same one the clear command sends.
+            erases the scrollback: the three sequences of the clear
+            command, with 3J last.
         WHITE: Background of the whole drawing.
         CHARCOAL: Wall colour, the first of the rotation.
         ORANGE: Wall colour.

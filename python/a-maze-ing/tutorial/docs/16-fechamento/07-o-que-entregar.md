@@ -8,7 +8,7 @@ title: O que entregar
 A entrega é um **repositório Git**: a pasta do projeto com o histórico de versões. O enunciado
 é claro: só conta o que está dentro do repositório, e vale conferir duas vezes o nome de cada
 arquivo. Enviar o repositório e provar, numa cópia nova, que ele funciona sozinho é o assunto de
-[Enviar e conferir](./09-enviar-e-conferir.md).
+[Enviar e conferir](./08-enviar-e-conferir.md).
 
 ## O que entra
 
@@ -32,12 +32,12 @@ A raiz do repositório tem exatamente estes arquivos, com estes nomes:
 O wheel e o sdist ficam **no repositório**, mesmo sendo gerados: o enunciado exige o arquivo do
 pacote na raiz. Ao mesmo tempo, tudo o que é preciso para reconstruí-lo também está lá
 (`pyproject.toml`, `mazegen/`, `README.md`, `LICENSE.md`), porque a lista de critérios manda
-reconstruí-lo ([O roteiro da reconstrução](./08-o-roteiro-da-avaliacao.md)).
+reconstruí-lo ([O roteiro da reconstrução](./09-o-roteiro-da-reconstrucao.md)).
 
 ## O que não entra
 
 O `.gitignore` lista o que é gerado ao rodar ou construir o projeto, e que por isso não vai para
-o repositório ([parte 3](../03-ambiente/05-flake8-e-gitignore.md)):
+o repositório ([parte 3](../03-ambiente/07-flake8-e-gitignore.md)):
 
 ```text
 .venv/
@@ -57,15 +57,16 @@ maze.txt
   já foram copiados para a raiz.
 - `maze.txt` é o arquivo de saída do `config.txt`, regravado a cada execução.
 
-Também não entram programas de teste: o enunciado sugere escrever testes para conferir o projeto,
-mas diz que eles "não são submetidos nem avaliados".
+Também não entram programas de teste. O enunciado manda escrevê-los ("Crie programas de teste para
+verificar a funcionalidade do projeto"), mas diz no mesmo item que eles "não são submetidos nem
+avaliados".
 
 ## Conferir a lista de arquivos
 
 O Git só leva para o repositório remoto os arquivos que ele acompanha. `git add -A` marca para o próximo
 registro de versão todos os arquivos da pasta, menos os que o `.gitignore` ignora; depois disso,
 `git ls-files` lista exatamente os que o Git acompanha. O `git add` e o registro da versão estão
-explicados em [Enviar e conferir](./09-enviar-e-conferir.md).
+explicados em [Enviar e conferir](./08-enviar-e-conferir.md).
 
 ```bash
 git add -A

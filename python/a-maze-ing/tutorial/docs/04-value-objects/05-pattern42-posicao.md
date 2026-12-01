@@ -12,13 +12,13 @@ células é o `Pattern42`, em `mazegen/value_objects/pattern42.py`.
 
 Os trechos abaixo ainda não são o arquivo pronto: faltam os imports do topo, as
 docstrings e a pergunta "esta célula é do 42?", que entram na página
-[Pattern42: consultar o padrão](./06-pattern42-consulta.md). Ela termina com o arquivo completo
+[Pattern42: consultar o padrão](./07-pattern42-consulta.md). Ela termina com o arquivo completo
 de `mazegen/value_objects/pattern42.py`. Dá para criar o arquivo já com estes trechos e
 completá-lo lá, ou esperar e copiar a versão completa.
 
 ## Relembrando o "42"
 
-A [parte 1](../01-o-problema/06-o-padrao-42.md) define o desenho: um bloco de 7 colunas por 5
+A [parte 1](../01-o-problema/08-o-padrao-42.md) define o desenho: um bloco de 7 colunas por 5
 linhas, centralizado na grade, com 18 células "do 42". Essas células ficam fechadas e **fora do
 labirinto**: nenhum corredor passa por elas.
 
@@ -98,9 +98,9 @@ fábrica**, que recebe o tamanho, calcula as células e cria o objeto.
 - O primeiro parâmetro, `cls`, recebe a própria classe `Pattern42` (assim como um método comum
   recebe o objeto em `self`). `cls(...)` cria o objeto, igual a `Pattern42(...)`.
 
-A primeira decisão é se o "42" cabe. Abaixo de 9x7, o resultado é um padrão **vazio**
-(`frozenset()` sem nada dentro). Não é um erro: o labirinto é gerado sem o desenho, e o programa
-só avisa.
+A primeira decisão é se o "42" cabe. Com menos de 9 colunas ou menos de 7 linhas, o resultado é
+um padrão **vazio** (`frozenset()` sem nada dentro). Não é um erro: o labirinto é gerado sem o
+desenho, e o programa só avisa.
 
 ```python
         x0 = (width - PATTERN_WIDTH) // 2
@@ -152,6 +152,6 @@ células.
 
 ## Onde o bloco cai
 
-A [próxima página](./07-pattern42-tamanhos.md) aplica o `for_size` a três tamanhos de grade, um
+A [próxima página](./06-pattern42-tamanhos.md) aplica o `for_size` a três tamanhos de grade, um
 deles pequeno demais para o "42", e mostra por que a margem em volta do bloco vale em todo
 tamanho permitido.

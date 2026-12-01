@@ -169,6 +169,23 @@ Funcionalidade: Bônus
 
   # pdf: "Add animation during maze generation."
   # md:  "Adicionar animação durante a geração do labirinto."
+  @bonus @derivado @automatizado @decisao-I09 @decisao-I19 @pdf-p19-L08 @md-L345
+  Esquema do Cenário: Um on_step que não é chamável é recusado antes de sortear
+    Dado o gerador "MazeGenerator(20, 15, seed=7)"
+    Quando eu tento gerar com on_step "<valor>"
+    Então a chamada a generate levanta "MazeError"
+    E a mensagem da exceção cita "on_step"
+    Quando o gerador gera o labirinto
+    Então o módulo mazegen confirma "mesmos parâmetros geram a mesma grade"
+
+    Exemplos:
+      | valor |
+      | 5     |
+      | 'x'   |
+      | [1]   |
+
+  # pdf: "Add animation during maze generation."
+  # md:  "Adicionar animação durante a geração do labirinto."
   @bonus @derivado @decisao-D01 @automatizado @decisao-I19 @pdf-p19-L08 @md-L345
   Cenário: ANIMATION inválido gera erro
     Dado o config base com "ANIMATION=sim"

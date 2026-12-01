@@ -18,7 +18,6 @@ provavam cada tarefa pronta). Antes de usar, troque ou apague:
 |---|---|
 | primeira linha | `macoelho` pelo seu login (ou logins, separados por vírgula) |
 | `Algorithm`, os números medidos | os seus, se forem outros ([página 3](./03-algoritmo-e-modulo.md)) |
-| `Algorithm`, a frase `The test suite checks 100 seeds per algorithm and runs maze_analyzer.py on them.` | apague, ou diga como **você** conferiu a regra do 3x3 (por exemplo, com os laços do `maze_analyzer.py` da [parte 15](../15-bonus/06-validar-os-bonus.md)) |
 | `Team`: `specification, implementation, tests and documentation` | o que você fez de fato |
 | `Planning`: `thirteen ordered tasks`, `as the test suite grew` e a frase sobre os bônus (`the braiding was rewritten so that no dead end is ever left`) | o seu planejamento real; quem seguiu o tutorial pode descrever a ordem das partes ([página 4](./04-time-bonus-e-recursos.md)) |
 | `What worked well`: `the acceptance commands written next to each task` | o que funcionou para você |
@@ -28,7 +27,7 @@ provavam cada tarefa pronta). Antes de usar, troque ou apague:
 | `AI usage`: as linhas que citam `the specification`, `the task list`, `the acceptance commands` e `the test suite`, e a dos bônus | as tarefas em que você usou IA e as partes afetadas |
 
 O resto (formato do arquivo de configuração, menu, regras do `Makefile`, documentação do módulo,
-os quatro bônus) descreve o programa e só muda se o seu programa for diferente.
+os três bônus) descreve o programa e só muda se o seu programa for diferente.
 
 Em Markdown, um bloco de código começa e termina com uma linha de três crases. Como o README tem
 blocos assim por dentro, o bloco abaixo, que mostra o README inteiro, usa **quatro** crases nas
@@ -57,7 +56,8 @@ output file in hexadecimal and shows it in the terminal.
 - **Display**: the maze is drawn with box-drawing characters and 24-bit
   ANSI colours on a white background, followed by a menu to regenerate it,
   show or hide the shortest path, rotate the wall colours, rotate the
-  colours of the "42" and quit.
+  colours of the "42" and quit. The terminal and its scrollback are
+  cleared before every drawing, so only the current maze is on screen.
 - **Three generation algorithms**: recursive backtracker (default),
   Kruskal and Prim, chosen with the optional `ALGORITHM` key.
 - **Animation**: with `ANIMATION=True` the walls are drawn opening while
@@ -116,7 +116,7 @@ blank lines are skipped. Coordinates are `x,y`, where `x` is the column and
 | `EXIT` | yes | exit cell `x,y`, inside the grid, outside the "42" and different from `ENTRY` |
 | `OUTPUT_FILE` | yes | path of the output file, not empty |
 | `PERFECT` | yes | `True` or `False` |
-| `SEED` | no | integer; the same seed gives the same sequence of mazes |
+| `SEED` | no | integer of up to 18 digits; the same seed gives the same sequence of mazes, and a negative seed the same as its absolute value |
 | `ALGORITHM` | no | `backtracker` (default), `kruskal` or `prim` |
 | `ANIMATION` | no | `True` or `False` (default); `True` animates every generation |
 
@@ -127,16 +127,22 @@ Reading rules:
 - spaces around the key and the value are ignored; the line is split at
   the first `=`;
 - an unknown key is ignored; a repeated key keeps its last value;
-- a `#` after a value is part of the value, which then is invalid;
+- a `#` after a value is part of the value: `WIDTH=20 # columns` is
+  invalid, and `OUTPUT_FILE=maze.txt # out` writes a file named
+  `maze.txt # out`;
 - every missing mandatory key is listed in one error;
 - `SEED` is optional: without it every run draws a different maze;
 - `ALGORITHM` and `ANIMATION` are optional; any other value is an error;
 - `WIDTH` and `HEIGHT` go from 1 to 100; `ENTRY` and `EXIT` must differ and
   stay off the "42"; `PERFECT=False` needs
-  `(WIDTH - 1) x (HEIGHT - 1) >= 2`.
+  `(WIDTH - 1) x (HEIGHT - 1) >= 2`;
+- the configuration file must be a regular file, and `OUTPUT_FILE` must
+  not be the configuration file itself.
 
 Every configuration or runtime error prints one line `Error: <cause>`
-on stderr and exits with code 1. A wrong number of arguments prints the
+on stderr and exits with code 1. `Error: maze too small for the "42"
+pattern` is a warning instead: the program goes on and the "42" is left
+out. A wrong number of arguments prints the
 usage line `Usage: python3 a_maze_ing.py <config_file>` instead, also
 with code 1.
 
@@ -191,8 +197,6 @@ PERFECT=False
   the two cells of the closed wall keep at least 2 passages, so no dead
   end comes back. The extra walls cannot complete a 3x3: a window with 11
   open inner walls already holds 3 loops, and the opening stops at 2.
-  The test suite checks 100 seeds per algorithm and runs
-  `maze_analyzer.py` on them.
 - **Shortest path**: breadth-first search from the entry, neighbours in
   the order N, E, S, W.
 - **The "42"**: two 3x5 glyphs with a free column between them, 7x5 in
@@ -223,7 +227,8 @@ seed=None, algorithm="backtracker") takes:
         e.g. (19, 14); None means the bottom-right cell.
     perfect (bool, default False): True builds a perfect maze, with
         exactly one path between any two cells; False builds a
-        Pac-Man board, with at least two loops and no dead end; e.g. True.
+        Pac-Man board, with at least two loops and no dead end besides
+        the cells walled in by the "42"; e.g. True.
     seed (int | None, default None): seed of the random source, e.g. 42;
         the same seed gives the same sequence of mazes; None gives a
         different one on every run.
@@ -248,13 +253,16 @@ Each call to generate(on_step=None) builds a new maze and fills:
     solution (str): the shortest path from entry to exit, one letter
         N, E, S or W per step.
 
-on_step, when given, is called after every wall change with the grid
-being built, in the same format as grid, to be read during the call
-only; it serves to animate the generation and does not change the maze.
+on_step, None or a callable, is called after every wall change with
+the grid being built, in the same format as grid, to be read and not
+changed, during the call only; it serves to animate the generation and
+the maze comes out the same with or without it. Anything else raises
+MazeError.
 
 pattern (set[tuple[int, int]]) holds the (x, y) cells of the "42" from
-the constructor on. It is empty when the maze is smaller than 9x7 and
-the "42" does not fit; the maze is generated without it.
+the constructor on. It is empty when the maze is narrower than 9 or
+shorter than 7 cells and the "42" does not fit; the maze is generated
+without it.
 
 Example:
 
@@ -294,7 +302,7 @@ print(gen.solution)
 
 ## Bonus
 
-Four bonuses, each checked on the output file or on the screen:
+Three bonuses of the subject:
 
 - **No dead end** (`PERFECT=False`, the default): every Pac-Man board is
   perfectly braided; only the 2 cells walled in by the "42" have a single
@@ -309,13 +317,15 @@ Four bonuses, each checked on the output file or on the screen:
 - **Three algorithms**: `ALGORITHM=backtracker`, `kruskal` or `prim`. With
   the same `SEED`, each one draws a different maze, and each one passes
   the analyzer in both modes (`PERFECT maze` and `Pac-Man-USABLE`).
-- **Animation**: `ANIMATION=True` draws about 60 frames of every generation
-  in the terminal before the final maze. The animation only reads the
-  grid: with the same `SEED`, the output file is byte for byte the same
-  with `ANIMATION=True` and `ANIMATION=False`.
-- **Colours of the "42"**: menu option `4` rotates the background of the
-  "42" through grey, amber, purple and teal; the colour stays when the
-  maze is regenerated.
+- **Animation**: `ANIMATION=True` draws the maze being built every few
+  wall changes (about 60 frames on a 20x15 maze) before the final maze.
+  The animation only reads the grid: with the same `SEED`, the output
+  file is byte for byte the same with `ANIMATION=True` and
+  `ANIMATION=False`.
+
+Menu option `4`, which rotates the background of the "42" through grey,
+amber, purple and teal, is the optional interaction of the visual
+representation chapter (specific colours for the "42"), not a bonus.
 
 ## Resources
 
@@ -352,8 +362,9 @@ Every line of the project was reviewed and can be explained by its author.
 
 ## Conferir antes de entregar
 
-Três pontos que a lista de critérios exige e que um erro de digitação estraga se conferem no
-terminal, na raiz do projeto:
+Três pontos do README que um erro de digitação estraga se conferem no terminal, na raiz do
+projeto: a primeira linha, cujo texto o enunciado fixa; o comando que o enunciado manda executar,
+escrito por extenso; e os títulos das seções, três deles com o nome que o enunciado fixa.
 
 - `head -n 1 README.md` mostra a primeira linha do arquivo;
 - `grep -c 'python3 a_maze_ing.py config.txt' README.md` conta quantas linhas contêm o comando

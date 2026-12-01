@@ -53,7 +53,7 @@ No backtracker, a pilha guarda o caminho desde a entrada até a célula atual:
 ## Passo a passo numa grade 5x4
 
 Os quadros abaixo são passos reais da escavação de uma grade de 5 colunas por 4 linhas, com a
-semente de sorteio 3 (a semente é explicada na [página 5](./04-a-seed.md)). As cores:
+semente de sorteio 3 (a semente é explicada na [página 5](./05-a-seed.md)). As cores:
 
 - **laranja**: a célula atual, no topo da pilha;
 - **azul**: as outras células da pilha;
@@ -65,8 +65,8 @@ semente de sorteio 3 (a semente é explicada na [página 5](./04-a-seed.md)). As
 
 ![Oito quadros do backtracker numa grade 5 por 4, da pilha com uma célula até a pilha vazia](/img/carver/backtracker-passos.svg)
 
-Os quadros mostram só alguns passos: entre o passo 11 e o 20 e entre o 20 e o 38, os passos
-intermediários (12 a 19 e 21 a 37) foram omitidos. O número de uma célula muda quando a pilha
+Os quadros mostram só os passos 0, 1, 9, 10, 11, 20, 38 e 39; os intermediários (2 a 8, 12 a 19
+e 21 a 37) ficam de fora. O número de uma célula muda quando a pilha
 encolhe: no passo 11, a célula `2,3` tem o número 10 porque está na décima posição da pilha, logo
 depois que `0,3` saiu.
 
@@ -113,13 +113,13 @@ por quê. Há outros algoritmos clássicos que constroem árvores geradoras:
 - **Prim**: cresce a árvore a partir de uma célula, sorteando a próxima parede numa lista de
   "fronteira" (as paredes entre a parte já escavada e o resto).
 
-Medidos em grades 20x15, com as sementes de 1 a 100:
+Em grades 20x15, com as sementes de 1 a 100, cada algoritmo deixa estes becos:
 
 | Algoritmo | Estrutura auxiliar | Becos sem saída (fora os 2 becos cercados pelo "42") |
 |---|---|---|
 | backtracker | uma pilha (uma `list`) | 24 a 37 |
 | Kruskal | union-find | 74 a 95 |
-| Prim | lista de fronteira | 77 a 97 |
+| Prim | lista de fronteira | 74 a 98 |
 
 O backtracker anda o máximo que pode antes de recuar, então faz corredores longos e poucos becos.
 Isso pesa no modo Pac-Man, que abre uma parede em **cada** beco

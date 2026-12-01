@@ -9,7 +9,7 @@ O enunciado pede, no modo Pac-Man, pelo menos **duas rotas independentes**, para
 perseguido sempre tenha uma alternativa; e diz com todas as letras que um labirinto perfeito com
 uma única parede removida, que tem um ciclo só, não basta. Na maioria das grades o passo (a) já
 deixa ciclos de sobra, mas não em todas. O segundo passo do `Braider` garante o mínimo: derruba
-paredes sorteadas até o labirinto ter 2 ciclos. Antes do código, é preciso saber contar ciclos.
+paredes sorteadas até o labirinto ter 2 ciclos, e para isso precisa contar ciclos.
 
 ## Ciclos independentes
 
@@ -35,7 +35,7 @@ regra do enunciado conta.
 ## A conta: passagens − células + 1
 
 O `Maze` conta os ciclos independentes no método `loop_count()`
-([parte 5](../05-maze/06-contar-ciclos.md)), com uma conta simples:
+([parte 5](../05-maze/07-contar-ciclos.md)), com uma conta simples:
 
 ```text
 ciclos = passagens − células livres + 1
@@ -150,9 +150,9 @@ barato.
 Chamar `pop()` numa lista vazia é erro (`IndexError`). Isso nunca acontece aqui. Se o laço
 derrubasse todas as paredes da lista, o labirinto ficaria com todas as paredes internas abertas.
 Sem o "42", uma grade assim tem `(largura − 1) × (altura − 1)` ciclos, um por bloco 2x2
-([parte 1](../01-o-problema/09-sem-saloes-e-o-braiding.md#tamanhos-impossíveis)), e o
+([parte 1](../01-o-problema/07-sem-saloes-e-o-braiding.md#tamanhos-impossíveis)), e o
 `MazeGenerator` só aceita o modo Pac-Man quando essa conta dá pelo menos 2
-([parte 9](../09-gerador/02-validar-os-parametros.md)). O "42" só aparece a partir de 9x7, e
+([parte 9](../09-gerador/03-validar-os-parametros.md)). O "42" só aparece com pelo menos 9 colunas e 7 linhas, e
 essas grades, todas abertas e sem as células do "42", têm pelo menos 10 ciclos (o mínimo é o da
 9x7). Nos dois casos, o labirinto passa por 2 ciclos antes de a lista acabar, e o laço para ali.
 

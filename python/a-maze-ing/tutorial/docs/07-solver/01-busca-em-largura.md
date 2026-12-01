@@ -12,7 +12,7 @@ possíveis, e o programa precisa achar o de menos passos. O algoritmo que faz is
 largura**, e a classe `Solver` o implementa.
 
 O `Solver` é chamado uma vez por labirinto, pelo `MazeGenerator` (a classe que coordena a
-geração, [parte 9](../09-gerador/03-generate.md)). O resultado vai para a última linha do arquivo
+geração, [parte 9](../09-gerador/04-generate.md)). O resultado vai para a última linha do arquivo
 de saída e para o desenho do caminho na tela.
 
 ## A ideia: água espalhando pelos corredores

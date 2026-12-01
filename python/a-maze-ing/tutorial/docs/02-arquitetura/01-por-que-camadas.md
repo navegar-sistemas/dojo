@@ -106,7 +106,7 @@ os detalhes (arquivos, telas) na borda, e o centro sem depender de nenhum detalh
   na tela (além do `a_maze_ing.py`, que imprime a mensagem de erro final). Um `print` dentro do
   gerador está, por definição, no lugar errado.
 - **Papéis conhecidos**: cada classe tem um papel (value object, entidade, service...,
-  explicados na [página dos papéis](./04-papeis-das-classes.md)), e o papel já diz o que ela pode
+  explicados na [página dos papéis](./05-papeis-das-classes.md)), e o papel já diz o que ela pode
   e o que não pode fazer.
 
 ## O preço

@@ -99,7 +99,7 @@ O resultado dessas contas é um `int` comum, e é isso que a grade de paredes gu
 | Alternativa | Problema |
 |---|---|
 | `Enum` comum | os membros não são números: `walls & Direction.EAST` levanta `TypeError` (o erro de "tipo errado para esta operação"), e cada conta precisaria de `.value` |
-| `IntFlag` (um enum feito para combinar bits) | `Direction.NORTH \| Direction.EAST` vira uma `Direction` que o Python mostra como `<Direction.NORTH\|EAST: 3>`: uma "direção" que não é lado nenhum. Com `IntEnum`, a mesma conta dá só o número `3`, que não se passa por um lado |
+| `IntFlag` (um enum feito para combinar bits) | `Direction.NORTH \| Direction.EAST` vira uma `Direction` que o Python mostra como `<Direction.NORTH\|EAST: 3>` (no 3.10, `<Direction.EAST\|NORTH: 3>`): uma "direção" que não é lado nenhum. Com `IntEnum`, a mesma conta dá só o número `3`, que não se passa por um lado |
 | constantes soltas (`N = 1`) | nada impede passar `3` ou `16` onde se espera um lado |
 
 ## A ordem é `N, E, S, W`
@@ -119,7 +119,7 @@ print(list(Direction))
 Essa ordem não é enfeite. O algoritmo que acha o caminho mais curto
 ([parte 7](../07-solver/01-busca-em-largura.md)) olha os vizinhos de cada célula sempre na ordem
 Norte, Leste, Sul, Oeste, e `for side in Direction` dá exatamente essa ordem, sem lista extra. Os
-métodos do `Maze` que devolvem lados de uma célula ([parte 5](../05-maze/05-passagens-e-becos.md))
+métodos do `Maze` que devolvem lados de uma célula ([parte 5](../05-maze/06-passagens-e-becos.md))
 também seguem essa ordem.
 
 ## Nunca `str(direction)`

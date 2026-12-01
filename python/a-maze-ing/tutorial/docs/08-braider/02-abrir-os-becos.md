@@ -21,8 +21,9 @@ parede, e a célula passa a ter duas passagens. O método que faz isso é o `_re
         instead. The dead end has two passages after the opening, so it is
         a corner of that window, and that wall never touches a corner. In
         a fully open window the centre has 4 passages and its north cell
-        3; after the closing they keep 3 and 2. No cell becomes a dead end
-        and the window stays connected, so the maze does too.
+        at least 3; after the closing they keep 3 and at least 2. No cell
+        becomes a dead end and the window stays connected, so the maze
+        does too.
 
         Args:
             maze: Maze changed in place.
@@ -44,7 +45,7 @@ parede, e a célula passa a ter duas passagens. O método que faz isso é o `_re
 
 O sublinhado no começo do nome (`_remove_dead_ends`) é a convenção do Python para "método interno":
 só a própria classe o chama. Os parâmetros são o labirinto, alterado no lugar, e o `rng`, o
-sorteador único do gerador ([parte 6](../06-carver/04-a-seed.md)). A docstring resume a regra do
+sorteador único do gerador ([parte 6](../06-carver/05-a-seed.md)). A docstring resume a regra do
 3x3, que tem página própria ([página 4](./04-a-regra-do-3x3.md)); as outras linhas estão
 explicadas abaixo.
 
@@ -99,7 +100,7 @@ terceiro quadro é o passo seguinte, explicado na [página 3](./03-criar-ciclos.
   "42". Num beco real, a lista tem pelo menos um lado; é a definição de beco real
   ([página 1](./01-becos-sem-saida.md)).
 - `rng.choice` sorteia um item da lista, para o beco não abrir sempre para o mesmo lado.
-- `open_wall` derruba a parede nas duas células ([parte 5](../05-maze/04-abrir-e-fechar.md)).
+- `open_wall` derruba a parede nas duas células ([parte 5](../05-maze/05-abrir-e-fechar.md)).
 
 A parede derrubada fica aberta, sempre. Se ela completou um bloco 3x3 todo aberto, que o
 enunciado proíbe, as linhas seguintes fecham **outra** parede do bloco:

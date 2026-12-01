@@ -56,7 +56,7 @@ para dar a volta nele. Numa grade de `WIDTH` colunas e `HEIGHT` linhas cabem
 `(WIDTH − 1) × (HEIGHT − 1)` blocos 2x2 diferentes (o canto de cima à esquerda do bloco pode
 estar em qualquer coluna menos a última e em qualquer linha menos a última). Com todas as
 paredes de dentro abertas, esse é o número de ciclos independentes da grade
-([parte 1](../01-o-problema/09-sem-saloes-e-o-braiding.md#tamanhos-impossíveis)).
+([parte 1](../01-o-problema/07-sem-saloes-e-o-braiding.md#tamanhos-impossíveis)).
 
 Grades 1xN e Nx1 não têm nenhum bloco 2x2, e a 2x2 tem um só: nem abrindo tudo chegam a 2
 ciclos, e o gerador nunca conseguiria cumprir a regra. Recusar logo, com a conta na mensagem, é
@@ -64,8 +64,9 @@ escolha do projeto.
 
 ## 7. Entrada e saída fora do "42"
 
-Lembrando ([parte 1](../01-o-problema/06-o-padrao-42.md)): o enunciado exige um número 42
-desenhado no meio do labirinto por células com as quatro paredes fechadas. Essas células ficam
+Lembrando ([parte 1](../01-o-problema/08-o-padrao-42.md)): o enunciado exige um "42" visível,
+desenhado por várias células com as quatro paredes fechadas, e este projeto o põe no meio da
+grade. Essas células ficam
 **fora** do labirinto: o gerador nunca abre passagem para elas. Uma entrada ou saída em cima de
 uma delas não teria por onde sair.
 
@@ -92,10 +93,10 @@ for key, (x, y) in (("ENTRY", entry), ("EXIT", exit)):
   `MazeError`.
 - `Cell(x, y) in pattern` pergunta se a célula faz parte do "42". `Cell` é a classe do
   `mazegen` que representa o endereço de uma célula ([parte 4](../04-value-objects/04-cell.md)).
-- Quando o "42" não cabe (grade menor que 9x7), o padrão vem vazio e a regra nunca acusa nada:
-  o labirinto é gerado sem o desenho, e o menu imprime o aviso
-  `Error: maze too small for the "42" pattern` antes de cada desenho
-  ([parte 14](../14-menu-e-main/03-mostrar-o-labirinto.md)).
+- Quando o "42" não cabe (grade com menos de 9 colunas ou menos de 7 linhas), o padrão vem
+  vazio e a regra nunca acusa nada: o labirinto é gerado sem o desenho, e o menu imprime o aviso
+  `Error: maze too small for the "42" pattern` a cada desenho
+  ([parte 14](../14-menu-e-main/04-mostrar-o-labirinto.md)).
 - É a última regra porque o `for_size` precisa de um tamanho válido, e "está no 42?" só faz
   sentido para uma célula que está dentro da grade.
 
@@ -105,7 +106,7 @@ A mensagem usa aspas simples por fora (`f'...'`) porque o texto tem aspas duplas
 ### Por que `Cell(x, y)` e não `(x, y)`
 
 `entry` é uma tupla, mas o `Pattern42` guarda objetos `Cell`, e o operador `in` dele só
-reconhece `Cell` ([parte 4](../04-value-objects/06-pattern42-consulta.md)). Na raiz do projeto:
+reconhece `Cell` ([parte 4](../04-value-objects/07-pattern42-consulta.md)). Na raiz do projeto:
 
 ```bash
 .venv/bin/python -c '
@@ -127,5 +128,5 @@ Escrever `(x, y) in pattern` não daria erro: daria sempre `False`, e a regra nu
 É o tipo de bug que passa despercebido, porque o programa continua rodando. Por isso a conversão
 para `Cell` é explícita.
 
-A [próxima página](./07-validar-duas-vezes.md) explica por que o `MazeConfig` confere regras que
+A [próxima página](./05-validar-duas-vezes.md) explica por que o `MazeConfig` confere regras que
 o gerador também confere.

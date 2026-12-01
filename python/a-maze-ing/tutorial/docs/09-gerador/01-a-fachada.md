@@ -6,8 +6,8 @@ title: A fachada MazeGenerator
 # A fachada MazeGenerator
 
 O enunciado quer que o gerador de labirintos seja reaproveitado num projeto futuro. Para
-isso, ele exige que a geração seja "uma **classe única** dentro de um **módulo independente** que
-possa ser importado em um projeto futuro". Até aqui o pacote `mazegen` tem sete classes, fora a
+isso, ele exige que a geração seja "uma **classe única** (ex.: `MazeGenerator`) dentro de um
+**módulo independente** que possa ser importado em um projeto futuro". Até aqui o pacote `mazegen` tem sete classes, fora a
 exceção `MazeError`, e quem for reutilizá-lo não deveria precisar conhecer nenhuma delas. A classe que
 resolve isso é o `MazeGenerator`.
 
@@ -64,7 +64,7 @@ dentro: o gerador converte as tuplas em `Cell` na chegada (os parâmetros `entry
 converte de volta na saída (os atributos `grid`, `solution` e `pattern`).
 
 O enunciado diz "módulo". Em Python, um **módulo** é um arquivo `.py`, e um **pacote** é uma
-pasta de módulos com um `__init__.py` ([parte 3](../03-ambiente/07-pacotes-do-mazegen.md)). O
+pasta de módulos com um `__init__.py` ([parte 3](../03-ambiente/09-pacotes-do-mazegen.md)). O
 `mazegen` é um pacote, e isso cumpre a ideia do enunciado: o que se importa é uma peça só, o
 `mazegen`, com o `MazeGenerator` dentro.
 
@@ -79,4 +79,4 @@ internas são permitidas. Pôr todo o código numa classe só também cumpriria 
 enorme e difícil de ler; essa leitura da regra é escolha do projeto.
 
 O que o `MazeGenerator` recebe ao ser criado e onde ele entrega o resultado está na
-[próxima página](./10-construtor-e-atributos.md).
+[próxima página](./02-construtor-e-atributos.md).

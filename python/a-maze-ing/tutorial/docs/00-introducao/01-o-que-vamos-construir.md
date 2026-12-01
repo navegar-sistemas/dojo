@@ -67,9 +67,10 @@ pequenas do gerador, depois a aplicação que as usa.
 | 12. Geração e arquivo de saída | gerar o labirinto e gravá-lo no arquivo |
 | 13. Estado da tela e desenho | o desenho colorido no terminal |
 | 14. Menu e main | o menu, o programa principal e o tratamento de erros |
-| 15. Bônus | os itens opcionais: o tabuleiro sem nenhum beco sem saída, três algoritmos de escavação, a animação da geração e as cores do "42" |
+| 15. Bônus | os itens opcionais: o tabuleiro sem nenhum beco sem saída, três algoritmos de escavação e a animação da geração |
 | 16. Fechamento | o `README.md`, o pacote reconstruído e a lista do que entregar |
 
-Cada página explica o problema e o raciocínio antes do código e termina com o arquivo
-completo, pronto para copiar. Os termos novos são explicados onde aparecem e reunidos no
+Cada página explica o problema e o raciocínio antes do código. O código chega em trechos, e cada
+arquivo do projeto aparece completo, pronto para copiar, num bloco com o nome do arquivo no
+título, na página que o termina. Os termos novos são explicados onde aparecem e reunidos no
 [glossário](./05-glossario.md).

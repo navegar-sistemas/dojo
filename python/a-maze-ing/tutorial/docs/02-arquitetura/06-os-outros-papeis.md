@@ -5,7 +5,7 @@ title: Os outros papéis
 
 # Os outros papéis
 
-A [página anterior](./04-papeis-das-classes.md) apresentou os papéis do miolo do programa: value
+A [página anterior](./05-papeis-das-classes.md) apresentou os papéis do miolo do programa: value
 object (um valor que não muda), entidade (um objeto que muda, mas protege as próprias regras),
 service (uma operação sem estado), use case (uma operação completa da aplicação) e port (a
 descrição do que um use case precisa). Faltam os papéis das pontas: a classe que quem reutiliza
@@ -36,7 +36,7 @@ da mensagem.
 - Exemplos: `MazeError`, o único erro que o gerador levanta
   ([parte 4](../04-value-objects/01-maze-error.md)), e `AppError`, com as variações
   `ConfigError` (problema no arquivo de opções) e `OutputError` (problema ao gravar a saída)
-  ([parte 10](../10-utilitarios/05-a-hierarquia-app-error.md)).
+  ([parte 10](../10-utilitarios/02-a-hierarquia-app-error.md)).
 
 ## Repository
 
@@ -69,7 +69,7 @@ ValueParser.to_coordinate("19,14")   # (19, 14)
 ## Composition root
 
 O lugar que cria as classes concretas e as liga umas às outras. No projeto é a função `main` do
-`a_maze_ing.py`, construída na [parte 14](../14-menu-e-main/04-o-composition-root.md). Estas
+`a_maze_ing.py`, construída na [parte 14](../14-menu-e-main/05-o-composition-root.md). Estas
 quatro linhas dela são o coração da ligação:
 
 ```python

@@ -28,7 +28,7 @@ dizer "ainda não". Não é preciso um conjunto de visitadas à parte.
 
 ## Um exemplo pequeno
 
-O labirinto 3x2 da [parte 1](../01-o-problema/04-o-arquivo-de-saida.md), com a entrada em `0,0`
+O labirinto 3x2 da [parte 1](../01-o-problema/05-o-arquivo-de-saida.md), com a entrada em `0,0`
 (magenta) e a saída em `0,1` (vermelho). Em cada célula, a letra do lado pelo qual ela foi
 descoberta: `E` em `1,0` quer dizer "cheguei aqui andando para o Leste a partir de `0,0`".
 
@@ -98,7 +98,7 @@ mesma semente precisa dar sempre o mesmo arquivo de saída. O `Solver` desempata
 
 - **vizinhas na ordem N, E, S, W.** O `Solver` pega os lados abertos de uma célula com
   `maze.passages(cell)`, que os devolve sempre na ordem Norte, Leste, Sul, Oeste
-  ([parte 5](../05-maze/05-passagens-e-becos.md)). As vizinhas entram na fila sempre nessa ordem;
+  ([parte 5](../05-maze/06-passagens-e-becos.md)). As vizinhas entram na fila sempre nessa ordem;
 - **vale o pai da primeira descoberta.** Uma célula que já está em `parents` nunca é reescrita,
   mesmo que outra célula da mesma camada também chegue a ela.
 
@@ -118,5 +118,5 @@ A saída foi descoberta por `2,0`, e não por `1,1`, porque `2,0` entrou na fila
 de `2,0` por `S`, `2,0` de `1,0` por `E`, `1,0` de `0,0` por `E`. Invertido, `EES`.
 
 No sentido contrário, de `2,1` para `0,0`, o Norte é o primeiro lado da ordem, e a mesma conta dá
-`NWW`. As [páginas 3](./04-a-busca-do-solver.md) e [4](./03-o-codigo-do-solver.md) escrevem o
+`NWW`. As [páginas 3](./03-a-busca-do-solver.md) e [4](./04-o-codigo-do-solver.md) escrevem o
 `Solver`, e o fim da página 4 confere esses dois resultados.

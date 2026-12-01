@@ -25,7 +25,7 @@ Relembrando os termos:
 - **labirinto perfeito** (o modo `PERFECT=True` do arquivo de configuração): não tem nenhum
   **ciclo**, ou seja, nenhum jeito de andar em círculo e voltar à mesma célula por outro
   caminho. Por isso, entre duas células quaisquer existe exatamente um caminho
-  ([parte 1](../01-o-problema/05-perfeito-e-pac-man.md));
+  ([parte 1](../01-o-problema/06-perfeito-e-pac-man.md));
 - **`Maze`**: a classe que guarda as paredes de cada célula da grade e oferece métodos para
   abrir, fechar e consultar paredes ([parte 5](../05-maze/01-a-grade-de-paredes.md)). Um `Maze`
   recém-criado tem todas as paredes fechadas.
@@ -83,18 +83,18 @@ Com 4 células, por exemplo: a primeira começa sozinha e cada uma das outras 3 
 passagem, 3 no total.
 
 O `Maze` tem um método que mede isso, `loop_count()`, que conta os ciclos com a conta
-`passagens − células + 1` ([parte 5](../05-maze/06-contar-ciclos.md)). Numa árvore, passagens =
+`passagens − células + 1` ([parte 5](../05-maze/07-contar-ciclos.md)). Numa árvore, passagens =
 células − 1, e a conta dá sempre 0.
 
 ## O "42" fica fora da árvore
 
 O enunciado exige um "42" desenhado no meio do labirinto por células com as quatro paredes
-fechadas ([parte 1](../01-o-problema/06-o-padrao-42.md)). Essas 18 células não fazem parte da
+fechadas ([parte 1](../01-o-problema/08-o-padrao-42.md)). Essas 18 células não fazem parte da
 árvore: a árvore liga só as **células livres**, as que não são do "42".
 
 O `Carver` não precisa saber disso. Para descobrir as vizinhas de uma célula, ele chama
 `maze.neighbour(cell, side)`, que devolve a célula vizinha daquele lado, ou `None` quando o lado
-dá para fora da grade ou para uma célula do "42" ([parte 5](../05-maze/03-vizinhos.md)). Uma
+dá para fora da grade ou para uma célula do "42" ([parte 5](../05-maze/04-vizinhos.md)). Uma
 célula que nunca aparece como vizinha nunca é escavada, e uma parede que dá para fora nunca é
 derrubada: a borda continua fechada sem esforço nenhum.
 

@@ -66,13 +66,13 @@ As linhas do passo (a) que cuidam da regra ([página 2](./02-abrir-os-becos.md))
 
 1. a parede do beco `cell` é derrubada, e fica derrubada;
 2. `find_open_3x3(cell)` confere as janelas que contêm `cell` e devolve o canto da primeira que
-   ficou toda aberta, ou `None` ([parte 5](../05-maze/07-areas-abertas-3x3.md)). Só essas
+   ficou toda aberta, ou `None` ([parte 5](../05-maze/08-areas-abertas-3x3.md)). Só essas
    janelas podem ter mudado: antes da abertura não havia nenhuma janela aberta, e a única parede
    que mudou é uma parede de `cell`;
 3. se uma janela ficou aberta, `centre` é a célula do meio dela, uma coluna à direita e uma linha
    abaixo do canto;
 4. `close_wall(centre, Direction.NORTH)` fecha a parede entre o centro e a célula logo acima dele,
-   a do meio da primeira linha da janela ([parte 5](../05-maze/04-abrir-e-fechar.md)). Com uma
+   a do meio da primeira linha da janela ([parte 5](../05-maze/05-abrir-e-fechar.md)). Com uma
    parede interna fechada, a janela deixa de estar aberta;
 5. o `while` confere de novo e só termina quando nenhuma janela em volta de `cell` está aberta.
 

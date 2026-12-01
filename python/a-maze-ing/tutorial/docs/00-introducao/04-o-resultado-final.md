@@ -5,15 +5,14 @@ title: O resultado final
 
 # O resultado final
 
-Antes de construir peça por peça, ajuda ver aonde se quer chegar: o programa pronto, como ele
-fica no fim da [parte 14](../14-menu-e-main/09-o-programa-rodando.md), com o que aparece na tela,
-o arquivo que ele grava e o jeito como outro projeto usa o gerador. Nada aqui é para rodar
-agora.
+O programa pronto, como ele fica no fim da [parte 14](../14-menu-e-main/10-o-programa-rodando.md),
+faz três coisas: desenha o labirinto e um menu no terminal, grava o labirinto num arquivo de texto
+e oferece o gerador a outros projetos. Os comandos abaixo só funcionam com o programa pronto.
 
 ## Na tela
 
 O comando `make run` desenha o labirinto no terminal, com linhas e blocos coloridos. Ele é um
-atalho, criado na [parte 3](../03-ambiente/02-makefile-instalar-e-rodar.md), para
+atalho, criado na [parte 3](../03-ambiente/03-makefile-instalar-e-rodar.md), para
 `.venv/bin/python a_maze_ing.py config.txt`: o `python3 a_maze_ing.py config.txt` do enunciado,
 usando o Python do ambiente virtual do projeto (a pasta `.venv`, também criada na parte 3).
 
@@ -26,7 +25,8 @@ sorteio fica fixa em 42, e o labirinto é sempre este, aqui com o caminho mais c
 As paredes são linhas grafite sobre fundo branco; magenta é a entrada, vermelho é a saída, ciano
 é o caminho mais curto e cinza é o "42". A moldura escura é o terminal em volta do desenho.
 
-Abaixo do desenho, o programa mostra um menu e espera o usuário digitar um número:
+Antes de cada desenho, o programa limpa o terminal: a tela mostra sempre um labirinto só, o mais
+recente. Abaixo do desenho, o programa mostra um menu e espera o usuário digitar um número:
 
 ```text
 === A-Maze-ing ===
@@ -107,7 +107,7 @@ O `9` quer dizer paredes no Norte e no Oeste da célula `0,0`, como explicado na
 [parte 1](../01-o-problema/02-paredes-em-bits.md). A classe `MazeGenerator` é construída na
 [parte 9](../09-gerador/01-a-fachada.md).
 
-## Os arquivos entregues
+## Os arquivos do repositório
 
 ```text
 a_maze_ing.py         o programa (o arquivo que se executa)

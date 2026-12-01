@@ -5,9 +5,8 @@ title: A grade e as células
 
 # A grade e as células
 
-Antes de gerar qualquer labirinto, é preciso saber do que um labirinto é feito, e
-seis palavras aparecem o tempo todo no resto do tutorial: grade, célula, lado, parede, passagem
-e coordenada.
+Para gerar um labirinto, o programa precisa descrevê-lo com números. A descrição parte de seis
+palavras, que voltam em todo o código: grade, célula, lado, parede, passagem e coordenada.
 
 ## A grade
 

@@ -254,6 +254,53 @@ def construtor_levanta(estado: Estado, excecao: str) -> None:
         )
 
 
+@when(parsers.parse('eu tento gerar com on_step "{valor:Q}"',
+                    extra_types=TIPOS))
+def tento_gerar_com_on_step(estado: Estado, valor: str) -> None:
+    """Chama ``generate(on_step=valor)`` e guarda a exceção, se houver.
+
+    Args:
+        estado: Estado do cenário.
+        valor: Literal Python passado como ``on_step``.
+    """
+    try:
+        literal = ast.literal_eval(valor)
+    except (ValueError, SyntaxError) as erro:
+        pytest.fail(f"on_step {valor!r} não é um literal Python: {erro}")
+    gerador = gerador_do_cenario(estado)
+    estado.excecao = None
+    try:
+        gerador.generate(on_step=literal)
+    except Exception as erro:
+        estado.excecao = erro
+
+
+@then(
+    parsers.parse(
+        'a chamada a generate levanta "{excecao:Q}"', extra_types=TIPOS
+    )
+)
+def generate_levanta(estado: Estado, excecao: str) -> None:
+    """Confere o tipo da exceção que ``generate`` levantou.
+
+    Args:
+        estado: Estado do cenário.
+        excecao: Nome da exceção pública do módulo.
+    """
+    if excecao not in EXCECOES:
+        pytest.fail(
+            f'exceção "{excecao}" não existe; as válidas são: '
+            f"{', '.join(EXCECOES)}"
+        )
+    if estado.excecao is None:
+        pytest.fail("generate não levantou exceção")
+    if not isinstance(estado.excecao, classe_de_erro()):
+        pytest.fail(
+            f"generate levantou {type(estado.excecao).__name__}: "
+            f"{estado.excecao}, não {excecao}"
+        )
+
+
 @then(parsers.parse("a mensagem da exceção cita {trechos:L}",
                     extra_types=TIPOS))
 def mensagem_cita(estado: Estado, trechos: list[str]) -> None:

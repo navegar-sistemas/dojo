@@ -14,7 +14,7 @@ class ValueParser:
     """
 
     # CPython refuses int() above 4300 digits; 18 digits hold every size
-    # and every 64-bit seed.
+    # and every seed below 10**18.
     MAX_DIGITS = 18
 
     @staticmethod

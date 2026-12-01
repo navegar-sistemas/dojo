@@ -29,48 +29,49 @@ O enunciado sugere três, no capítulo de bônus:
 - "Suportar **múltiplos algoritmos** de geração de labirinto."
 - "Adicionar **animação** durante a geração do labirinto."
 
-E, no capítulo da representação visual, lista entre as interações do menu uma que é opcional:
-"definir cores específicas para exibir o padrão "42"".
+A troca de cor do "42" pela opção `4` do menu não está entre eles: é a interação opcional que o
+enunciado lista no capítulo da representação visual ("definir cores específicas para exibir o
+padrão "42""), feita no menu obrigatório das [partes 13](../13-tela/01-o-estado-da-tela.md) e
+[14](../14-menu-e-main/01-o-laco-do-menu.md).
 
-## Os quatro bônus deste projeto
+## Os três bônus deste projeto
 
-O projeto faz os três bônus sugeridos e, por escolha, apresenta a interação opcional das cores do
-"42" como quarto bônus.
+O projeto faz os três bônus sugeridos.
 
 | Bônus | O que faz | Como se liga | Onde é construído |
 |---|---|---|---|
 | Tabuleiro sem becos | todo tabuleiro de Pac-Man sai sem nenhum beco sem saída real | sempre ligado com `PERFECT=False` | [parte 8](../08-braider/02-abrir-os-becos.md); explicado na [página 2](./02-o-tabuleiro-sem-becos.md) |
 | Três algoritmos | o labirinto perfeito pode ser cavado pelo *recursive backtracker*, por Kruskal ou por Prim | chave `ALGORITHM` | [página 3](./03-varios-algoritmos.md) |
 | Animação | o desenho mostra as paredes abrindo enquanto o labirinto é gerado | chave `ANIMATION=True` | [página 4](./04-a-animacao.md) |
-| Cores do "42" | o fundo do "42" troca de cor: cinza, âmbar, roxo e verde-azulado | opção `4` do menu | [partes 13](../13-tela/01-o-estado-da-tela.md) e [14](../14-menu-e-main/01-o-laco-do-menu.md); apresentado na [página 5](./05-a-cor-do-42.md) |
 
-A [página 6](./06-validar-os-bonus.md) prova cada um com comandos: o analisador que acompanha o
+A [página 5](./05-validar-os-bonus.md) prova cada um com comandos: o analisador que acompanha o
 enunciado, laços por várias sementes e comparações de arquivos byte a byte.
 
 ## O que o código ganha
 
-Dois dos bônus já estão prontos ao fim da parte 14: o tabuleiro sem becos é o resultado do
-*braiding* da parte 8, e as cores do "42" vêm do `ViewState` e do menu das partes 13 e 14. Os
-outros dois acrescentam código:
+O tabuleiro sem becos já está pronto ao fim da parte 14: é o resultado do *braiding* da parte 8.
+Os outros dois bônus acrescentam código:
 
 | Arquivo | Vários algoritmos | Animação |
 |---|---|---|
 | `mazegen/services/carver.py` | `ALGORITHMS`, `carve` que escolhe, `_kruskal`, `_root`, `_prim` | |
 | `mazegen/entities/maze.py` | | `StepListener`, o parâmetro `on_change`, `_changed` |
-| `mazegen/generator.py` | o parâmetro `algorithm` | o parâmetro `on_step` de `generate` |
+| `mazegen/generator.py` | o parâmetro `algorithm` | o parâmetro `on_step` de `generate`, recusado quando não é chamável |
 | `mazegen/__init__.py` | a documentação de `algorithm` | a documentação de `on_step` |
 | `amazeing/domain/value_objects/maze_config.py` | a chave `ALGORITHM` | a chave `ANIMATION` |
 | `amazeing/use_cases/generate_maze.py` | | o parâmetro `on_step` |
-| `amazeing/utils/ansi.py` | | `Ansi.CLEAR` |
 | `amazeing/ui/animation.py` (novo) | | a classe `Animation` |
 | `a_maze_ing.py` | passa `config.algorithm` | cria a `Animation` |
 | `config.txt` | o comentário `# ALGORITHM=prim` | o comentário `# ANIMATION=True` |
 
-As duas chaves novas são opcionais, e sem elas o programa se comporta como a versão obrigatória
-das partes 1 a 14: com `ALGORITHM` ausente, o algoritmo é o *recursive backtracker*, que sorteia os mesmos números na
-mesma ordem, e cada semente gera o mesmo labirinto da versão obrigatória; com `ANIMATION` ausente,
-não há animação. Quem roda o `config.txt` do repositório, que traz as duas chaves comentadas, vê o
-programa obrigatório.
+A animação limpa a tela entre um quadro e outro com o `Ansi.CLEAR` que o menu já usa antes de
+cada desenho ([parte 10](../10-utilitarios/07-sequencias-ansi.md)).
 
-O README descreve os quatro bônus na seção `Bonus`
+As duas chaves novas são opcionais, e sem elas o programa se comporta como a versão obrigatória
+das partes 1 a 14: com `ALGORITHM` ausente, o algoritmo é o *recursive backtracker*, que sorteia
+os mesmos números na mesma ordem, e cada semente gera o mesmo labirinto da versão obrigatória; com
+`ANIMATION` ausente, não há animação. Quem roda o `config.txt` do repositório, que traz as duas
+chaves comentadas, vê o programa obrigatório.
+
+O README descreve os três bônus na seção `Bonus`
 ([parte 16](../16-fechamento/04-time-bonus-e-recursos.md)).

@@ -9,18 +9,18 @@ No modo Pac-Man (`PERFECT=False`), o enunciado pede um labirinto que funcione co
 jogo: quem foge dos fantasmas sempre precisa ter outra rota e quase nunca pode ficar encurralado.
 O labirinto perfeito que o `Carver` acabou de cavar
 ([parte 6](../06-carver/01-labirinto-perfeito.md)) é o oposto disso: nenhuma rota alternativa e
-dezenas de becos. A classe `Braider` resolve isso abrindo paredes extras; antes do código, é
-preciso saber que regras ela cumpre e quais becos dá para abrir.
+dezenas de becos. A classe `Braider` resolve isso abrindo paredes extras, e nem todo beco tem
+uma parede que dê para abrir.
 
 O enunciado chama o modo Pac-Man de "padrão" (o que vale quando o modo perfeito não é pedido). No
 arquivo de configuração, porém, a chave `PERFECT` é obrigatória e precisa estar escrita; o
 "padrão" só vale ao pé da letra no `MazeGenerator`, onde `perfect=False` é o valor usado quando o
-parâmetro não é passado ([parte 9](../09-gerador/10-construtor-e-atributos.md)).
+parâmetro não é passado ([parte 9](../09-gerador/02-construtor-e-atributos.md)).
 
 ## As regras do tabuleiro
 
 O que o enunciado exige do modo Pac-Man, e que depende do `Braider`
-([parte 1](../01-o-problema/05-perfeito-e-pac-man.md)):
+([parte 1](../01-o-problema/06-perfeito-e-pac-man.md)):
 
 | Regra do enunciado | Em números |
 |---|---|
@@ -45,7 +45,7 @@ passagens e deixa de ser beco. Mas nem toda parede pode ser derrubada:
 - uma parede da **borda** da grade nunca abre: o enunciado exige a volta toda do labirinto
   fechada;
 - uma parede que dá para uma célula do **"42"** nunca abre: as células do "42" ficam com as quatro
-  paredes fechadas ([parte 1](../01-o-problema/06-o-padrao-42.md)).
+  paredes fechadas ([parte 1](../01-o-problema/08-o-padrao-42.md)).
 
 Isso separa os becos em dois tipos:
 
@@ -56,7 +56,7 @@ Isso separa os becos em dois tipos:
 
 ![À esquerda, um beco real com a parede de baixo em verde, que pode abrir; à direita, um beco cercado pelo 42 em três lados, com as três paredes em vermelho](/img/braider/real-x-cercado.svg)
 
-As cores seguem as da [parte 5](../05-maze/05-passagens-e-becos.md): **laranja** é beco real e
+As cores seguem as da [parte 5](../05-maze/06-passagens-e-becos.md): **laranja** é beco real e
 **amarelo** é beco cercado. Linhas cheias são paredes fechadas; linhas tracejadas são passagens
 (lados abertos). À esquerda, a célula laranja tem três paredes: a de cima e a da esquerda são da
 borda, mas a de baixo (verde) dá para uma célula livre, então o beco é real. À direita, a célula
@@ -72,7 +72,7 @@ amarelo os cercados e em cinza o "42":
 
 Os becos cercados em amarelo não são acaso. O desenho do "42" deixa duas células comuns dentro das
 curvas do "2" (na coluna 5 do desenho, linhas 1 e 3), cada uma com o "42" em três lados
-([parte 1](../01-o-problema/06-o-padrao-42.md)). Toda geração com "42", em qualquer tamanho, tem
+([parte 1](../01-o-problema/08-o-padrao-42.md)). Toda geração com "42", em qualquer tamanho, tem
 esses dois becos cercados.
 
 Se eles contassem, nenhum tabuleiro com "42" chegaria a zero becos. Por isso a regra conta só os
@@ -82,7 +82,7 @@ que vem com o enunciado: ele não conta os becos causados pelo "42".
 ## Quem sabe a diferença é o `Maze`
 
 O `Maze`, a classe que guarda as paredes da grade
-([parte 5](../05-maze/05-passagens-e-becos.md)), já tem tudo o que o `Braider` precisa:
+([parte 5](../05-maze/06-passagens-e-becos.md)), já tem tudo o que o `Braider` precisa:
 
 | Método do `Maze` | Devolve |
 |---|---|
@@ -91,7 +91,7 @@ O `Maze`, a classe que guarda as paredes da grade
 | `dead_ends()` | os becos reais: células com uma passagem e `closed_sides` não vazio |
 | `loop_count()` | o número de ciclos independentes ([página 3](./03-criar-ciclos.md)) |
 | `find_open_3x3(cell)` | o canto de um bloco 3x3 todo aberto em volta da célula, ou `None` ([página 4](./04-a-regra-do-3x3.md)) |
-| `open_wall`, `close_wall` | abrem e fecham uma parede, sempre nas duas células ([parte 5](../05-maze/04-abrir-e-fechar.md)) |
+| `open_wall`, `close_wall` | abrem e fecham uma parede, sempre nas duas células ([parte 5](../05-maze/05-abrir-e-fechar.md)) |
 
 `closed_sides` é o que separa os dois tipos: num beco cercado, a lista sai vazia. Por isso os becos
 cercados nem aparecem em `dead_ends()`, e o `Braider` nunca tenta abri-los.

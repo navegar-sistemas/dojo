@@ -73,6 +73,16 @@ def _hostis() -> list[Caso]:
         ),
         ("só WÍDTH=20 e HEÍGHT=15, com acento", TODAS_AUSENTES, CHAVES),
         ("só espaços e tabulações", TODAS_AUSENTES, CHAVES),
+        (
+            "config base com WIDTH de 4300 zeros à esquerda",
+            "erro citando WIDTH",
+            ("WIDTH",),
+        ),
+        (
+            "config base com OUTPUT_FILE com caractere nulo",
+            "erro citando cannot write output file, embedded null byte",
+            ("cannot write output file", "embedded null byte"),
+        ),
     ]
     return [
         Caso(
@@ -168,6 +178,26 @@ def _uso_cli() -> list[Caso]:
             ("não UTF-8", "latin1.txt"),
         )
     ]
+    casos += [
+        Caso(
+            "04",
+            "Um dispositivo no lugar do arquivo de configuração é recusado "
+            "sem ser lido",
+            (),
+            "python3 a_maze_ing.py /dev/zero",
+            ("/dev/zero", "not a regular file"),
+            config=None,
+        ),
+        Caso(
+            "04",
+            "Saída padrão fechada no meio da execução vira mensagem clara",
+            (),
+            # Nove desenhos passam do buffer do pipe: o head sai antes do
+            # fim e o programa escreve num stdout fechado.
+            f"yes 1 | head -n 8 | {COMANDO} | head -n 1",
+            ("standard output was closed",),
+        ),
+    ]
     return casos
 
 
@@ -253,7 +283,10 @@ def _configuracao() -> list[Caso]:
     )
     casos += _valores_invalidos(
         "WIDTH",
-        ("", "abc", "2.5", "0", "-3", "1e3", "20,0", "101", "1000000"),
+        (
+            "", "abc", "2.5", "0", "-3", "1e3", "20,0", "101", "1000000",
+            "0000000000000000020",
+        ),
     )
     casos += _valores_invalidos(
         "HEIGHT",
@@ -285,6 +318,14 @@ def _configuracao() -> list[Caso]:
             COMANDO,
             ("OUTPUT_FILE",),
             pares=("OUTPUT_FILE=",),
+        ),
+        Caso(
+            "05",
+            "OUTPUT_FILE igual ao próprio arquivo de configuração é recusado",
+            (),
+            COMANDO,
+            ("OUTPUT_FILE", "configuration file itself"),
+            pares=("OUTPUT_FILE=cfg.txt",),
         ),
     ]
     casos += _valores_invalidos("PERFECT", ("", "yes", "1", "sim", "Truee"))

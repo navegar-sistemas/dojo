@@ -92,6 +92,25 @@ Funcionalidade: Uso pela linha de comando
       | sem permissão de leitura | fechado.txt |
       | não UTF-8                | latin1.txt  |
 
+  # pdf: "Your program must handle all errors gracefully: invalid configuration, file not found, bad"
+  # md:  "Seu programa deve tratar todos os erros de forma elegante: configuração inválida, arquivo não encontrado, sintaxe incorreta"
+  @obrigatorio @derivado @automatizado @decisao-D01 @decisao-D04 @pdf-p08-L14 @md-L155
+  Cenário: Um dispositivo no lugar do arquivo de configuração é recusado sem ser lido
+    Quando eu executo "python3 a_maze_ing.py /dev/zero"
+    Então a mensagem de erro cita "/dev/zero" e "not a regular file"
+    E o código de saída é 1
+    E a saída não contém "Traceback"
+
+  # pdf: "It must never crash unexpectedly, and must"
+  # md:  "Ele nunca deve travar inesperadamente"
+  @obrigatorio @derivado @automatizado @decisao-D01 @pdf-p08-L15 @md-L155
+  Cenário: Saída padrão fechada no meio da execução vira mensagem clara
+    Dado o config base salvo em "cfg.txt"
+    Quando eu executo "yes 1 | head -n 8 | python3 a_maze_ing.py cfg.txt | head -n 1"
+    Então a mensagem de erro cita "standard output was closed"
+    E a saída não contém "Traceback"
+    E a saída não contém "Exception ignored"
+
   # pdf: "It must never crash unexpectedly, and must"
   # md:  "Ele nunca deve travar inesperadamente"
   @obrigatorio @automatizado @pdf-p08-L15 @md-L155

@@ -24,9 +24,9 @@ Neste projeto ele tem três leitores:
   rapidamente do que se trata o projeto, como executá-lo e onde encontrar mais informações sobre
   o tema";
 - **quem instala o pacote `mazegen`**. O `pyproject.toml`, o arquivo que descreve o pacote,
-  declara `readme = "README.md"` ([parte 3](../03-ambiente/04-pyproject.md)), então o README vai
+  declara `readme = "README.md"` ([parte 3](../03-ambiente/06-pyproject.md)), então o README vai
   dentro dos arquivos de instalação do pacote (o *wheel* e o *sdist*,
-  [parte 9](../09-gerador/08-o-pacote.md)), como a descrição longa dele.
+  [parte 9](../09-gerador/09-o-pacote.md)), como a descrição longa dele.
 
 ## A primeira linha
 
@@ -43,9 +43,9 @@ uma frase fixa que ele dá, seguida do login de cada autor:
   escolheu o asterisco.)
 - Nada vem antes dela: nem título, nem linha em branco, nem comentário.
 
-O mesmo login aparece no campo `authors` do `pyproject.toml` ([parte 3](../03-ambiente/04-pyproject.md))
+O mesmo login aparece no campo `authors` do `pyproject.toml` ([parte 3](../03-ambiente/06-pyproject.md))
 e na linha `Copyright` do `LICENSE.md`, o arquivo da licença
-([parte 9](../09-gerador/06-a-licenca.md)). Os três arquivos precisam dizer a mesma coisa.
+([parte 9](../09-gerador/07-a-licenca.md)). Os três arquivos precisam dizer a mesma coisa.
 
 ## O idioma
 
@@ -75,8 +75,8 @@ E, para este projeto, mais estes assuntos, sem nome de seção definido:
   mudou até o fim, o que funcionou bem e o que poderia melhorar, e as ferramentas usadas.
 
 Por fim, o enunciado pede que o README descreva as funcionalidades avançadas, se houver, e dá
-como exemplos "múltiplos algoritmos" e "opções de exibição". Aqui isso inclui os **quatro bônus**
-do projeto: o tabuleiro sem becos, os três algoritmos, a animação e as cores do "42"
+como exemplos "múltiplos algoritmos" e "opções de exibição". Aqui isso inclui os **três bônus**
+do projeto: o tabuleiro sem becos, os três algoritmos e a animação
 ([parte 15](../15-bonus/01-os-bonus.md)).
 
 ## As oito seções deste README
@@ -102,8 +102,9 @@ funciona por dentro, como se reutiliza, quem fez, e onde aprender mais.
 
 - **Só o que existe.** Uma funcionalidade descrita no README e ausente do programa é a primeira
   coisa a ser testada. Cada bônus do projeto aparece no README com o jeito de ligá-lo: as chaves
-  `ALGORITHM` e `ANIMATION` na tabela do arquivo de configuração, a opção `4` na tabela do menu, e
-  os quatro na seção `Bonus`, com o comando que confere cada um.
+  `ALGORITHM` e `ANIMATION` na tabela do arquivo de configuração, e os três na seção `Bonus`, com
+  o que cada um faz e o que confere que ele funciona. O do tabuleiro sem becos traz o comando do
+  analisador; os outros dois dizem o resultado a conferir.
 - **Valores reais.** Comandos que funcionam se colados no terminal, o `config.txt` exatamente
   como está no repositório, mensagens exatamente como o programa as imprime.
 - **Você explica tudo.** O enunciado tem um capítulo sobre o uso de IA: ela pode ajudar, mas só

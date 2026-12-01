@@ -15,7 +15,7 @@ qualquer semente e qualquer algoritmo, sem nenhum código além do da parte 8.
 ## Trançar: o que quer dizer "perfectly braided"
 
 O tabuleiro de Pac-Man nasce de um labirinto perfeito, aquele em que existe um único caminho
-entre duas células quaisquer ([parte 1](../01-o-problema/05-perfeito-e-pac-man.md)). O gerador
+entre duas células quaisquer ([parte 1](../01-o-problema/06-perfeito-e-pac-man.md)). O gerador
 abre algumas paredes dele, criando **ciclos**: rotas alternativas que voltam ao mesmo lugar. Esse
 processo se chama *braiding*, "trançar": os corredores, que eram galhos separados, passam a se
 cruzar como os fios de uma trança ([parte 8](../08-braider/02-abrir-os-becos.md)).
@@ -36,15 +36,15 @@ Nem todo beco pode ser desfeito ([parte 8](../08-braider/01-becos-sem-saida.md))
 
 Com o "42" desenhado, as únicas células cercadas são as duas que ficam dentro das curvas do "2",
 fechadas pelo "42" em três lados. Elas não contam: o enunciado descreve o tabuleiro jogável como
-"sem becos sem saída além do padrão "42"", e o `maze_analyzer.py`, o programa que acompanha o enunciado e confere o
-arquivo de saída, conta esses becos à parte e os tolera
-([página 6](./06-validar-os-bonus.md)).
+"sem becos sem saída além do padrão "42"", e o `maze_analyzer.py`, o programa que acompanha o
+enunciado e confere o arquivo de saída, conta esses becos à parte e os tolera
+([página 5](./05-validar-os-bonus.md)).
 
 ## Perfeito e Pac-Man, lado a lado
 
-O `config.txt` do repositório (20x15, entrada `0,0`, saída `19,14`) com `PERFECT=True` e
-`SEED=42`. Nas duas figuras desta seção, laranja é beco real, amarelo é beco cercado pelo "42",
-cinza é célula do "42", magenta é a entrada e vermelho, a saída.
+A figura abaixo é o labirinto do `config.txt` do repositório (20x15, entrada `0,0`, saída
+`19,14`) com `PERFECT=True` e `SEED=42`. Nas duas figuras, laranja é beco real, amarelo é beco cercado pelo
+"42", cinza é célula do "42", magenta é a entrada e vermelho, a saída.
 
 ![Labirinto perfeito 20 por 15 com 32 becos reais em laranja e 2 cercados pelo 42 em amarelo](/img/bonus/perfeito-20x15.svg)
 
@@ -81,13 +81,13 @@ por dentro. A garantia de zero becos sai de quatro fatos, provados na
    labirinto continua conexo.
 4. **O passo (b) nunca completa um 3x3.** Para uma abertura completar um bloco, as outras 11
    paredes de dentro dele já teriam de estar abertas: 9 células ligadas por 11 passagens formam
-   11 − 9 + 1 = 3 ciclos ([parte 5](../05-maze/06-contar-ciclos.md)), e o labirinto inteiro
+   11 − 9 + 1 = 3 ciclos ([parte 5](../05-maze/07-contar-ciclos.md)), e o labirinto inteiro
    teria pelo menos esses 3. Mas o passo (b) só abre paredes enquanto o labirinto tem menos de 2
    ciclos.
 
 Nada disso depende do algoritmo que cavou o labirinto perfeito: o *braiding* recebe qualquer
 árvore e devolve um tabuleiro com 0 becos reais, pelo menos 2 ciclos e nenhum 3x3 aberto. Por
-isso o gerador nunca falha nem precisa tentar de novo ([parte 9](../09-gerador/03-generate.md)), e
+isso o gerador nunca falha nem precisa tentar de novo ([parte 9](../09-gerador/04-generate.md)), e
 o bônus vale também para os algoritmos de Kruskal e de Prim da
 [próxima página](./03-varios-algoritmos.md).
 
@@ -95,5 +95,5 @@ o bônus vale também para os algoritmos de Kruskal e de Prim da
 
 O bônus é o comportamento do modo padrão: `PERFECT=False` gera o tabuleiro sem becos, e
 `PERFECT=True` gera o labirinto perfeito, com todos os seus becos. A
-[página 6](./06-validar-os-bonus.md) confirma o resultado com o analisador, para cada algoritmo e
+[página 5](./05-validar-os-bonus.md) confirma o resultado com o analisador, para cada algoritmo e
 para 100 sementes.

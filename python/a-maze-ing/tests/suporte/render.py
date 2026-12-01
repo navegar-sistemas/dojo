@@ -52,8 +52,8 @@ RODIZIO = (CORES["grafite"], CORES["laranja"], CORES["verde"], CORES["azul"])
 RODIZIO_DO_42 = (
     CORES["cinza"], CORES["âmbar"], CORES["roxo"], CORES["verde-azulado"]
 )
-# Cursor no topo, tela limpa e histórico de rolagem apagado, a sequência do
-# comando clear: abre cada renderização, do menu e da animação (I02, I19).
+# Cursor no topo, tela limpa e histórico de rolagem apagado, com o 3J por
+# último: abre cada renderização, do menu e da animação (I02, I19).
 LIMPA_TELA = "\x1b[H\x1b[2J\x1b[3J"
 _LIMPEZA_NO_INICIO = re.compile("^" + re.escape(LIMPA_TELA), re.MULTILINE)
 RESET = "\x1b[0m"

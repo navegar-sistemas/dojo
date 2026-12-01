@@ -213,10 +213,12 @@ def main() -> None:
                     overlays=[{}, grey_walls]),
          TELA / "quarenta-e-dois-9x7.svg")
 
+    # O menu limpa a tela antes de cada desenho, a linha do comando
+    # incluída: cada tela começa com o desenho no topo.
     menu_lines = list(MENU_LINES)
     save(session_svg(
-        ["$ .venv/bin/python a_maze_ing.py nove.txt", ""], hidden,
-        [*menu_lines, f"{PROMPT}9", "Invalid choice", f"{PROMPT}2", ""],
+        [], hidden,
+        [*menu_lines, f"{PROMPT}9", "Invalid choice", f"{PROMPT}2"],
         arms, cw=8, ch=16), MENU / "sessao-9x7.svg")
     save(session_svg([], shown, [*menu_lines, PROMPT], arms, cw=8, ch=16),
          MENU / "sessao-9x7-caminho.svg")

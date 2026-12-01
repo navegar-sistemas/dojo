@@ -6,7 +6,7 @@ title: O enunciado em linguagem simples
 # O enunciado em linguagem simples
 
 O enunciado do projeto (o *subject*) pede, em resumo, as dez coisas abaixo; só a última é
-opcional. Cada item diz a regra, o que ela quer dizer na prática e onde o tutorial a constrói.
+opcional.
 
 ## 1. Como o programa é chamado
 
@@ -20,7 +20,7 @@ python3 a_maze_ing.py config.txt
 Qualquer erro (arquivo que não existe, opção inválida, labirinto impossível) precisa terminar
 com uma **mensagem clara**, nunca com o programa quebrando e mostrando um *traceback* do Python
 (a listagem de linhas de código que o Python imprime quando um erro não é tratado).
-Construído na [parte 14](../14-menu-e-main/05-a-barreira-de-erros.md).
+Construído na [parte 14](../14-menu-e-main/07-a-barreira-de-erros.md).
 
 ## 2. O arquivo de opções
 
@@ -38,7 +38,7 @@ Um arquivo de texto com uma opção por linha, no formato `CHAVE=valor`. Linhas 
 
 O enunciado deixa acrescentar opções; este projeto acrescenta `SEED` (item 3). O repositório
 precisa ter um arquivo de opções pronto, o `config.txt`. Explicado em detalhe na
-[parte 1](../01-o-problema/03-o-arquivo-de-configuracao.md) e construído na
+[parte 1](../01-o-problema/04-o-arquivo-de-configuracao.md) e construído na
 [parte 11](../11-configuracao/01-o-value-object-maze-config.md).
 
 ## 3. O labirinto
@@ -68,9 +68,9 @@ As regras:
 
 Explicado na parte 1: a grade, as paredes e a coerência em
 [A grade e as células](../01-o-problema/01-a-grade-e-as-celulas.md), a semente em
-[O arquivo de configuração](../01-o-problema/03-o-arquivo-de-configuracao.md), os salões em
-[Sem salões e o braiding](../01-o-problema/09-sem-saloes-e-o-braiding.md) e o "42" em
-[O padrão "42"](../01-o-problema/06-o-padrao-42.md).
+[O arquivo de configuração](../01-o-problema/04-o-arquivo-de-configuracao.md), os salões em
+[Sem salões e o braiding](../01-o-problema/07-sem-saloes-e-o-braiding.md) e o "42" em
+[O padrão "42"](../01-o-problema/08-o-padrao-42.md).
 
 ## 4. Dois tipos de labirinto
 
@@ -93,7 +93,7 @@ A opção `PERFECT` escolhe o tipo:
 O enunciado chama o modo Pac-Man de **"o padrão"** (*default*, em inglês). No arquivo de opções
 isso não dispensa a chave: `PERFECT` continua obrigatória, e o `config.txt` do projeto traz
 `PERFECT=False`. Na classe que gera o labirinto (`MazeGenerator`, da
-[parte 9](../09-gerador/10-construtor-e-atributos.md)), "padrão" vale ao pé da letra: quem não informa o
+[parte 9](../09-gerador/02-construtor-e-atributos.md)), "padrão" vale ao pé da letra: quem não informa o
 parâmetro `perfect` recebe `perfect=False`.
 
 O "42" fica no meio da grade, mas isso não tira o centro do labirinto: o desenho deixa uma
@@ -101,7 +101,7 @@ coluna livre entre o "4" e o "2", e o centro da grade cai sempre nela. Numa grad
 por 15 linhas, contando de 0, o meio fica na linha 7, entre as colunas 9 e 10; a célula da
 coluna 9 é livre, entre os dois dígitos.
 
-Explicado na [parte 1](../01-o-problema/05-perfeito-e-pac-man.md).
+Explicado na [parte 1](../01-o-problema/06-perfeito-e-pac-man.md).
 
 ## 5. O arquivo de saída
 
@@ -112,7 +112,7 @@ grade vêm uma linha vazia, a entrada, a saída e o caminho mais curto, escrito 
 `N`, `E`, `S` e `W` (um passo para cima, para a direita, para baixo ou para a esquerda).
 
 O enunciado fornece um programa, o `maze_analyzer.py`, que lê esse arquivo e confere se o
-labirinto cumpre as regras. Explicado na [parte 1](../01-o-problema/04-o-arquivo-de-saida.md).
+labirinto cumpre as regras. Explicado na [parte 1](../01-o-problema/05-o-arquivo-de-saida.md).
 
 ## 6. O desenho e o menu
 
@@ -126,7 +126,7 @@ usuário precisa poder:
 - opcionalmente, escolher cores para o "42".
 
 Este projeto desenha no terminal e oferece as quatro, inclusive a opcional. Explicado na
-[parte 1](../01-o-problema/07-o-desenho-e-o-menu.md).
+[parte 1](../01-o-problema/09-o-desenho-e-o-menu.md).
 
 ## 7. O gerador reutilizável
 
@@ -154,23 +154,28 @@ Construído na [parte 3](../03-ambiente/01-o-ambiente-virtual.md).
 
 ## 9. O que mais entra no repositório
 
-- `README.md`: a apresentação do projeto, com seções obrigatórias (descrição, instruções,
-  formato do arquivo de opções, algoritmo escolhido e o porquê, o que é reutilizável, como a
-  equipe trabalhou, como a IA foi usada). Construído na
-  [parte 16](../16-fechamento/01-o-que-o-readme-precisa-ter.md).
+- `README.md`: a apresentação do projeto. A primeira linha é uma frase fixa do enunciado, em
+  itálico, com o login de cada autor no fim:
+  `*This project has been created as part of the 42 curriculum by <login>.*`. Depois vêm as seções
+  obrigatórias: descrição (*Description*), instruções (*Instructions*), referências e uso da IA
+  (*Resources*: as fontes consultadas e para que tarefas e partes do projeto a IA foi usada),
+  formato do arquivo de opções, algoritmo escolhido e o porquê, o que é reutilizável e como a
+  equipe trabalhou. Construído na [parte 16](../16-fechamento/01-o-que-o-readme-precisa-ter.md).
 - `LICENSE.md`: a licença que permite a outros projetos reutilizarem o gerador. Construído na
-  [parte 9](../09-gerador/06-a-licenca.md).
+  [parte 9](../09-gerador/07-a-licenca.md).
 - `.gitignore`: a lista de arquivos gerados que não entram no repositório. Construído na
-  [parte 3](../03-ambiente/05-flake8-e-gitignore.md).
+  [parte 3](../03-ambiente/07-flake8-e-gitignore.md).
 
 ## 10. Bônus
 
-Itens opcionais, além do obrigatório, que só contam com a parte obrigatória toda funcionando. O
-enunciado dá exemplos, e este projeto tem quatro:
+Itens opcionais, além do obrigatório. O enunciado dá três exemplos, e este projeto implementa os
+três:
 
 - o tabuleiro de Pac-Man **sem nenhum** beco sem saída;
 - três algoritmos diferentes para cavar o labirinto;
-- a animação da geração no terminal;
-- as cores do "42", a interação opcional do item 6.
+- a animação da geração no terminal.
 
-Explicados na [parte 15](../15-bonus/01-os-bonus.md).
+Explicados na [parte 15](../15-bonus/01-os-bonus.md). As cores do "42" não são bônus: são a
+interação opcional do item 6, que faz parte do menu. A lista de critérios que acompanha o
+enunciado (as perguntas usadas para conferir o projeto pronto) só considera os bônus quando a
+parte obrigatória está toda certa.

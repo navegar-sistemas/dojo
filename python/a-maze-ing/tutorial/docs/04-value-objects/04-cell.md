@@ -102,7 +102,7 @@ passo para o Norte dá `0,-1`, uma posição que não existe:
 ![Do canto 0,0, o passo para o Norte dá 0,-1 e o passo para o Oeste dá -1,0, as duas fora da grade](/img/value-objects/cell-step-canto.svg)
 
 Quem sabe o tamanho da grade é o `Maze`, a grade de paredes
-([parte 5](../05-maze/03-vizinhos.md)): o método `Maze.neighbour` chama `step` e devolve `None`
+([parte 5](../05-maze/04-vizinhos.md)): o método `Maze.neighbour` chama `step` e devolve `None`
 quando o resultado cai fora. Cada classe responde pelo que conhece.
 
 ## `as_tuple`: a saída do `mazegen`

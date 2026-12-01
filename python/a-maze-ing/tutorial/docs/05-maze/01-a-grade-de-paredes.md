@@ -29,7 +29,7 @@ flowchart LR
   para criar rotas alternativas.
 - O **Solver** acha o caminho mais curto da entrada à saída, no labirinto já pronto.
 - No fim, a grade pronta sai do `Maze` como uma cópia, pelo método `rows`
-  ([A cópia da grade](./08-a-copia-da-grade.md)).
+  ([A cópia da grade](./09-a-copia-da-grade.md)).
 
 A ordem em que o tutorial **constrói** essas classes é outra: o Carver na
 [parte 6](../06-carver/01-labirinto-perfeito.md), o Solver na
@@ -40,7 +40,7 @@ A ordem em que o tutorial **constrói** essas classes é outra: o Carver na
 
 Uma **entidade** é um objeto cujo estado muda, mas que protege as próprias regras: nenhum dos
 seus métodos deixa o objeto num estado proibido (os papéis estão na
-[parte 2](../02-arquitetura/04-papeis-das-classes.md)). O `Maze` é a única entidade do gerador:
+[parte 2](../02-arquitetura/05-papeis-das-classes.md)). O `Maze` é a única entidade do gerador:
 as paredes mudam o tempo todo, mas três regras do enunciado nunca podem quebrar:
 
 - **coerência**: duas células vizinhas concordam sobre a parede que dividem. Se uma diz que tem
@@ -74,11 +74,11 @@ num único arquivo, `mazegen/entities/maze.py`:
 
 | Página | Métodos | O problema que resolvem |
 |---|---|---|
-| [O construtor](./09-o-construtor.md) | `__init__` | criar a grade com todas as paredes fechadas |
-| [Consultar a grade](./02-consultar-a-grade.md) | `__contains__`, `cells`, `walls` | a posição existe? quais são as células? quais paredes uma célula tem? |
-| [Vizinhos: a borda e o "42"](./03-vizinhos.md) | `neighbour`, `is_open` | quem está do outro lado de uma parede? dá para passar? |
-| [Abrir e fechar paredes](./04-abrir-e-fechar.md) | `open_wall`, `close_wall`, `_other_side` | mudar uma parede sem quebrar as regras |
-| [Passagens e becos](./05-passagens-e-becos.md) | `passages`, `closed_sides`, `dead_ends` | por onde se anda? onde estão os becos sem saída? |
-| [Contar ciclos](./06-contar-ciclos.md) | `loop_count` | o tabuleiro Pac-Man tem rotas alternativas suficientes? |
-| [Áreas abertas 3x3](./07-areas-abertas-3x3.md) | `find_open_3x3`, `_window_open` | algum bloco 3x3 em volta de uma célula ficou sem paredes por dentro? |
-| [A cópia da grade](./08-a-copia-da-grade.md) | `rows` | entregar a grade pronta sem deixar ninguém mexer nela |
+| [O construtor](./02-o-construtor.md) | `__init__` | criar a grade com todas as paredes fechadas |
+| [Consultar a grade](./03-consultar-a-grade.md) | `__contains__`, `cells`, `walls` | a posição existe? quais são as células? quais paredes uma célula tem? |
+| [Vizinhos: a borda e o "42"](./04-vizinhos.md) | `neighbour`, `is_open` | quem está do outro lado de uma parede? dá para passar? |
+| [Abrir e fechar paredes](./05-abrir-e-fechar.md) | `open_wall`, `close_wall`, `_other_side` | mudar uma parede sem quebrar as regras |
+| [Passagens e becos](./06-passagens-e-becos.md) | `passages`, `closed_sides`, `dead_ends` | por onde se anda? onde estão os becos sem saída? |
+| [Contar ciclos](./07-contar-ciclos.md) | `loop_count` | o tabuleiro Pac-Man tem rotas alternativas suficientes? |
+| [Áreas abertas 3x3](./08-areas-abertas-3x3.md) | `find_open_3x3`, `_window_open` | algum bloco 3x3 em volta de uma célula ficou sem paredes por dentro? |
+| [A cópia da grade](./09-a-copia-da-grade.md) | `rows` | entregar a grade pronta sem deixar ninguém mexer nela |

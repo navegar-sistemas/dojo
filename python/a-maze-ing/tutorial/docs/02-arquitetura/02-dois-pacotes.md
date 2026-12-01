@@ -16,7 +16,7 @@ Três palavras que aparecem o tempo todo daqui em diante:
 
 - Um **pacote** é uma pasta de arquivos `.py` com um arquivo chamado `__init__.py` dentro, que
   o Python importa pelo nome da pasta. A pasta `mazegen/` é o pacote `mazegen`. A
-  [parte 3](../03-ambiente/07-pacotes-do-mazegen.md) mostra como criar um.
+  [parte 3](../03-ambiente/09-pacotes-do-mazegen.md) mostra como criar um.
 - **Importar** é trazer o código de outro arquivo para usar no arquivo atual. A linha
   `from mazegen import MazeGenerator` deixa usar a classe `MazeGenerator`, escrita em outro
   lugar.
@@ -34,14 +34,14 @@ Tudo o que é necessário para **gerar** um labirinto, e nada mais:
 - a classe `MazeGenerator`, que outro projeto usa.
 
 Esse pacote vira o arquivo `mazegen-1.0.0-py3-none-any.whl` (um **wheel**: o formato de arquivo
-que o `pip install` aceita, construído na [parte 9](../09-gerador/08-o-pacote.md)). O nome do
+que o `pip install` aceita, construído na [parte 9](../09-gerador/09-o-pacote.md)). O nome do
 arquivo diz o que ele é:
 
 | Pedaço do nome | Significado |
 |---|---|
 | `mazegen` | o nome do pacote |
 | `1.0.0` | a versão |
-| `py3` | a etiqueta diz só "Python 3"; a versão mínima, 3.10, fica registrada dentro do pacote ([parte 3](../03-ambiente/04-pyproject.md)) |
+| `py3` | a etiqueta diz só "Python 3"; a versão mínima, 3.10, fica registrada dentro do pacote ([parte 3](../03-ambiente/06-pyproject.md)) |
 | `none` | não traz código compilado para uma versão específica do Python |
 | `any` | serve em qualquer sistema: Linux, macOS ou Windows |
 
@@ -103,11 +103,11 @@ outra biblioteca. Nenhuma seta sai do `mazegen`: ele não depende de ninguém.
 ## O que o `mazegen` mostra para fora
 
 Todo pacote tem um arquivo `__init__.py`, que o Python executa na primeira vez que alguém
-importa o pacote (a [parte 3](../03-ambiente/07-pacotes-do-mazegen.md) cria esses arquivos).
+importa o pacote (a [parte 3](../03-ambiente/09-pacotes-do-mazegen.md) cria esses arquivos).
 Quando alguém escreve `import mazegen`, o Python executa o `mazegen/__init__.py`, e o que esse
 arquivo importa fica disponível direto pelo nome do pacote. Ele importa só duas classes, com
 estas duas linhas (o arquivo completo é escrito na
-[parte 9](../09-gerador/05-documentacao-do-modulo.md)):
+[parte 9](../09-gerador/06-documentacao-do-modulo.md)):
 
 ```python
 from mazegen.errors import MazeError

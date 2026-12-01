@@ -16,7 +16,7 @@ escolhe o caractere certo para cada encontro de paredes.
 Num terminal, cada caractere ocupa um retângulo do mesmo tamanho, e os retângulos ficam colados
 uns nos outros, em linhas e colunas. A tabela **Unicode** numera os caracteres de todas as
 escritas do mundo; os 128 primeiros são os da tabela ASCII
-([página 7](./08-sequencias-ansi.md)), e entre os outros há um grupo feito para desenhar
+([página 7](./07-sequencias-ansi.md)), e entre os outros há um grupo feito para desenhar
 molduras: os **caracteres de caixa** (*box-drawing characters*).
 
 Um caractere de caixa é desenhado de modo que as suas linhas encostem nas bordas do retângulo.
@@ -97,9 +97,9 @@ e 5; as constantes dão nome a eles, para o desenho escrever `Box.HORIZONTAL` em
 caractere. O desenho do labirinto usa o método em dois lugares:
 
 - nos **cantos**: em cada canto, ele soma os bits das paredes que saem dali e pede o caractere
-  com esses braços ([parte 13](../13-tela/03-paredes-e-cantos.md));
+  com esses braços ([parte 13](../13-tela/04-paredes-e-cantos.md));
 - no **centro** de cada célula do caminho mais curto: os braços são os lados que levam à célula
-  anterior e à seguinte do caminho ([parte 13](../13-tela/05-o-caminho-em-ciano.md)).
+  anterior e à seguinte do caminho ([parte 13](../13-tela/06-o-caminho-em-ciano.md)).
 
 ## O arquivo completo
 
@@ -139,7 +139,7 @@ class Box:
 ## Experimente
 
 Na raiz do projeto, o trecho pede alguns caracteres pela soma dos braços e monta uma caixa com
-os quatro cantos. O `|` é o "ou" bit a bit ([parte 1](../01-o-problema/08-ler-e-mudar-paredes.md)):
+os quatro cantos. O `|` é o "ou" bit a bit ([parte 1](../01-o-problema/03-ler-e-mudar-paredes.md)):
 `2 | 4` liga os bits de Leste e de Sul, e dá 6.
 
 ```bash

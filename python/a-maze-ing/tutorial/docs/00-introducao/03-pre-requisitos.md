@@ -80,7 +80,7 @@ O `make` é a única ferramenta que precisa existir antes. Confira com `make --v
 
 ## A pasta do projeto
 
-Todo o código fica numa pasta só, que é a pasta entregue (o repositório git). O tutorial a
+Todo o código fica numa pasta só, o repositório git do projeto. O tutorial a
 chama de **raiz do projeto**, e todo caminho de arquivo citado, como `mazegen/errors.py` ou
 `amazeing/ui/menu.py`, é relativo a ela.
 
@@ -110,10 +110,10 @@ EOF
 ```
 
 Quando um exemplo cria arquivos para experimentar, o próprio bloco termina apagando-os, para
-eles não irem parar na entrega.
+eles não irem parar no repositório.
 
 O programa inteiro só fica pronto no fim da
-[parte 14](../14-menu-e-main/06-saidas-e-erros-inesperados.md). A partir daí ele roda com
+[parte 14](../14-menu-e-main/09-saidas-e-erros-inesperados.md). A partir daí ele roda com
 `make run` ou com `.venv/bin/python a_maze_ing.py config.txt`, que é o
 `python3 a_maze_ing.py config.txt` do enunciado usando o Python do ambiente virtual.
 

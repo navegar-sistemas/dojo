@@ -13,20 +13,22 @@ ponto, e quem chamou pode capturar o erro com `try`/`except`. O tipo de exceçã
 
 ## Quando ela aparece
 
-`MazeError` é a única exceção que o `mazegen` levanta. Ela sai em duas situações:
+`MazeError` é a única exceção que o `mazegen` levanta. Ela sai em três situações:
 
 | Quem levanta | Quando | Exemplo de mensagem |
 |---|---|---|
 | a criação do `MazeGenerator` (a classe principal do gerador, [parte 9](../09-gerador/01-a-fachada.md)) | um parâmetro impossível | `width must be between 1 and 100, got 0` |
 | o `Maze`, a grade de paredes ([parte 5](../05-maze/01-a-grade-de-paredes.md)) | o próprio gerador tentou abrir uma parede proibida | `internal: cannot change a border or "42" wall` |
+| o `Solver`, a busca do caminho mais curto ([parte 7](../07-solver/01-busca-em-largura.md)) | a saída ficou fora do alcance da entrada | `internal: exit is not reachable from entry` |
 
 O limite de 1 a 100 da primeira mensagem é uma escolha do projeto, não do enunciado
-([explicada na parte 3](../03-ambiente/06-config-txt.md)).
+([explicada na parte 3](../03-ambiente/08-config-txt.md)).
 
-A segunda linha nunca deveria aparecer: ela marca um erro no próprio código do gerador, não um
-pedido errado de quem o usa. Gerar o labirinto, com `generate()`, não levanta exceção nenhuma:
-tudo o que poderia dar errado é recusado antes, na criação do `MazeGenerator`
-([parte 9](../09-gerador/03-generate.md)).
+As duas últimas linhas nunca deveriam aparecer: elas marcam um erro no próprio código do gerador,
+não um pedido errado de quem o usa. Sem defeito no código, gerar o labirinto, com `generate()`,
+não levanta exceção nenhuma: tudo o que poderia dar errado é recusado antes, na criação do
+`MazeGenerator`
+([parte 9](../09-gerador/04-generate.md)).
 
 `MazeError` vem primeiro porque não depende de nada, e todas as outras peças podem levantá-la.
 
@@ -50,7 +52,7 @@ um `except ValueError` também capturaria erros que não têm nada a ver com o l
 `int("abc")` esquecido em outro ponto do programa, e o problema verdadeiro ficaria escondido. Um
 tipo próprio diz de onde o erro veio.
 
-O `a_maze_ing.py` ([parte 14](../14-menu-e-main/05-a-barreira-de-erros.md)) captura `MazeError` e
+O `a_maze_ing.py` ([parte 14](../14-menu-e-main/07-a-barreira-de-erros.md)) captura `MazeError` e
 os erros da aplicação no mesmo lugar e imprime `Error: <mensagem>`, sem o *traceback* (a
 listagem de erro que o Python mostra quando ninguém captura a exceção).
 

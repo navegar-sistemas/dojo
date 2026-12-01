@@ -98,12 +98,13 @@ cada célula é pai de si mesma: 282 raízes, 282 árvores. A busca da raiz é o
 - `while parent[cell] != cell:` sobe enquanto a célula não for a raiz.
 - `parent[cell] = parent[parent[cell]]` é o **encurtamento pela metade** (*path halving*): antes
   de subir, a célula passa a apontar para o **avô**, pulando um degrau. Sem isso, as uniões podem
-  formar cadeias longas de pais, e numa grade 100x100 cada busca subiria por milhares de células;
-  com o encurtamento, cada busca deixa a cadeia mais curta para a próxima.
+  formar cadeias longas de pais: num Kruskal 100x100, com as sementes de 1 a 100, a subida mais
+  longa de cada labirinto passa por 417 a 567 pais. Com o encurtamento, cada busca deixa a cadeia
+  mais curta para a próxima, e a subida mais longa fica em 6 ou 7.
 - `cell = parent[cell]` sobe para esse avô.
 - `@staticmethod` marca um método que não recebe `self`: ele não usa nenhum dado do objeto, só os
   argumentos, e se chama direto pela classe, como `Carver._root(parent, cell)`
-  ([parte 10](../10-utilitarios/02-inteiros-sem-surpresa.md)). Dentro da classe, `self._root(...)`
+  ([parte 10](../10-utilitarios/03-inteiros-sem-surpresa.md)). Dentro da classe, `self._root(...)`
   também funciona.
 
 Numa cadeia `0,0 → 1,0 → 2,0 → 3,0`, com `3,0` a raiz, a busca a partir de `0,0` devolve `3,0` e
@@ -156,7 +157,7 @@ Cell(x=2, y=0) Cell(x=2, y=0) Cell(x=3, y=0)
 ```
 
 - `parent` começa com cada célula livre apontando para si mesma. `maze.cells()` percorre a grade
-  pulando o "42" ([parte 5](../05-maze/02-consultar-a-grade.md)).
+  pulando o "42" ([parte 5](../05-maze/03-consultar-a-grade.md)).
 - `walls` é a lista das paredes de dentro, cada uma como um par (célula, lado). Cada parede
   interna separa duas células, e olhar só o lado **Leste** e o **Sul** de cada célula conta cada
   parede uma vez: a parede Oeste de uma célula é a Leste da vizinha, e a Norte é a Sul da de cima.
@@ -253,7 +254,7 @@ backtracker deixa de 24 a 37 becos reais; o Kruskal, de 74 a 95; o Prim, de 74 a
 baixo, os três tabuleiros de Pac-Man saem com 0 becos reais, mas com quantidades diferentes de
 ciclos: cada beco aberto pelo *braiding* liga duas células que já estavam ligadas, e por isso cria
 um ciclo. Com a semente 42, são 32 ciclos no backtracker, 63 no Kruskal e 67 no Prim
-([página 6](./06-validar-os-bonus.md)): os tabuleiros do Kruskal e do Prim ficam mais abertos.
+([página 5](./05-validar-os-bonus.md)): os tabuleiros do Kruskal e do Prim ficam mais abertos.
 
 O backtracker continua sendo o padrão, por escolha do projeto, por dois motivos:
 
@@ -344,7 +345,7 @@ O construtor ganha um último parâmetro, com o backtracker como padrão:
 ```
 
 Por ser o último e ter valor padrão, quem já usava o pacote sem ele continua funcionando. A
-validação entra na sequência das outras ([parte 9](../09-gerador/02-validar-os-parametros.md)):
+validação entra na sequência das outras ([parte 9](../09-gerador/03-validar-os-parametros.md)):
 
 ```python
         if algorithm not in ALGORITHMS:
@@ -381,7 +382,7 @@ O nome fica guardado com os outros parâmetros e chega ao `Carver` em cada `gene
 ```
 
 A documentação do pacote, a docstring de `mazegen/__init__.py`
-([parte 9](../09-gerador/05-documentacao-do-modulo.md)), descreve o parâmetro, o erro novo e usa o
+([parte 9](../09-gerador/06-documentacao-do-modulo.md)), descreve o parâmetro, o erro novo e usa o
 Prim no exemplo:
 
 ```text
@@ -423,7 +424,7 @@ DEFAULT_ALGORITHM = "backtracker"
 ```
 
 - `raw` é o dicionário das chaves lidas do arquivo, já em maiúsculas e com os valores sem espaços
-  em volta ([parte 11](../11-configuracao/06-linha-a-linha.md)). `raw.get("ALGORITHM",
+  em volta ([parte 11](../11-configuracao/09-linha-a-linha.md)). `raw.get("ALGORITHM",
   DEFAULT_ALGORITHM)` devolve o valor da chave, ou o padrão quando ela não está no arquivo.
 - `.lower()` passa o valor para minúsculas: `Prim`, `PRIM` e `prim` valem o mesmo, como as chaves
   e os booleanos do arquivo, que também são aceitos em qualquer caixa.
@@ -434,7 +435,7 @@ DEFAULT_ALGORITHM = "backtracker"
   output_file, perfect, seed, algorithm, animation)`. O `animation` é o bônus da
   [próxima página](./04-a-animacao.md).
 
-O `a_maze_ing.py` ([parte 14](../14-menu-e-main/04-o-composition-root.md)) passa o campo ao
+O `a_maze_ing.py` ([parte 14](../14-menu-e-main/05-o-composition-root.md)) passa o campo ao
 gerador:
 
 ```python
@@ -455,7 +456,7 @@ E o `config.txt` ganha a chave comentada, com os três valores aceitos no coment
 
 Na raiz do projeto, uma cópia do `config.txt` com `ALGORITHM=Kruskal`, em maiúscula, e
 `SEED=42`. O `sed -e` aplica as duas trocas na mesma cópia: cada `s/A/B/` troca o texto `A` pelo
-`B`, e `^` e `$` exigem a linha inteira igual ([página 6](./06-validar-os-bonus.md) explica com
+`B`, e `^` e `$` exigem a linha inteira igual ([página 5](./05-validar-os-bonus.md) explica com
 calma):
 
 ```bash
@@ -486,7 +487,7 @@ código de saída: 1
 ```
 
 A linha de erro aparece mesmo com o `> /dev/null`, porque vai para a saída de erros, que o `>` não
-redireciona ([parte 14](../14-menu-e-main/05-a-barreira-de-erros.md)).
+redireciona ([parte 14](../14-menu-e-main/07-a-barreira-de-erros.md)).
 
 ## Os arquivos completos
 
@@ -755,10 +756,17 @@ class MazeGenerator:
 
         Args:
             on_step: Called after every wall change with the grid being
-                built, height rows of width wall masks, to be read during
-                the call only; None for no call. It does not change the
-                maze.
+                built, height rows of width wall masks, to be read and not
+                changed, during the call only; None for no call. The maze
+                comes out the same with or without it.
+
+        Raises:
+            MazeError: on_step is neither None nor callable, or an internal
+                invariant broke, a bug.
         """
+        if on_step is not None and not callable(on_step):
+            raise MazeError(f"on_step must be None or callable, "
+                            f"got {on_step!r}")
         maze = Maze(self._width, self._height, self._pattern42, on_step)
         Carver().carve(maze, self._entry, self._rng, self._algorithm)
         if not self._perfect:
@@ -936,7 +944,8 @@ seed=None, algorithm="backtracker") takes:
         e.g. (19, 14); None means the bottom-right cell.
     perfect (bool, default False): True builds a perfect maze, with
         exactly one path between any two cells; False builds a
-        Pac-Man board, with at least two loops and no dead end; e.g. True.
+        Pac-Man board, with at least two loops and no dead end besides
+        the cells walled in by the "42"; e.g. True.
     seed (int | None, default None): seed of the random source, e.g. 42;
         the same seed gives the same sequence of mazes; None gives a
         different one on every run.
@@ -961,13 +970,16 @@ Each call to generate(on_step=None) builds a new maze and fills:
     solution (str): the shortest path from entry to exit, one letter
         N, E, S or W per step.
 
-on_step, when given, is called after every wall change with the grid
-being built, in the same format as grid, to be read during the call
-only; it serves to animate the generation and does not change the maze.
+on_step, None or a callable, is called after every wall change with
+the grid being built, in the same format as grid, to be read and not
+changed, during the call only; it serves to animate the generation and
+the maze comes out the same with or without it. Anything else raises
+MazeError.
 
 pattern (set[tuple[int, int]]) holds the (x, y) cells of the "42" from
-the constructor on. It is empty when the maze is smaller than 9x7 and
-the "42" does not fit; the maze is generated without it.
+the constructor on. It is empty when the maze is narrower than 9 or
+shorter than 7 cells and the "42" does not fit; the maze is generated
+without it.
 
 Example:
     from mazegen import MazeGenerator

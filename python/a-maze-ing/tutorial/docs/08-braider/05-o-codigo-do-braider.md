@@ -28,7 +28,7 @@ executa uma operação e não guarda nada entre uma chamada e outra.
 *Braid* quer dizer "trançar".
 
 - Recebe o labirinto **perfeito** que o `Carver` acabou de cavar e o altera no lugar.
-- Recebe o **mesmo** `rng` que o `Carver` usou ([parte 6](../06-carver/04-a-seed.md)). Os sorteios
+- Recebe o **mesmo** `rng` que o `Carver` usou ([parte 6](../06-carver/05-a-seed.md)). Os sorteios
   do braiding continuam a sequência da escavação, e a semente fixa o tabuleiro inteiro.
 - A ordem importa: o passo (a) primeiro, porque costuma criar ciclos de sobra; o passo (b) só
   completa o que faltar.
@@ -53,7 +53,7 @@ abaixo de `class Braider:`) registra essa promessa para quem ler o código.
 
 A única condição é de tamanho: a grade precisa comportar 2 ciclos. O `MazeGenerator` recusa as
 grades que não comportam antes de chamar o `Braider`
-([parte 9](../09-gerador/02-validar-os-parametros.md)).
+([parte 9](../09-gerador/03-validar-os-parametros.md)).
 
 ## O arquivo completo
 
@@ -94,8 +94,9 @@ class Braider:
         instead. The dead end has two passages after the opening, so it is
         a corner of that window, and that wall never touches a corner. In
         a fully open window the centre has 4 passages and its north cell
-        3; after the closing they keep 3 and 2. No cell becomes a dead end
-        and the window stays connected, so the maze does too.
+        at least 3; after the closing they keep 3 and at least 2. No cell
+        becomes a dead end and the window stays connected, so the maze
+        does too.
 
         Args:
             maze: Maze changed in place.
@@ -170,10 +171,10 @@ EOF
 ```
 
 - O mesmo `rng` passa do `Carver` para o `Braider`, como o gerador fará.
-- `dead_ends()` lista os becos reais ([parte 5](../05-maze/05-passagens-e-becos.md)) e
-  `loop_count()` conta os ciclos ([parte 5](../05-maze/06-contar-ciclos.md)).
+- `dead_ends()` lista os becos reais ([parte 5](../05-maze/06-passagens-e-becos.md)) e
+  `loop_count()` conta os ciclos ([parte 5](../05-maze/07-contar-ciclos.md)).
 - A última conferência pergunta a `find_open_3x3` por cada célula do labirinto
-  ([parte 5](../05-maze/07-areas-abertas-3x3.md)). Assim toda janela com alguma célula livre é
+  ([parte 5](../05-maze/08-areas-abertas-3x3.md)). Assim toda janela com alguma célula livre é
   conferida, e uma janela com célula do "42" nunca está aberta. `all(...)` dá `True` quando todas
   as respostas são `None`.
 

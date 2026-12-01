@@ -15,7 +15,7 @@ completo.
 
 | Propriedade | `NORTH` | `EAST` | `SOUTH` | `WEST` | Quem usa |
 |---|---|---|---|---|---|
-| `opposite` | `SOUTH` | `WEST` | `NORTH` | `EAST` | o `Maze`, a grade de paredes ([parte 5](../05-maze/04-abrir-e-fechar.md)), para manter as duas células de uma parede de acordo |
+| `opposite` | `SOUTH` | `WEST` | `NORTH` | `EAST` | o `Maze`, a grade de paredes ([parte 5](../05-maze/05-abrir-e-fechar.md)), para manter as duas células de uma parede de acordo |
 | `dx` | `0` | `1` | `0` | `-1` | o método `step` da `Cell`, a posição de uma célula (página [Cell](./04-cell.md)), para andar um passo |
 | `dy` | `-1` | `0` | `1` | `0` | o mesmo `step` da `Cell` |
 | `letter` | `"N"` | `"E"` | `"S"` | `"W"` | o `Solver`, que acha o caminho mais curto ([parte 7](../07-solver/02-pais-e-letras.md)), para escrever o caminho |
@@ -25,7 +25,7 @@ completo.
 A parede Leste de uma célula é **a mesma** parede que a Oeste da vizinha da direita. O enunciado
 exige que as duas células concordem sobre ela (a regra de **coerência**): se uma diz "fechada", a
 outra também diz. Por isso, ao abrir o Leste da célula `x,y`, o `Maze`
-([parte 5](../05-maze/04-abrir-e-fechar.md)) também abre o `EAST.opposite`, isto é, o Oeste, da
+([parte 5](../05-maze/05-abrir-e-fechar.md)) também abre o `EAST.opposite`, isto é, o Oeste, da
 célula `x+1,y`.
 
 ### `dx` e `dy`: quanto anda um passo
@@ -126,7 +126,7 @@ lado a lado, onde dá para conferir de uma vez.
 
 O arquivo completo, abaixo, tem uma **docstring** (o texto entre `"""` que documenta) na classe
 e em cada método: o enunciado exige docstrings em funções e classes. Elas seguem o estilo Google,
-escolha do projeto ([parte 3](../03-ambiente/07-pacotes-do-mazegen.md)): uma frase de resumo e
+escolha do projeto ([parte 3](../03-ambiente/09-pacotes-do-mazegen.md)): uma frase de resumo e
 seções com nome, como `Returns:`, o que o método devolve.
 
 ## O arquivo completo

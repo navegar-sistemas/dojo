@@ -34,6 +34,8 @@ Funcionalidade: Qualidade de código
       | só WÍDTH=20 e HEÍGHT=15, com acento     | erro citando WIDTH, HEIGHT, ENTRY, EXIT, OUTPUT_FILE, PERFECT; motivo: chave obrigatória ausente |
       | só espaços e tabulações                 | erro citando WIDTH, HEIGHT, ENTRY, EXIT, OUTPUT_FILE, PERFECT; motivo: chave obrigatória ausente |
       | BOM UTF-8 + config base                 | sucesso                                                                                          |
+      | config base com WIDTH de 4300 zeros à esquerda | erro citando WIDTH                                                                          |
+      | config base com OUTPUT_FILE com caractere nulo | erro citando cannot write output file, embedded null byte                                   |
 
   # pdf: "Use try-except"
   # pdf: "blocks to manage potential errors."

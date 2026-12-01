@@ -8,14 +8,14 @@ title: O caminho em células
 O caminho mais curto vem do gerador como **letras**: `EES` quer dizer "um passo para a direita
 (Leste), outro para a direita, um para baixo (Sul)". O arquivo de saída grava exatamente essas
 letras. O desenho na tela, porém, precisa saber **por quais células** passa a linha ciano
-([parte 13](../13-tela/05-o-caminho-em-ciano.md)). O método `path()` do retrato traduz as
+([parte 13](../13-tela/06-o-caminho-em-ciano.md)). O método `path()` do retrato traduz as
 letras em células.
 
 ## A tradução, passo a passo
 
 Um exemplo pequeno: uma grade de 3 colunas por 2 linhas sem nenhuma parede por dentro (só a
 borda), com a entrada em `0,0`, a saída em `2,1` e o caminho `EES`. É outro 3x2, diferente do
-exemplo `d53`/`d56` da [parte 1](../01-o-problema/04-o-arquivo-de-saida.md): esta grade é
+exemplo `d53`/`d56` da [parte 1](../01-o-problema/05-o-arquivo-de-saida.md): esta grade é
 escrita à mão, toda aberta, para o caminho ficar simples.
 
 ![Grade 3 por 2 sem paredes internas, com o caminho EES e a posição de cada célula na lista do caminho](/img/geracao/caminho-3x2.svg)
@@ -100,7 +100,7 @@ Recalcular é barato: uma soma por passo, e mesmo numa grade 100x100 o caminho t
 caminho interno (`mazegen.value_objects.direction`), porque o pacote só oferece diretamente
 `MazeGenerator` e `MazeError`. A aplicação mora no mesmo repositório e muda junto com o
 `mazegen`, por isso pode usar o caminho interno; um projeto de fora, que instala o pacote, não
-deveria ([parte 11](../11-configuracao/08-o-maze-config-completo.md)).
+deveria ([parte 11](../11-configuracao/06-o-maze-config-completo.md)).
 
 ```python title="amazeing/domain/value_objects/generated_maze.py"
 """Immutable snapshot of one generation."""

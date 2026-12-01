@@ -42,22 +42,21 @@ A seção tem um tópico por peça do gerador, cada um com o nome da técnica e 
   menos 2 ciclos, e por isso não há nova tentativa nem falha.
 - **Nenhuma área aberta 3x3.** O enunciado proíbe um bloco de 3x3 células sem nenhuma parede por
   dentro, e a lista de critérios manda perguntar como isso foi implementado ou verificado. O README
-  responde as duas coisas ([parte 8](../08-braider/04-a-regra-do-3x3.md)):
+  responde com o mecanismo e com o argumento de que ele basta
+  ([parte 8](../08-braider/04-a-regra-do-3x3.md)):
   - o labirinto perfeito não tem ciclos e por isso não comporta um 3x3 aberto, que teria vários;
   - no modo Pac-Man, depois de abrir um beco, `Maze.find_open_3x3` olha só as até 9 janelas 3x3
     em volta dele; se uma ficou com as 12 paredes de dentro abertas, a parede entre o centro dela
     e a célula ao norte do centro é fechada. O beco é um canto dessa janela, e as duas células da
     parede fechada ficam com pelo menos 2 passagens: nenhum beco volta;
   - as paredes extras não completam um 3x3: uma janela com 11 paredes de dentro abertas já tem 3
-    ciclos, e as aberturas extras param em 2;
-  - a conferência: a suíte de testes do projeto roda o `maze_analyzer.py` em 100 sementes de cada
-    algoritmo.
+    ciclos, e as aberturas extras param em 2.
 - **Caminho mais curto**: **busca em largura** a partir da entrada, olhando as vizinhas na ordem
   N, E, S, W. A busca em largura explora primeiro todas as células a 1 passo, depois as a 2
   passos, e assim por diante; por isso o primeiro caminho que chega à saída é o mais curto
   ([parte 7](../07-solver/01-busca-em-largura.md)).
 - **O "42"**: o desenho dos dois algarismos, o tamanho do bloco e a fórmula da posição
-  ([parte 1](../01-o-problema/06-o-padrao-42.md)).
+  ([parte 1](../01-o-problema/08-o-padrao-42.md)).
 
 "Por que" não é "porque é o mais conhecido". É o que o algoritmo traz de concreto ao projeto:
 aqui, poucos becos, que é exatamente o que o modo padrão (Pac-Man) precisa eliminar. As partes 6
@@ -115,10 +114,10 @@ code that goes into the wheel.
 
 ("A parte reutilizável é o pacote `mazegen`; é o único código que vai para o *wheel*.") O
 **wheel** é o arquivo `.whl`, o formato pronto para instalar com `pip`
-([parte 9](../09-gerador/08-o-pacote.md)).
+([parte 9](../09-gerador/09-o-pacote.md)).
 
 Depois vem o mesmo texto da **docstring** de `mazegen/__init__.py`, o texto entre `"""` no começo
-do pacote que o documenta ([parte 9](../09-gerador/05-documentacao-do-modulo.md)): cada parâmetro
+do pacote que o documenta ([parte 9](../09-gerador/06-documentacao-do-modulo.md)): cada parâmetro
 do construtor com nome, tipo, valor padrão e exemplo, inclusive o `algorithm` dos três
 algoritmos; os erros que o construtor levanta; o ouvinte opcional `on_step` de `generate`, que
 serve à animação ([parte 15](../15-bonus/04-a-animacao.md)); e os atributos `grid` (as paredes),

@@ -366,6 +366,16 @@ CONTEUDOS: dict[str, Callable[[], bytes]] = {
     "config base com WIDTH de 100000 dígitos": lambda: _texto(
         ["WIDTH=" + "9" * 100000, *CONFIG_BASE[1:]]
     ),
+    "config base com WIDTH de 4300 zeros à esquerda": lambda: _texto(
+        ["WIDTH=" + "0" * 4300 + "20", *CONFIG_BASE[1:]]
+    ),
+    "config base com OUTPUT_FILE com caractere nulo": lambda: _texto(
+        [
+            "OUTPUT_FILE=saida\x00.txt" if linha.startswith("OUTPUT_FILE=")
+            else linha
+            for linha in CONFIG_BASE
+        ]
+    ),
     "só WÍDTH=20 e HEÍGHT=15, com acento": (
         lambda: _texto(["WÍDTH=20", "HEÍGHT=15"])
     ),

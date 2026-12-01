@@ -114,4 +114,4 @@ As colunas dos lados estão na mesma ordem em que o binário se escreve:
 | `f` | 1 | 1 | 1 | 1 | 8 + 4 + 2 + 1 | todas |
 
 Guardar as paredes como número também deixa simples, no código, perguntar por uma parede e
-abrir ou fechar uma parede. A [próxima página](./08-ler-e-mudar-paredes.md) mostra como.
+abrir ou fechar uma parede. A [próxima página](./03-ler-e-mudar-paredes.md) mostra como.

@@ -62,9 +62,9 @@ flowchart TD
     pattern -- não --> error
 ```
 
-Cada `não` levanta `ConfigError` com uma mensagem e encerra o `create`. As regras 1 a 3 estão
-nesta página; as regras 4 a 7, na [próxima](./04-o-42-e-o-arquivo-completo.md). É a regra 4 que
-recusa uma coordenada como `-1,0`, que o conversor aceita como formato.
+Cada `não` levanta `ConfigError` com uma mensagem e encerra o `create`. As regras 4 a 7
+dependem do tamanho e estão em [As regras da grade e do "42"](./04-o-42-e-o-arquivo-completo.md);
+é a regra 4 que recusa uma coordenada como `-1,0`, que o conversor aceita como formato.
 
 ## 1. Chaves ausentes, todas de uma vez
 
@@ -132,13 +132,13 @@ for key, value in (("WIDTH", width), ("HEIGHT", height)):
 - `MIN_SIZE <= value <= MAX_SIZE` é uma comparação encadeada: o mesmo que
   `MIN_SIZE <= value and value <= MAX_SIZE`.
 - `MIN_SIZE` (1) e `MAX_SIZE` (100) são importados de `mazegen.generator`, o arquivo do
-  `MazeGenerator` ([parte 9](../09-gerador/10-construtor-e-atributos.md)): o `MazeConfig` e o gerador usam os
+  `MazeGenerator` ([parte 9](../09-gerador/02-construtor-e-atributos.md)): o `MazeConfig` e o gerador usam os
   mesmos limites e nunca discordam.
 
 O enunciado manda recusar tamanhos impossíveis, como negativos. O máximo 100 é escolha do
-projeto: grades muito maiores levam segundos para gerar e podem esgotar a memória
-([parte 1](../01-o-problema/03-o-arquivo-de-configuracao.md)). O tamanho vem antes das regras 4
-a 7 porque todas usam a largura e a altura.
+projeto: um desenho 100x100 já não cabe numa tela, e o tempo de geração cresce com o número de
+células ([parte 1](../01-o-problema/04-o-arquivo-de-configuracao.md)). O tamanho vem antes das
+regras 4 a 7 porque todas usam a largura e a altura.
 
-O `MazeConfig` só fica completo na [página 6](./08-o-maze-config-completo.md); o Experimente de lá
+O `MazeConfig` só fica completo na [página 6](./06-o-maze-config-completo.md); o Experimente de lá
 mostra estas regras e a ordem entre elas, com um arquivo que quebra duas regras de uma vez.

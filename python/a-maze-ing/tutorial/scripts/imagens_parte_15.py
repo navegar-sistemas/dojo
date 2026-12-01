@@ -368,7 +368,7 @@ def prim_images() -> None:
 
 
 def animation_images() -> None:
-    """Quadros da Animation real e as quatro cores do "42"."""
+    """Quadros da Animation real, do labirinto final e do gerado sem ela."""
     from amazeing.domain.entities.view_state import ViewState
     from amazeing.domain.value_objects.generated_maze import GeneratedMaze
     from amazeing.domain.value_objects.maze_config import MazeConfig
@@ -416,17 +416,6 @@ def animation_images() -> None:
          BONUS / "animacao-quadros.svg")
     print(f"animação: {len(frames)} quadros, {len(steps)} mudanças, "
           f"um quadro a cada {every}")
-
-    names = ("cinza (GREY)", "âmbar (AMBER)", "roxo (PURPLE)",
-             "verde-azulado (TEAL)")
-    state = ViewState()
-    colours = []
-    for index, name in enumerate(names):
-        colours.append((decode(renderer.render(final, state)),
-                        f"pattern_index = {index}: {name}"))
-        state.next_pattern_colour()
-    save(panels_svg(colours, arms, cw=5, ch=10, columns=2),
-         BONUS / "cores-do-42.svg")
 
 
 def main() -> None:

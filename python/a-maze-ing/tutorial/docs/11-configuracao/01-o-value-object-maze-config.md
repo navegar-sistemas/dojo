@@ -13,7 +13,7 @@ diga exatamente o quê. A leitura tem duas etapas, e o resultado fica guardado n
 
 ## Lembrando o arquivo
 
-O arquivo de configuração ([parte 1](../01-o-problema/03-o-arquivo-de-configuracao.md)) tem uma
+O arquivo de configuração ([parte 1](../01-o-problema/04-o-arquivo-de-configuracao.md)) tem uma
 opção por linha, no formato `CHAVE=valor`, e linhas começando com `#` são comentários:
 
 ```text
@@ -45,9 +45,9 @@ flowchart LR
   abrir, ler, pular comentários, separar chave e valor. Ele devolve um dicionário de textos, como
   `{"WIDTH": "20", "ENTRY": "0,0", ...}`. É um *repository*, o papel das classes que mexem em
   arquivo; nenhuma classe fora da camada `repositories` abre arquivos
-  ([parte 2](../02-arquitetura/04-papeis-das-classes.md)). A outra classe dessa camada, o
+  ([parte 2](../02-arquitetura/05-papeis-das-classes.md)). A outra classe dessa camada, o
   `FileMazeRepository`, grava o arquivo de saída
-  ([parte 12](../12-geracao-e-saida/05-gravando-o-arquivo.md)).
+  ([parte 12](../12-geracao-e-saida/06-gravando-o-arquivo.md)).
 - O `MazeConfig` (`amazeing/domain/value_objects/maze_config.py`) cuida das **regras**: o que é
   um valor válido. Ele não sabe que existe arquivo; recebe o dicionário e devolve os valores já
   convertidos, ou um erro.
@@ -88,7 +88,7 @@ anotados, o `__init__` (o construtor), o `__repr__` (o texto que o `print` mostr
 (a comparação com `==`). Ele já apareceu na `Cell` ([parte 4](../04-value-objects/04-cell.md)).
 `frozen=True` ("congelado") proíbe mudar um campo depois que o objeto existe: a linha
 `config.width = 0` levanta (lança) a exceção `FrozenInstanceError`. O
-[Experimente da página 6](./08-o-maze-config-completo.md#experimente) mostra isso funcionando,
+[Experimente da página 6](./06-o-maze-config-completo.md#experimente) mostra isso funcionando,
 depois que o arquivo estiver completo.
 
 ## Por que um value object
@@ -124,18 +124,18 @@ Por que não validar no `__init__`? O `__init__` que o `@dataclass` escreve rece
 **já convertidos** (`width=20`). O `create` recebe **textos** (`"20"`), converte, confere todas
 as regras e só no fim chama `cls(...)`, o `__init__`. Se uma regra falha, ele levanta
 `ConfigError` (a exceção de configuração da
-[parte 10](../10-utilitarios/05-a-hierarquia-app-error.md)) e o objeto nunca chega a existir.
+[parte 10](../10-utilitarios/02-a-hierarquia-app-error.md)) e o objeto nunca chega a existir.
 O resultado: **não existe `MazeConfig` inválido**.
 
 ## O gerador também valida
 
 O `MazeGenerator`, a classe do `mazegen` que gera o labirinto
-([parte 9](../09-gerador/02-validar-os-parametros.md)), já confere várias destas regras quando
+([parte 9](../09-gerador/03-validar-os-parametros.md)), já confere várias destas regras quando
 é criado. O `MazeConfig` confere de novo para a mensagem citar a **chave do arquivo**, que é o
-que o usuário escreveu. A [página 5](./07-validar-duas-vezes.md) mostra a diferença com
+que o usuário escreveu. A [página 5](./05-validar-duas-vezes.md) mostra a diferença com
 um exemplo.
 
 As próximas páginas constroem o `create`: converter cada texto
 ([página 2](./02-convertendo-um-valor.md)) e conferir as regras numa ordem fixa
 ([páginas 3 e 4](./03-a-ordem-das-validacoes.md)). O arquivo completo e os exemplos para rodar
-estão na [página 6](./08-o-maze-config-completo.md).
+estão na [página 6](./06-o-maze-config-completo.md).

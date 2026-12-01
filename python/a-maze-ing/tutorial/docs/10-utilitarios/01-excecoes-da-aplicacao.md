@@ -9,7 +9,7 @@ Muita coisa pode dar errado por causa do que o usuário escreveu: o arquivo de c
 existe, a largura é `abc`, o arquivo de saída aponta para uma pasta que não existe. O enunciado
 do projeto exige que, nesses casos, o programa **nunca quebre**: ele precisa terminar com uma
 mensagem de erro clara. Para isso, o programa mostra todo erro num formato só e usa exceções
-próprias, criadas na [próxima página](./05-a-hierarquia-app-error.md).
+próprias, criadas na [próxima página](./02-a-hierarquia-app-error.md).
 
 ## Onde esta parte se encaixa
 
@@ -50,7 +50,7 @@ aparecem a partir do Python 3.13; no 3.10 ao 3.12, a listagem vai direto do `Fil
 Este projeto escolheu um formato para todo erro de configuração ou de execução: **uma** linha
 começando com `Error: `, impressa em **stderr**, e o programa termina com **código de saída 1**.
 (A linha de uso, impressa quando o programa recebe zero ou mais de um argumento, é a exceção:
-começa com `Usage:`; a [parte 14](../14-menu-e-main/04-o-composition-root.md) explica por quê.)
+começa com `Usage:`; a [parte 14](../14-menu-e-main/05-o-composition-root.md) explica por quê.)
 
 - **stderr** é a saída de erros do programa, separada da saída normal (stdout). No terminal as
   duas aparecem juntas, mas um script consegue separá-las.
@@ -61,7 +61,7 @@ O enunciado só exige uma mensagem clara; o formato é escolha do projeto. Uma l
 fixo é fácil de reconhecer, e stderr com código 1 deixa um script perceber que houve erro.
 
 Quem imprime é a função `main` do `a_maze_ing.py`, o arquivo principal
-([parte 14](../14-menu-e-main/05-a-barreira-de-erros.md)), num único `except`:
+([parte 14](../14-menu-e-main/07-a-barreira-de-erros.md)), num único `except`:
 
 ```python
 except (AppError, MazeError) as error:
@@ -72,7 +72,7 @@ except (AppError, MazeError) as error:
 - `except (AppError, MazeError) as error:` captura uma exceção de qualquer uma das classes entre
   parênteses. Os parênteses formam uma **tupla** de classes, e o `except` aceita a exceção se ela
   for de qualquer uma delas. `AppError` é a exceção da aplicação, criada na
-  [próxima página](./05-a-hierarquia-app-error.md); `MazeError` é a do gerador
+  [próxima página](./02-a-hierarquia-app-error.md); `MazeError` é a do gerador
   ([parte 4](../04-value-objects/01-maze-error.md)). O `as error` dá o nome `error` à exceção
   capturada.
 - `print(..., file=sys.stderr)` escreve em stderr em vez de stdout.
@@ -80,13 +80,13 @@ except (AppError, MazeError) as error:
 - `return EXIT_ERROR` faz o `main` devolver 1 (o valor da constante `EXIT_ERROR`). A última linha
   do `a_maze_ing.py`, `sys.exit(main(sys.argv[1:]))`, entrega o número que o `main` devolveu ao
   sistema operacional: é ele que vira o código de saída do programa
-  ([parte 14](../14-menu-e-main/05-a-barreira-de-erros.md)).
+  ([parte 14](../14-menu-e-main/07-a-barreira-de-erros.md)).
 
 Há uma única linha `Error: ` que não passa por esse `except`: o aviso
 `Error: maze too small for the "42" pattern`, que o menu imprime quando o "42" não cabe na grade
-([O padrão "42"](../01-o-problema/06-o-padrao-42.md)). Ele não encerra o programa, porque o
+([O padrão "42"](../01-o-problema/08-o-padrao-42.md)). Ele não encerra o programa, porque o
 labirinto foi gerado e funciona; por isso não é uma exceção, e sim um aviso que o próprio menu
-escreve antes de cada desenho ([parte 14](../14-menu-e-main/03-mostrar-o-labirinto.md)).
+escreve antes de cada desenho ([parte 14](../14-menu-e-main/04-mostrar-o-labirinto.md)).
 
 Para isso funcionar, a **mensagem** da exceção já precisa ser a frase final, pronta para vir
 depois de `Error: `. Quem levanta o erro é quem sabe o que deu errado, então é ele quem monta a
@@ -107,4 +107,4 @@ mostraria um bug como se fosse culpa do arquivo do usuário, com uma mensagem se
 
 Uma classe própria resolve: ela só é levantada de propósito, por quem detectou um erro do
 usuário e já escreveu a mensagem. Capturar essa classe quer dizer "erro esperado, mensagem
-pronta". A [próxima página](./05-a-hierarquia-app-error.md) cria essa classe e as suas filhas.
+pronta". A [próxima página](./02-a-hierarquia-app-error.md) cria essa classe e as suas filhas.

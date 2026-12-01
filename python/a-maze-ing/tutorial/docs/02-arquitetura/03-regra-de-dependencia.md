@@ -8,7 +8,7 @@ title: A regra de dependência
 Separar o código em camadas só ajuda se cada camada usar apenas as que estão mais para dentro:
 se o gerador importasse o menu, ele voltaria a ficar preso ao programa. A regra de dependência
 diz quem pode importar quem. O único caso em que essa regra parece impossível de cumprir fica para a
-[próxima página](./07-a-porta-e-a-inversao.md).
+[próxima página](./04-a-porta-e-a-inversao.md).
 
 ## Quem pode importar quem
 
@@ -23,8 +23,9 @@ Três nomes da tabela só ganham página própria mais adiante; por enquanto, ba
 - um **repository** ("repositório") é uma classe que lê ou grava arquivos;
 - uma **porta** é a descrição do que uma classe precisa de outra (os métodos e os tipos), sem
   dizer quem vai fornecer.
+
 Os nomes das classes servem só para situar: o papel de cada uma é explicado com calma em
-[Os papéis das classes](./04-papeis-das-classes.md), e cada classe é construída numa parte do tutorial.
+[Os papéis das classes](./05-papeis-das-classes.md), e cada classe é construída numa parte do tutorial.
 
 | Pasta | O que guarda | Pode importar |
 |---|---|---|
@@ -32,7 +33,7 @@ Os nomes das classes servem só para situar: o papel de cada uma é explicado co
 | `amazeing/ui` | `Menu`: o menu, o único que lê o teclado; imprime o labirinto e o menu, e só ele e o `a_maze_ing.py` (que mostra a mensagem de erro final) imprimem | `use_cases`, `services`, `domain`, `utils`, `errors` |
 | `amazeing/services` | `RenderService`: o desenho do labirinto em texto colorido | `domain`, `utils`, `errors`, `mazegen` |
 | `amazeing/repositories` | `FileConfigRepository`, que lê o config, e `FileMazeRepository`, que grava o arquivo de saída | `domain`, `utils`, `errors` |
-| `amazeing/use_cases` | `GenerateMaze`, a operação "gerar um labirinto e gravá-lo", e `MazeRepository`, a sua porta (explicada na [próxima página](./07-a-porta-e-a-inversao.md)) | `domain`, `errors`, `mazegen` |
+| `amazeing/use_cases` | `GenerateMaze`, a operação "gerar um labirinto e gravá-lo", e `MazeRepository`, a sua porta (explicada na [próxima página](./04-a-porta-e-a-inversao.md)) | `domain`, `errors`, `mazegen` |
 | `amazeing/domain` | os dados do programa: `MazeConfig` (as opções lidas), `GeneratedMaze` (o labirinto pronto) e `ViewState` (o estado da tela) | `utils`, `errors`, `mazegen` |
 | `amazeing/utils` | `ValueParser` (converte texto em número, booleano ou coordenada), `Ansi` (as cores do terminal) e `Box` (os caracteres de caixa que desenham as paredes) | só a biblioteca padrão |
 | `amazeing/errors.py` | `AppError` e as suas variações: os tipos de erro da aplicação | só a biblioteca padrão |
@@ -93,7 +94,7 @@ passar, cada um por um motivo.
 | `ui` → `repositories` | a `ui` não abre arquivo: ela pede o labirinto ao use case `GenerateMaze`, e é ele que manda gravar |
 | `ui` → `mazegen` | a `ui` não gera labirinto: recebe o labirinto pronto do use case, já como um objeto do `domain`, e o passa ao desenho |
 | `services` → `use_cases` | o desenho só transforma um labirinto pronto em texto colorido; não lê, não grava e não gera |
-| `repositories` → `use_cases` e `mazegen` | o repository só converte entre texto e os objetos do `domain` (as opções lidas, o labirinto pronto); ele encaixa na porta do use case sem importá-la, como mostra a [próxima página](./07-a-porta-e-a-inversao.md) |
+| `repositories` → `use_cases` e `mazegen` | o repository só converte entre texto e os objetos do `domain` (as opções lidas, o labirinto pronto); ele encaixa na porta do use case sem importá-la, como mostra a [próxima página](./04-a-porta-e-a-inversao.md) |
 | `use_cases` → `utils` | o use case só coordena (pede o labirinto ao gerador e manda gravar); converter texto ou escolher cor não é trabalho dele |
 | `utils` e `errors` → `mazegen` | são peças de apoio da aplicação (conversão de texto, cores, caracteres de desenho, tipos de erro) que não precisam saber nada de labirinto |
 

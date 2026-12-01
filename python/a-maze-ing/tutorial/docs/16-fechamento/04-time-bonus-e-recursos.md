@@ -38,8 +38,9 @@ depois da parte obrigatória completa, sobre as mesmas camadas.
 ## Bonus
 
 O enunciado diz que, se o projeto tem funcionalidades além da parte obrigatória, o README as
-descreve. Este projeto tem quatro bônus ([parte 15](../15-bonus/01-os-bonus.md)), e a seção abre
-com uma frase que diz quantos são e como se conferem, seguida de um tópico para cada um:
+descreve. Este projeto tem três bônus ([parte 15](../15-bonus/01-os-bonus.md)), e a seção abre
+com uma frase que diz quantos são e de onde vêm, `Three bonuses of the subject` ("três bônus do
+enunciado"), seguida de um tópico para cada um:
 
 - **No dead end**: todo tabuleiro de Pac-Man (`PERFECT=False`, o padrão) sai perfeitamente
   trançado, sem nenhum beco real; só as 2 células cercadas pelo "42" têm uma única passagem, e o
@@ -50,16 +51,21 @@ com uma frase que diz quantos são e como se conferem, seguida de um tópico par
 - **Three algorithms**: os três valores de `ALGORITHM`; com a mesma semente, cada um gera um
   labirinto diferente, e cada um passa no analisador nos dois modos, `PERFECT maze` e
   `Pac-Man-USABLE` ([parte 15](../15-bonus/03-varios-algoritmos.md)).
-- **Animation**: `ANIMATION=True` desenha cerca de 60 quadros de cada geração antes do labirinto
-  final. A animação só lê a grade: com a mesma `SEED`, o arquivo de saída é igual byte a byte com
-  e sem animação ([parte 15](../15-bonus/04-a-animacao.md)).
-- **Colours of the "42"**: a opção `4` do menu troca o fundo do "42" por cinza, âmbar, roxo e
-  verde-azulado, e a cor fica quando o labirinto é regenerado
-  ([parte 15](../15-bonus/05-a-cor-do-42.md)).
+- **Animation**: `ANIMATION=True` desenha o labirinto em construção a cada tantas mudanças de
+  parede (cerca de 60 quadros num labirinto 20x15) antes do labirinto final. A animação só lê a
+  grade: com a mesma `SEED`, o arquivo de saída é igual byte a byte com e sem animação
+  ([parte 15](../15-bonus/04-a-animacao.md)).
 
-Cada tópico diz **o que faz**, **como se liga** e **como se confere**: quem lê o README consegue
-ver cada bônus funcionando sem abrir o código. Os comandos completos de cada conferência, com a
-saída de cada um, estão na [parte 15](../15-bonus/06-validar-os-bonus.md).
+Cada tópico diz **o que faz**, **como se liga** e **o que confere** que funciona: o do tabuleiro
+sem becos com o comando do analisador, os outros dois com o resultado que se observa. Quem lê o
+README consegue ver cada bônus funcionando sem abrir o código. Os comandos completos de cada
+conferência, com a saída de cada um, estão na [parte 15](../15-bonus/05-validar-os-bonus.md).
+
+Depois da lista, um parágrafo diz o que é a opção `4` do menu, que troca o fundo do "42" por
+cinza, âmbar, roxo e verde-azulado: a interação opcional do capítulo do enunciado sobre a
+representação visual (`specific colours for the "42"`, "cores específicas para o "42""), e não
+um bônus. Quem vê a opção na
+tabela do menu poderia contá-la como bônus; o parágrafo desfaz a dúvida.
 
 Se você não fez nenhum bônus, a seção pode ser omitida. Se fez outros, cada um entra aqui, com o
 que faz, como ativar e como conferir.
@@ -102,7 +108,8 @@ duas colunas resolve:
 - Se você não usou IA, escreva isso numa frase.
 
 A regra por trás está no capítulo do enunciado sobre IA: ela pode ajudar, mas só entra no projeto
-o que você entende por completo e pelo que pode responder. Os exemplos do próprio enunciado
-mostram quem reprova por não conseguir explicar um código que a IA escreveu. A frase final do README de referência ("Every line of
-the project was reviewed and can be explained by its author", "cada linha foi revisada e pode
-ser explicada pelo autor") diz exatamente isso, e só deve ficar lá se for verdade.
+o que você entende por completo e pelo que pode responder. Um dos exemplos do próprio enunciado é
+o de quem cola no projeto uma função inteira escrita pela IA e depois não consegue explicar o que
+ela faz nem por quê. A frase final do README de referência ("Every line of the project was
+reviewed and can be explained by its author", "cada linha foi revisada e pode ser explicada pelo
+autor") diz exatamente isso, e só deve ficar lá se for verdade.

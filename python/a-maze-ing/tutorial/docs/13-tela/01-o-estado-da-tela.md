@@ -8,7 +8,7 @@ title: O estado da tela
 O menu do programa tem três opções que mudam o **desenho** sem mudar o labirinto: a `2` mostra
 ou esconde o caminho mais curto, a `3` troca a cor das paredes e a `4` troca a cor do "42", o
 número desenhado no meio do labirinto com células fechadas
-([parte 1](../01-o-problema/06-o-padrao-42.md)). O programa precisa lembrar essas três escolhas
+([parte 1](../01-o-problema/08-o-padrao-42.md)). O programa precisa lembrar essas três escolhas
 de um desenho para o seguinte, inclusive depois que o usuário pede um labirinto novo. A classe
 `ViewState` ("estado da visualização") guarda as três.
 
@@ -20,8 +20,9 @@ opcional, "definir cores específicas para exibir o padrão "42"", e este projet
 - O `Menu` ([parte 14](../14-menu-e-main/01-o-laco-do-menu.md)), a classe que mostra as opções e
   lê o que o usuário digita, **muda** o estado: na opção `2` ele liga ou desliga o caminho, na
   opção `3` passa as paredes para a próxima cor, na opção `4` passa o "42" para a próxima cor.
-- O `RenderService`, a classe que transforma o labirinto em linhas coloridas de texto (as
-  próximas páginas desta parte), só **lê** o estado, para decidir as cores.
+- O `RenderService`, a classe que transforma o labirinto em linhas coloridas de texto
+  ([A grade de caracteres](./03-a-grade-de-caracteres.md)), só **lê** o estado, para decidir as
+  cores.
 
 ## Por que não guardar junto com o labirinto
 
@@ -43,7 +44,7 @@ uma vez no começo do programa.
 
 ## Uma entidade
 
-O projeto separa as classes por papel ([parte 2](../02-arquitetura/04-papeis-das-classes.md)).
+O projeto separa as classes por papel ([parte 2](../02-arquitetura/05-papeis-das-classes.md)).
 Dois papéis importam aqui:
 
 - um **value object** é um valor que nunca muda depois de criado, como uma coordenada;
@@ -59,7 +60,7 @@ que ele protege são pequenas, mas existem:
 - `show_path` ("mostrar o caminho") só vale `True` ou `False`.
 
 Os métodos `toggle_path()`, `next_colour()` e `next_pattern_colour()`
-([próxima página](./07-os-metodos-do-view-state.md)) só levam o estado de um valor válido para
+([próxima página](./02-os-metodos-do-view-state.md)) só levam o estado de um valor válido para
 outro. Nada no Python, porém, impede um código de fora
 de escrever `state.colour_index = 7`: o atributo é público, sem `_` na frente. A proteção é uma
 convenção do projeto: o `Menu` só muda o estado pelos métodos, e o `RenderService` só lê. Com
@@ -85,8 +86,8 @@ PATTERN_PALETTE = (Ansi.GREY, Ansi.AMBER, Ansi.PURPLE, Ansi.TEAL)
 `PALETTE` ("paleta") é a lista das cores que as paredes podem ter, na ordem do rodízio. Cada cor
 é uma tupla de três números, a quantidade de vermelho, de verde e de azul (uma **cor RGB**, de 0
 a 255 cada), e entra no desenho como a cor do traço das paredes. A classe `Ansi`
-([parte 10](../10-utilitarios/04-cores-ansi.md)) dá nome a essas tuplas, e `Rgb` é o apelido do
-tipo delas, usado na anotação da [próxima página](./07-os-metodos-do-view-state.md):
+([parte 10](../10-utilitarios/08-cores-ansi.md)) dá nome a essas tuplas, e `Rgb` é o apelido do
+tipo delas, usado na anotação da [próxima página](./02-os-metodos-do-view-state.md):
 
 | Nome | RGB | Cor |
 |---|---|---|
@@ -99,7 +100,7 @@ A paleta é uma **tupla** (entre parênteses), e não uma lista (entre colchetes
 não pode ser alterada depois de criada, e a paleta nunca muda.
 
 As quatro cores são escolha do projeto ([parte
-1](../01-o-problema/07-o-desenho-e-o-menu.md#as-cores)). Elas são escuras o bastante para aparecer
+1](../01-o-problema/09-o-desenho-e-o-menu.md#as-cores)). Elas são escuras o bastante para aparecer
 sobre o fundo branco do desenho e diferentes das cores fixas (magenta na entrada, vermelho na
 saída, ciano no caminho) e das do "42". Assim, qualquer que seja a cor das paredes, as marcações
 continuam visíveis.
@@ -120,4 +121,4 @@ o branco, o magenta da entrada e o vermelho da saída. O cinza é a primeira, a 
 desenho começa: o "42" aparece discreto, e quem quiser destacá-lo troca a cor.
 
 Os métodos que mudam e leem o estado, e o arquivo completo, estão na
-[próxima página](./07-os-metodos-do-view-state.md).
+[próxima página](./02-os-metodos-do-view-state.md).

@@ -36,7 +36,7 @@ Esta linha, em `mazegen/entities/maze.py`, dá um nome a um tipo, para não repe
 
 ## O `Maze` avisa cada mudança
 
-A grade de paredes, o `Maze` da [parte 5](../05-maze/09-o-construtor.md), ganha um quarto
+A grade de paredes, o `Maze` da [parte 5](../05-maze/02-o-construtor.md), ganha um quarto
 parâmetro, opcional:
 
 ```python
@@ -45,7 +45,7 @@ parâmetro, opcional:
 ```
 
 e o guarda em `self._on_change`. Toda mudança de parede passa por dois métodos, `open_wall` e
-`close_wall` ([parte 5](../05-maze/04-abrir-e-fechar.md)), e os dois terminam chamando
+`close_wall` ([parte 5](../05-maze/05-abrir-e-fechar.md)), e os dois terminam chamando
 `_changed()`:
 
 ```python
@@ -60,7 +60,7 @@ e o guarda em `self._on_change`. Toda mudança de parede passa por dois métodos
         """Hand the grid to on_change, when there is one.
 
         The grid goes without a copy, so a 100x100 animation stays fast;
-        the Sequence type keeps the listener from changing it.
+        the Sequence type tells mypy that the listener only reads it.
         """
         if self._on_change is not None:
             self._on_change(self._walls)
@@ -78,10 +78,10 @@ saiba que existe um ouvinte.
 cada mudança seriam mais de cem milhões de números copiados, quase todos para nada, porque a
 animação só desenha uma mudança em cada 166 (abaixo).
 
-Sem cópia, o ouvinte recebe a lista **verdadeira**, e poderia estragá-la. Quem impede é o tipo:
-`Sequence` só promete leitura (índice, `len`, laço `for`), e não tem atribuição por índice. Para o
-mypy, a lista entregue é uma `Sequence[Sequence[int]]`, e um ouvinte que tente mudá-la não passa na
-verificação de tipos:
+Sem cópia, o ouvinte recebe a lista **verdadeira**, e poderia estragá-la. O Python não impede
+isso na execução: quem avisa é o tipo. `Sequence` só promete leitura (índice, `len`, laço `for`),
+e não tem atribuição por índice. Para o mypy, a lista entregue é uma `Sequence[Sequence[int]]`, e
+um ouvinte que tente mudá-la não passa na verificação de tipos:
 
 ```bash
 cat > estraga.py <<'EOF'
@@ -105,10 +105,11 @@ estraga.py:7: error: Unsupported target for indexed assignment ("Sequence[int]")
 Found 1 error in 1 file (checked 1 source file)
 ```
 
-("Alvo não suportado para atribuição por índice".) A outra consequência é que a grade recebida
-**continua mudando** depois que o ouvinte retorna: ela é a grade em construção. Por isso a
-documentação diz que ela é para ser lida "durante a chamada"; quem quiser guardar um quadro precisa
-copiá-lo, como a `Animation` faz.
+("Alvo não suportado para atribuição por índice".) Por isso a documentação diz que a grade é
+para ser lida "e não mudada" (*to be read and not changed*). A outra consequência é que a grade
+recebida **continua mudando** depois que o ouvinte retorna: ela é a grade em construção. A
+documentação diz também que ela é para ser lida "durante a chamada"; quem quiser guardar um quadro
+precisa copiá-lo, como a `Animation` faz.
 
 ## `generate` recebe o ouvinte
 
@@ -123,22 +124,50 @@ O `MazeGenerator` repassa o ouvinte ao `Maze` que cria a cada chamada de `genera
 
         Args:
             on_step: Called after every wall change with the grid being
-                built, height rows of width wall masks, to be read during
-                the call only; None for no call. It does not change the
-                maze.
+                built, height rows of width wall masks, to be read and not
+                changed, during the call only; None for no call. The maze
+                comes out the same with or without it.
+
+        Raises:
+            MazeError: on_step is neither None nor callable, or an internal
+                invariant broke, a bug.
         """
+        if on_step is not None and not callable(on_step):
+            raise MazeError(f"on_step must be None or callable, "
+                            f"got {on_step!r}")
         maze = Maze(self._width, self._height, self._pattern42, on_step)
 ```
 
-O ouvinte é um argumento de `generate`, e não do construtor: cada geração pode ter o seu, ou
-nenhum. A docstring do pacote documenta o parâmetro para quem reutiliza o `mazegen`:
+- O ouvinte é um argumento de `generate`, e não do construtor: cada geração pode ter o seu, ou
+  nenhum.
+- `callable(on_step)` diz se o valor pode ser chamado como função: `True` para uma função, um
+  método ou um objeto com `__call__` (abaixo), `False` para um número ou um texto. Sem essa
+  conferência, um `generate(on_step=5)` só quebraria na primeira parede aberta, com um
+  `TypeError` de dentro do `Maze` (`'int' object is not callable`) que não diz qual parâmetro
+  estava errado. Com ela, o erro sai antes de qualquer parede mudar, é o `MazeError` do pacote
+  ([parte 9](../09-gerador/03-validar-os-parametros.md)) e nomeia o parâmetro.
+- O `Raises` lista também a outra causa do `MazeError`: uma regra interna quebrada, que seria um
+  defeito do próprio gerador, com a mensagem começando por `internal:`
+  ([parte 4](../04-value-objects/01-maze-error.md)).
+
+```bash
+.venv/bin/python -c 'from mazegen import MazeGenerator; MazeGenerator(20, 15).generate(on_step=5)' 2>&1 | tail -n 1
+```
+
+```text
+mazegen.errors.MazeError: on_step must be None or callable, got 5
+```
+
+A docstring do pacote documenta o parâmetro para quem reutiliza o `mazegen`:
 
 ```text
 Each call to generate(on_step=None) builds a new maze and fills:
 ...
-on_step, when given, is called after every wall change with the grid
-being built, in the same format as grid, to be read during the call
-only; it serves to animate the generation and does not change the maze.
+on_step, None or a callable, is called after every wall change with
+the grid being built, in the same format as grid, to be read and not
+changed, during the call only; it serves to animate the generation and
+the maze comes out the same with or without it. Anything else raises
+MazeError.
 ```
 
 Qualquer função serve de ouvinte, não só uma animação. Este trecho, na raiz do projeto, conta as
@@ -180,7 +209,7 @@ perfeito, uma a menos que as 282 células livres, mais as 32 do *braiding*.
 ## O caso de uso repassa o ouvinte
 
 Na aplicação, quem chama `generate` é o caso de uso `GenerateMaze`
-([parte 12](../12-geracao-e-saida/06-o-caso-de-uso-generate-maze.md)). Ele recebe o ouvinte no
+([parte 12](../12-geracao-e-saida/07-o-caso-de-uso-generate-maze.md)). Ele recebe o ouvinte no
 construtor, opcional, e o entrega a cada geração:
 
 ```python
@@ -199,21 +228,26 @@ construtor, opcional, e o entrega a cada geração:
 
 Assim o primeiro labirinto e cada regeneração pela opção `1` do menu são animados do mesmo jeito.
 
-## Limpar a tela: `Ansi.CLEAR`
+## Limpar a tela: o `Ansi.CLEAR` do menu
 
-Cada quadro da animação precisa aparecer **no lugar** do anterior, e não embaixo dele. As
-sequências ANSI da [parte 10](../10-utilitarios/08-sequencias-ansi.md), textos especiais que o
-terminal interpreta em vez de mostrar, também fazem isso:
+Cada quadro da animação precisa aparecer **no lugar** do anterior, e não embaixo dele. O menu da
+parte obrigatória já resolve o mesmo problema antes de cada desenho
+([parte 14](../14-menu-e-main/04-mostrar-o-labirinto.md)), com a sequência ANSI `Ansi.CLEAR` da
+[parte 10](../10-utilitarios/07-sequencias-ansi.md), um texto especial que o terminal interpreta
+em vez de mostrar:
 
 ```python
-    CLEAR = "\x1b[H\x1b[2J"
+    CLEAR = "\x1b[H\x1b[2J\x1b[3J"
 ```
 
 - `\x1b` é o caractere de escape, que começa toda sequência;
 - `\x1b[H` leva o cursor para o canto de cima à esquerda (*home*);
-- `\x1b[2J` apaga a tela inteira.
+- `\x1b[2J` apaga a tela inteira;
+- `\x1b[3J` apaga o histórico de rolagem, as linhas que já saíram por cima da tela.
 
-Escritas antes de um quadro, as duas fazem o quadro novo cobrir o velho.
+A animação usa a mesma constante, sem mudar nada na classe `Ansi`: escrita antes de cada quadro,
+ela faz o quadro novo cobrir o velho. Depois do último quadro, o menu a escreve de novo e desenha o
+labirinto final no mesmo lugar.
 
 ## A classe `Animation`
 
@@ -221,13 +255,16 @@ O ouvinte da aplicação é um objeto da classe `Animation`, em `amazeing/ui/ani
 na pasta `ui/`, ao lado do `Menu`, porque também escreve no terminal.
 
 ```python
-# About 60 frames per maze whatever its size, FRAME_DELAY seconds apart.
+# One frame every width * height // FRAMES wall changes, about 60 per maze
+# (one per change below FRAMES cells), FRAME_DELAY seconds apart.
 FRAMES = 60
 FRAME_DELAY = 0.02
 ```
 
-- `FRAMES` é o número aproximado de **quadros** (desenhos) por labirinto, qualquer que seja o
-  tamanho;
+- `FRAMES` é o número aproximado de **quadros** (desenhos) por labirinto: o programa desenha um
+  quadro a cada `width * height // FRAMES` mudanças de parede, o que dá cerca de 60 quadros. Numa
+  grade com menos de 60 células, a divisão daria 0, e cada mudança vira um quadro (o construtor,
+  abaixo, mostra como);
 - `FRAME_DELAY` é a pausa entre dois quadros, em segundos: 60 quadros de 0,02 s somam cerca de
   1,2 s de pausa, mais o tempo de desenhar.
 
@@ -255,7 +292,7 @@ FRAME_DELAY = 0.02
 ```
 
 - O `renderer` é o `RenderService` que desenha os labirintos
-  ([parte 13](../13-tela/02-a-grade-de-caracteres.md)), e o `state` é o `ViewState` da sessão, com
+  ([parte 13](../13-tela/03-a-grade-de-caracteres.md)), e o `state` é o `ViewState` da sessão, com
   as cores escolhidas no menu. A animação usa os mesmos dois objetos que o menu, e por isso
   desenha com as mesmas cores das paredes e do "42".
 - `self._every` é de quantas em quantas mudanças sai um quadro. Um labirinto perfeito muda uma
@@ -315,9 +352,9 @@ final e do mesmo labirinto gerado sem animação:
 ### O labirinto é o mesmo com e sem animação
 
 O ouvinte só **lê** a grade: não abre nem fecha parede e, principalmente, não usa o sorteador do
-gerador, o `random.Random` que a semente inicia ([parte 6](../06-carver/04-a-seed.md)). Com ou
+gerador, o `random.Random` que a semente inicia ([parte 6](../06-carver/05-a-seed.md)). Com ou
 sem ouvinte, o gerador sorteia os mesmos números na mesma ordem e chega à mesma grade. A
-[página 6](./06-validar-os-bonus.md) prova isso comparando os arquivos de saída byte a byte.
+[página 5](./05-validar-os-bonus.md) prova isso comparando os arquivos de saída byte a byte.
 
 ## A chave `ANIMATION`
 
@@ -331,7 +368,7 @@ O `MazeConfig` ganha o campo `animation`, lido da chave opcional `ANIMATION`:
 ```
 
 Sem a chave, `False`. Com ela, o valor passa pelo mesmo conversor de booleanos do `PERFECT`
-([parte 10](../10-utilitarios/07-booleanos.md)), que aceita `True` e `False` em qualquer caixa, e
+([parte 10](../10-utilitarios/05-booleanos.md)), que aceita `True` e `False` em qualquer caixa, e
 qualquer outro valor vira um erro de configuração:
 
 ```bash
@@ -348,7 +385,7 @@ código de saída: 1
 
 ## Ligar tudo no `a_maze_ing.py`
 
-O ponto de montagem do programa ([parte 14](../14-menu-e-main/04-o-composition-root.md)) cria a
+O ponto de montagem do programa ([parte 14](../14-menu-e-main/05-o-composition-root.md)) cria a
 animação só quando a chave pede:
 
 ```python
@@ -368,7 +405,7 @@ animação só quando a chave pede:
 - Sem `ANIMATION=True`, `animation` fica `None`, o `GenerateMaze` recebe `None` e o `Maze` não chama
   ninguém: o programa é o da parte obrigatória.
 - `generator.pattern` já existe logo depois do construtor, antes de qualquer `generate`
-  ([parte 9](../09-gerador/10-construtor-e-atributos.md)); o `frozenset` o converte no tipo que o
+  ([parte 9](../09-gerador/02-construtor-e-atributos.md)); o `frozenset` o converte no tipo que o
   `GeneratedMaze` usa.
 
 O `config.txt` termina com a chave comentada:
@@ -399,7 +436,8 @@ rm bonus_anim.txt
 
 As listagens completas de `mazegen/generator.py`, de `amazeing/domain/value_objects/maze_config.py`
 e de `mazegen/__init__.py`, que a animação também muda, estão no fim da
-[página 3](./03-varios-algoritmos.md#os-arquivos-completos).
+[página 3](./03-varios-algoritmos.md#os-arquivos-completos). O `amazeing/utils/ansi.py` não muda:
+o `Ansi.CLEAR` é o da parte obrigatória.
 
 ```python title="amazeing/ui/animation.py"
 """Animation of the generation in the terminal."""
@@ -414,7 +452,8 @@ from amazeing.domain.value_objects.maze_config import MazeConfig
 from amazeing.services.render_service import RenderService
 from amazeing.utils.ansi import Ansi
 
-# About 60 frames per maze whatever its size, FRAME_DELAY seconds apart.
+# One frame every width * height // FRAMES wall changes, about 60 per maze
+# (one per change below FRAMES cells), FRAME_DELAY seconds apart.
 FRAMES = 60
 FRAME_DELAY = 0.02
 
@@ -466,6 +505,7 @@ class Animation:
 ```python title="a_maze_ing.py"
 """Entry point of A-Maze-ing: wire the layers and report every error."""
 
+import os
 import sys
 
 from amazeing.domain.entities.view_state import ViewState
@@ -516,6 +556,13 @@ def main(argv: list[str]) -> int:
         # Keeps the shell prompt off the "Choice? (1-5): " line.
         print()
         return EXIT_OK
+    except BrokenPipeError:
+        # The reader of stdout went away (a pipe into head, for example);
+        # stdout goes to devnull so the flush at exit does not fail again.
+        with open(os.devnull, "w") as devnull:
+            os.dup2(devnull.fileno(), sys.stdout.fileno())
+        print("Error: standard output was closed", file=sys.stderr)
+        return EXIT_ERROR
     except Exception as error:
         print(f"Error: unexpected: {type(error).__name__}: {error}",
               file=sys.stderr)
@@ -725,7 +772,7 @@ class Maze:
         """Hand the grid to on_change, when there is one.
 
         The grid goes without a copy, so a 100x100 animation stays fast;
-        the Sequence type keeps the listener from changing it.
+        the Sequence type tells mypy that the listener only reads it.
         """
         if self._on_change is not None:
             self._on_change(self._walls)
@@ -852,66 +899,6 @@ class Maze:
             height lists of width wall masks.
         """
         return [row[:] for row in self._walls]
-```
-
-</details>
-
-<details>
-<summary><code>amazeing/utils/ansi.py</code></summary>
-
-```python title="amazeing/utils/ansi.py"
-"""24-bit ANSI colours of the terminal drawing."""
-
-Rgb = tuple[int, int, int]
-
-
-class Ansi:
-    """Colours of the drawing and the escape sequences that apply them.
-
-    Attributes:
-        RESET: Sequence that restores the terminal colours.
-        CLEAR: Sequence that moves the cursor home and clears the screen.
-        WHITE: Background of the whole drawing.
-        CHARCOAL: Wall colour, the first of the rotation.
-        ORANGE: Wall colour.
-        GREEN: Wall colour.
-        BLUE: Wall colour, the last of the rotation.
-        MAGENTA: Background of the entry.
-        RED: Background of the exit.
-        CYAN: Lines of the shortest path.
-        GREY: Background of the "42", the first of its rotation.
-        AMBER: Background of the "42".
-        PURPLE: Background of the "42".
-        TEAL: Background of the "42", the last of its rotation.
-    """
-
-    RESET = "\x1b[0m"
-    CLEAR = "\x1b[H\x1b[2J"
-    WHITE: Rgb = (255, 255, 255)
-    CHARCOAL: Rgb = (31, 41, 55)
-    ORANGE: Rgb = (194, 65, 12)
-    GREEN: Rgb = (21, 128, 61)
-    BLUE: Rgb = (29, 78, 216)
-    MAGENTA: Rgb = (217, 70, 239)
-    RED: Rgb = (239, 68, 68)
-    CYAN: Rgb = (34, 211, 238)
-    GREY: Rgb = (156, 163, 175)
-    AMBER: Rgb = (217, 119, 6)
-    PURPLE: Rgb = (126, 34, 206)
-    TEAL: Rgb = (13, 148, 136)
-
-    @staticmethod
-    def colours(text: Rgb, background: Rgb) -> str:
-        """SGR sequence that sets the text and the background colour.
-
-        Args:
-            text: Colour of the characters.
-            background: Colour behind the characters.
-
-        Returns:
-            The escape sequence.
-        """
-        return "\x1b[38;2;{};{};{};48;2;{};{};{}m".format(*text, *background)
 ```
 
 </details>

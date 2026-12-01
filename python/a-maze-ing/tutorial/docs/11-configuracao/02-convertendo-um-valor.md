@@ -7,7 +7,7 @@ title: Convertendo um valor
 
 Antes de conferir qualquer regra, cada texto do arquivo de configuração precisa virar o seu
 tipo: `"20"` vira `20`, `"0,0"` vira `(0, 0)`, `"False"` vira `False`. Os conversores já existem
-(o `ValueParser`, da [parte 10](../10-utilitarios/02-inteiros-sem-surpresa.md)). O que falta é
+(o `ValueParser`, da [parte 10](../10-utilitarios/03-inteiros-sem-surpresa.md)). O que falta é
 transformar a falha deles numa mensagem que o usuário entenda, e é isso que a função `_parse`
 faz.
 
@@ -62,7 +62,7 @@ Linha a linha (o `from None` do fim dos dois `raise` é explicado mais abaixo):
 1. `value = raw[key]` pega o texto da chave, por exemplo `"abc"`.
 2. `return parser(value)` tenta converter. Se der certo, a função termina aqui com o valor.
 3. Cada `except` troca o erro do conversor por um `ConfigError`, a exceção de configuração da
-   [parte 10](../10-utilitarios/05-a-hierarquia-app-error.md): o `OverflowError` vira a mensagem do limite de dígitos; o
+   [parte 10](../10-utilitarios/02-a-hierarquia-app-error.md): o `OverflowError` vira a mensagem do limite de dígitos; o
    `ValueError`, a mensagem com a chave, o formato esperado e o texto lido.
 
 ### Uma função como parâmetro
@@ -85,7 +85,7 @@ entry = _parse(raw, "ENTRY", ValueParser.to_coordinate,
 
 - No formato errado, a mensagem cita o valor entre aspas. O usuário vê exatamente o que o
   programa leu, inclusive o que ele achou que seria ignorado. Exemplo: o `#` só marca um
-  comentário quando começa a linha ([página 9](./06-linha-a-linha.md)); um `#` depois do valor
+  comentário quando começa a linha ([página 9](./09-linha-a-linha.md)); um `#` depois do valor
   faz parte do valor. Com `WIDTH=20 # largura`, o texto lido é `20 # largura`, e a mensagem diz
   `got '20 # largura'`.
 - Nos dígitos demais, a mensagem **não** cita o valor, que pode ter 100 000 caracteres.
@@ -123,13 +123,15 @@ amazeing.errors.ConfigError: WIDTH must be an integer, got 'abc'
 ```
 
 (O `'"'"'` no comando é o jeito do terminal de pôr uma aspa simples dentro de um texto entre
-aspas simples; o Python recebe só `'`.)
+aspas simples; o Python recebe só `'`. As linhas de código embaixo de cada `File ...`, com os
+sinais `~~~^^^^^^^` que apontam o trecho do erro, só aparecem a partir do Python 3.13; no 3.10
+ao 3.12, cada `File ...` vem direto seguido da linha seguinte do traceback.)
 
 Com `from None` no fim do `raise`, o Python descarta a original: tudo até a linha
 `During handling of the above exception...` some, e sobra só o segundo traceback.
 
 O usuário nunca vê traceback nenhum: o `main` captura o `ConfigError` e imprime só a linha
-`Error: ...` ([parte 14](../14-menu-e-main/05-a-barreira-de-erros.md)). O `from None` vale para
+`Error: ...` ([parte 14](../14-menu-e-main/07-a-barreira-de-erros.md)). O `from None` vale para
 quem estiver depurando o programa: o `ValueError` interno não diz nada que o `ConfigError` já não
 diga melhor, e só atrapalharia a leitura.
 
@@ -150,4 +152,4 @@ confere os tipos do código antes de ele rodar, deduz o `_T` em cada chamada: `w
 `entry` sai `tuple[int, int]`.
 
 O `_parse` só roda dentro do `MazeConfig.create`, completo na
-[página 6](./08-o-maze-config-completo.md), cujo Experimente mostra estas mensagens de verdade.
+[página 6](./06-o-maze-config-completo.md), cujo Experimente mostra estas mensagens de verdade.

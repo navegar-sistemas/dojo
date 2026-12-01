@@ -155,6 +155,7 @@ Funcionalidade: Arquivo de configuração
       | 20,0    |
       | 101     |
       | 1000000 |
+      | 0000000000000000020 |
 
   # pdf: "HEIGHT          Maze height                  HEIGHT=15"
   # md:  "`HEIGHT` | Altura do labirinto | `HEIGHT=15`"
@@ -298,6 +299,26 @@ Funcionalidade: Arquivo de configuração
     Quando eu executo "python3 a_maze_ing.py cfg.txt"
     Então a mensagem de erro cita "OUTPUT_FILE"
     E o código de saída é 1
+
+  # pdf: "OUTPUT_FILE Output filename                  OUTPUT_FILE=maze.txt"
+  # md:  "`OUTPUT_FILE` | Nome do arquivo de saída | `OUTPUT_FILE=maze.txt`"
+  @obrigatorio @derivado @automatizado @decisao-D01 @decisao-D05 @pdf-p08-L26 @md-L171
+  Cenário: OUTPUT_FILE igual ao próprio arquivo de configuração é recusado
+    Dado o config com "OUTPUT_FILE=cfg.txt"
+    Quando eu executo "python3 a_maze_ing.py cfg.txt"
+    Então a mensagem de erro cita "OUTPUT_FILE" e "configuration file itself"
+    E o código de saída é 1
+    E o arquivo "cfg.txt" contém "OUTPUT_FILE=cfg.txt"
+
+  # pdf: "OUTPUT_FILE Output filename                  OUTPUT_FILE=maze.txt"
+  # md:  "`OUTPUT_FILE` | Nome do arquivo de saída | `OUTPUT_FILE=maze.txt`"
+  @obrigatorio @derivado @automatizado @decisao-D04 @pdf-p08-L26 @md-L171
+  Cenário: Um # depois do valor de OUTPUT_FILE faz parte do nome do arquivo
+    Dado o caminho "saida" preparado como "diretório"
+    E o config com "OUTPUT_FILE=saida/maze.txt # nota"
+    Quando eu executo "python3 a_maze_ing.py cfg.txt" com a entrada "5"
+    Então o código de saída é 0
+    E o caminho "saida/maze.txt # nota" existe
 
   # pdf: "PERFECT         Is the maze perfect?         PERFECT=True"
   # md:  "`PERFECT` | O labirinto é perfeito? | `PERFECT=True`"
