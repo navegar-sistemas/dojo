@@ -16,7 +16,8 @@ seed=None, algorithm="backtracker") takes:
         e.g. (19, 14); None means the bottom-right cell.
     perfect (bool, default False): True builds a perfect maze, with
         exactly one path between any two cells; False builds a
-        Pac-Man board, with at least two loops and no dead end; e.g. True.
+        Pac-Man board, with at least two loops and no dead end besides
+        the cells walled in by the "42"; e.g. True.
     seed (int | None, default None): seed of the random source, e.g. 42;
         the same seed gives the same sequence of mazes; None gives a
         different one on every run.
@@ -41,13 +42,16 @@ Each call to generate(on_step=None) builds a new maze and fills:
     solution (str): the shortest path from entry to exit, one letter
         N, E, S or W per step.
 
-on_step, when given, is called after every wall change with the grid
-being built, in the same format as grid, to be read during the call
-only; it serves to animate the generation and does not change the maze.
+on_step, None or a callable, is called after every wall change with
+the grid being built, in the same format as grid, to be read and not
+changed, during the call only; it serves to animate the generation and
+the maze comes out the same with or without it. Anything else raises
+MazeError.
 
 pattern (set[tuple[int, int]]) holds the (x, y) cells of the "42" from
-the constructor on. It is empty when the maze is smaller than 9x7 and
-the "42" does not fit; the maze is generated without it.
+the constructor on. It is empty when the maze is narrower than 9 or
+shorter than 7 cells and the "42" does not fit; the maze is generated
+without it.
 
 Example:
     from mazegen import MazeGenerator

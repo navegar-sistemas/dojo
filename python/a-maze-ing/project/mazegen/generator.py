@@ -124,10 +124,17 @@ class MazeGenerator:
 
         Args:
             on_step: Called after every wall change with the grid being
-                built, height rows of width wall masks, to be read during
-                the call only; None for no call. It does not change the
-                maze.
+                built, height rows of width wall masks, to be read and not
+                changed, during the call only; None for no call. The maze
+                comes out the same with or without it.
+
+        Raises:
+            MazeError: on_step is neither None nor callable, or an internal
+                invariant broke, a bug.
         """
+        if on_step is not None and not callable(on_step):
+            raise MazeError(f"on_step must be None or callable, "
+                            f"got {on_step!r}")
         maze = Maze(self._width, self._height, self._pattern42, on_step)
         Carver().carve(maze, self._entry, self._rng, self._algorithm)
         if not self._perfect:

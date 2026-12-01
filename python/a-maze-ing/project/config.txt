@@ -15,4 +15,4 @@ PERFECT=False
 # Algorithm of the perfect maze: backtracker (default), kruskal or prim
 # ALGORITHM=prim
 # Uncomment to watch the walls open while the maze is generated
-ANIMATION=True
+# ANIMATION=True

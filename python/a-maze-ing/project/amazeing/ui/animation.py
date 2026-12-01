@@ -10,7 +10,8 @@ from amazeing.domain.value_objects.maze_config import MazeConfig
 from amazeing.services.render_service import RenderService
 from amazeing.utils.ansi import Ansi
 
-# About 60 frames per maze whatever its size, FRAME_DELAY seconds apart.
+# One frame every width * height // FRAMES wall changes, about 60 per maze
+# (one per change below FRAMES cells), FRAME_DELAY seconds apart.
 FRAMES = 60
 FRAME_DELAY = 0.02
 

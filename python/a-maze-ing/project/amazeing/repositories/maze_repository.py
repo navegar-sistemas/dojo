@@ -15,7 +15,8 @@ class FileMazeRepository:
             maze: Maze to write.
 
         Raises:
-            OutputError: The file cannot be written.
+            OutputError: The file cannot be written or the path is not a
+                valid file name.
         """
         try:
             with open(path, "w", encoding="utf-8", newline="\n") as file:
@@ -23,6 +24,10 @@ class FileMazeRepository:
         except OSError as error:
             raise OutputError(f"cannot write output file '{path}': "
                               f"{error.strerror}") from None
+        except ValueError as error:
+            # open() refuses a path with a NUL character this way.
+            raise OutputError(f"cannot write output file {path!r}: "
+                              f"{error}") from None
 
     @staticmethod
     def to_text(maze: GeneratedMaze) -> str:

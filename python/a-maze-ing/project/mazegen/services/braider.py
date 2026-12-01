@@ -34,8 +34,9 @@ class Braider:
         instead. The dead end has two passages after the opening, so it is
         a corner of that window, and that wall never touches a corner. In
         a fully open window the centre has 4 passages and its north cell
-        3; after the closing they keep 3 and 2. No cell becomes a dead end
-        and the window stays connected, so the maze does too.
+        at least 3; after the closing they keep 3 and at least 2. No cell
+        becomes a dead end and the window stays connected, so the maze
+        does too.
 
         Args:
             maze: Maze changed in place.

@@ -1,5 +1,6 @@
 """Entry point of A-Maze-ing: wire the layers and report every error."""
 
+import os
 import sys
 
 from amazeing.domain.entities.view_state import ViewState
@@ -50,6 +51,13 @@ def main(argv: list[str]) -> int:
         # Keeps the shell prompt off the "Choice? (1-5): " line.
         print()
         return EXIT_OK
+    except BrokenPipeError:
+        # The reader of stdout went away (a pipe into head, for example);
+        # stdout goes to devnull so the flush at exit does not fail again.
+        with open(os.devnull, "w") as devnull:
+            os.dup2(devnull.fileno(), sys.stdout.fileno())
+        print("Error: standard output was closed", file=sys.stderr)
+        return EXIT_ERROR
     except Exception as error:
         print(f"Error: unexpected: {type(error).__name__}: {error}",
               file=sys.stderr)

@@ -9,10 +9,12 @@ class ValueParser:
     """Convert configuration text into integers, booleans and coordinates.
 
     Attributes:
-        MAX_DIGITS: Most significant digits accepted in an integer.
+        MAX_DIGITS: Most digits accepted in an integer, leading zeros
+            included.
     """
 
-    # CPython refuses int() above 4300 digits; no valid value needs 19.
+    # CPython refuses int() above 4300 digits; 18 digits hold every size
+    # and every 64-bit seed.
     MAX_DIGITS = 18
 
     @staticmethod
@@ -27,12 +29,11 @@ class ValueParser:
 
         Raises:
             ValueError: The text is not [+-]?[0-9]+.
-            OverflowError: The integer has more than MAX_DIGITS significant
-                digits.
+            OverflowError: The text has more than MAX_DIGITS digits.
         """
         if not _INTEGER.fullmatch(value):
             raise ValueError(value)
-        if len(value.lstrip("+-").lstrip("0")) > ValueParser.MAX_DIGITS:
+        if len(value.lstrip("+-")) > ValueParser.MAX_DIGITS:
             raise OverflowError(value)
         return int(value)
 
@@ -69,7 +70,7 @@ class ValueParser:
         Raises:
             ValueError: The text is not two integers separated by a comma.
             OverflowError: One of the integers has more than MAX_DIGITS
-                significant digits.
+                digits.
         """
         parts = value.split(",")
         if len(parts) != 2:

@@ -142,7 +142,7 @@ class Maze:
         """Hand the grid to on_change, when there is one.
 
         The grid goes without a copy, so a 100x100 animation stays fast;
-        the Sequence type keeps the listener from changing it.
+        the Sequence type tells mypy that the listener only reads it.
         """
         if self._on_change is not None:
             self._on_change(self._walls)
