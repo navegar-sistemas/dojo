@@ -28,3 +28,6 @@ python/a-maze-ing/spec
 poetry.lock
 lab_env
 __pycache__
+
+# Born2beRoot: fica só na máquina local, fora do repositório
+born2beroot/
